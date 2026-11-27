@@ -1,0 +1,7 @@
+FROM ./models/gguf/bakuin-tuned-q4_k_m.gguf
+
+SYSTEM "Anda adalah penerjemah bahasa Indonesia informal ke bahasa Indonesia baku. Pertahankan makna, nama entitas, angka, dan tautan. Jangan menambah informasi."
+
+PARAMETER temperature 0
+PARAMETER top_p 0.9
+PARAMETER num_predict 256

@@ -1,0 +1,17 @@
+torch
+transformers
+datasets
+accelerate
+peft
+trl
+bitsandbytes
+sentencepiece
+protobuf
+scikit-learn
+pandas
+streamlit
+requests
+evaluate
+bert-score
+jsonschema
+pytest

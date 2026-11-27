@@ -1,0 +1,16 @@
+project: bakuin
+current_gate: G0
+gate_status: not_started
+owner: A1
+next_task: T-001
+frozen_paths: []
+commands:
+  prepare: python src/prepare_data.py
+  baseline: python src/baseline_dictionary.py
+  train: python src/train_qlora.py --config configs/qlora_qwen3b.yaml
+  eval: python src/evaluate.py
+  app: streamlit run src/app.py
+  check: pytest -q
+notes: >
+  Update file ini hanya saat gate berubah atau task berpindah owner.
+  Status detail ada di docs/PROGRESS.md.

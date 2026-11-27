@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/bakuin/dataset.schema.json",
+  "title": "BAKUIN parallel example",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "input",
+    "output",
+    "slang_terms",
+    "formal_terms",
+    "domain",
+    "source",
+    "license",
+    "split"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slang_terms": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "formal_terms": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "media-sosial",
+        "customer-service",
+        "kampus",
+        "gaming",
+        "ecommerce",
+        "umum"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "type": "string",
+      "enum": ["train", "valid", "test_indomain", "test_ood"]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

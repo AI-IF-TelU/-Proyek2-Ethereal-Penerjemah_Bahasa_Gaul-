@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/bakuin/model_output.schema.json",
+  "title": "BAKUIN model output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formal_text", "changes"],
+  "properties": {
+    "formal_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["informal", "formal"],
+        "properties": {
+          "informal": { "type": "string", "minLength": 1 },
+          "formal": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

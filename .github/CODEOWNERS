@@ -1,0 +1,13 @@
+# Ganti placeholder di bawah dengan username GitHub masing-masing.
+# Format: path @username
+#
+# /data/                  @username-data
+# /src/prepare_data.py    @username-data
+# /src/train_qlora.py     @username-ml
+# /src/evaluate.py        @username-ml
+# /src/export_gguf.py     @username-ml
+# /src/app.py             @username-deploy
+# /demo/                  @username-deploy
+# /docs/tutorial.md       @username-writer
+# /docs/PROGRESS.md       @username-writer
+# /video/                 @username-writer

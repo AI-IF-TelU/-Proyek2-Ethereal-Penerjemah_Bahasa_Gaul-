@@ -1,0 +1,14 @@
+[
+  {
+    "input": "gw gak ngerti maksud lo",
+    "output": "Saya tidak memahami maksud Anda."
+  },
+  {
+    "input": "dia tuh bucin banget, tiap hari nge-stalk medsos ceweknya",
+    "output": "Dia sangat terobsesi dengan pasangannya; setiap hari ia memeriksa media sosial kekasihnya."
+  },
+  {
+    "input": "mending kita mabar aja, lagi gabut nih",
+    "output": "Sebaiknya kita bermain bersama saja karena sedang tidak ada kegiatan."
+  }
+]

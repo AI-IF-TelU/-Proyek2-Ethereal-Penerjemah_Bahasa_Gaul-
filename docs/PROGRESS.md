@@ -1,0 +1,44 @@
+# Progress Proyek BAKUIN
+
+Terakhir diperbarui: 2026-11-27
+Oleh: scaffold
+
+## Ringkasan Gate
+
+| Gate | Owner | Status | Bukti | Reviewer | Tanggal |
+|---|---|---|---|---|---|
+| G0 Dataset | A1 | BELUM | - | - | - |
+| G1 Training v1 | A2 | BELUM | - | - | - |
+| G2 Model final | A2 | BELUM | - | - | - |
+| G3 Deployment | A3 | BELUM | - | - | - |
+| G4 QA & docs | A4 | BELUM | - | - | - |
+
+## Task
+
+| ID | Task | Owner | Gate | Status | Artefak | Blocker | Update |
+|---|---|---|---|---|---|---|---|
+| T-001 | Audit sumber dan lisensi | A1 | G0 | BELUM | `data/SOURCES.md` | - | - |
+| T-002 | Cleaning dan dedup | A1 | G0 | BELUM | `data/interim/` | - | - |
+| T-003 | Anotasi dan split | A1 | G0 | BELUM | `data/processed/` | - | - |
+| T-004 | Baseline dan QLoRA v1 | A2 | G1 | BELUM | `reports/training_report.md` | - | - |
+| T-005 | Evaluasi dan QLoRA v2 | A2 | G2 | BELUM | `reports/evaluation_report.md` | - | - |
+| T-006 | Export GGUF | A2 | G2 | BELUM | `models/gguf/` | - | - |
+| T-007 | Ollama dan UI | A3 | G3 | BELUM | `src/app.py` | - | - |
+| T-008 | Tutorial dan QA | A4 | G4 | BELUM | `docs/tutorial.md` | - | - |
+| T-009 | Video/slide | A4 | G4 | BELUM | `video/link.md` | - | - |
+
+## Status
+
+- `BELUM` — belum masuk tahap
+- `PREP` — persiapan paralel
+- `SEDANG` — sedang dikerjakan
+- `REVIEW` — menunggu review
+- `SELESAI` — artefak ada dan acceptance criteria terpenuhi
+- `BLOCKED` — terhambat
+
+## Aturan update
+
+1. Update setiap Jumat.
+2. Jangan menandai `SELESAI` tanpa link artefak.
+3. Gate review ditulis di `docs/handoffs/`.
+4. Sinkronkan dengan GitHub Projects.

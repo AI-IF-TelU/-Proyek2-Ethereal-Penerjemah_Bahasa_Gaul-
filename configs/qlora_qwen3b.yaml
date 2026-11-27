@@ -1,0 +1,42 @@
+model_name_or_path: Qwen/Qwen2.5-3B-Instruct
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_compute_dtype: bfloat16
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+training:
+  learning_rate: 2.0e-4
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  max_seq_length: 1024
+  warmup_ratio: 0.03
+  lr_scheduler_type: cosine
+  logging_steps: 10
+  eval_strategy: steps
+  save_strategy: steps
+
+data:
+  train_file: data/processed/train.jsonl
+  valid_file: data/processed/valid.jsonl
+  test_indomain_file: data/processed/test_indomain.jsonl
+  test_ood_file: data/processed/test_ood.jsonl
+
+output:
+  adapter_dir: models/adapter
+  merged_dir: models/merged
+  gguf_dir: models/gguf

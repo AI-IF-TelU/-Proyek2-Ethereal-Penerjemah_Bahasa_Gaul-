@@ -1,0 +1,53 @@
+# Environment
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Models and large artifacts
+models/*
+!models/.gitkeep
+!models/README.md
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# Raw and intermediate data
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+data/interim/*
+!data/interim/.gitkeep
+!data/interim/README.md
+
+# Uncomment if processed data cannot be redistributed
+# data/processed/*.jsonl
+
+# Reports generated locally (keep templates/README)
+reports/*.csv
+reports/*.json
+reports/*.log
+!reports/README.md
+
+# Secrets
+*.pem
+*.key
+secrets/

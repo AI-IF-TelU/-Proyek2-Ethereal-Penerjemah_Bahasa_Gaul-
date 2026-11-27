@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.gguf binary
+*.safetensors binary
+*.bin binary
+*.zip binary
+
+*.ipynb text
+*.jsonl text
+*.json text
+*.yaml text
+*.yml text
