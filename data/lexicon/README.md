@@ -2,10 +2,11 @@
 
 Kamus untuk baseline, augmentasi, dan evaluasi istilah.
 
-Contoh file:
+File contoh:
 
 ```text
-indo_collex.tsv
+sample.tsv        # contoh kecil untuk smoke test
+indo_collex.tsv   # tambahkan setelah unduh
 combined_slang.json
 kamus_alay.csv
 ```
