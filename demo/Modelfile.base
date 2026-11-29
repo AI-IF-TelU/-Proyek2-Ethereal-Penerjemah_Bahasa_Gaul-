@@ -1,7 +1,38 @@
 FROM ./models/gguf/bakuin-base-q4_k_m.gguf
 
-SYSTEM "Anda adalah penerjemah bahasa Indonesia informal ke bahasa Indonesia baku. Pertahankan makna, nama entitas, angka, dan tautan. Jangan menambah informasi."
+TEMPLATE """{{- if .Messages }}
+{{- if or .System .Tools }}<|im_start|>system
+{{- if .System }}
+{{ .System }}
+{{- end }}<|im_end|>
+{{- end }}
+{{- range $i, $_ := .Messages }}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{- else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}<|im_end|>
+{{- end }}
+{{- end }}<|im_start|>assistant
+{{ else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ end }}"""
+
+SYSTEM """Anda adalah penerjemah bahasa Indonesia informal ke bahasa Indonesia baku.
+
+Aturan:
+1. Pertahankan makna asli.
+2. Jangan menambah informasi yang tidak ada.
+3. Pertahankan nama orang, tempat, produk, angka, dan tautan.
+4. Gunakan bahasa Indonesia baku yang natural, bukan gaya surat resmi yang berlebihan.
+5. Jangan mempertahankan kata slang jika ada padanan baku yang wajar.
+6. Jika ada istilah yang tidak jelas, pilih makna yang paling masuk akal berdasarkan konteks."""
 
 PARAMETER temperature 0
 PARAMETER top_p 0.9
 PARAMETER num_predict 256
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"

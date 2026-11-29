@@ -5,7 +5,7 @@
 # /src/prepare_data.py    @username-data
 # /src/train_qlora.py     @username-ml
 # /src/evaluate.py        @username-ml
-# /src/export_gguf.py     @username-ml
+# /src/export_gguf.py     @username-deploy
 # /src/app.py             @username-deploy
 # /demo/                  @username-deploy
 # /docs/tutorial.md       @username-writer

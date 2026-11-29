@@ -52,6 +52,34 @@ def test_invalid_split_rejected() -> None:
         validate(example, load_schema())
 
 
+def test_valid_example_without_optional_terms() -> None:
+    example = {
+        "id": "slang-0003",
+        "input": "gw gak ngerti",
+        "output": "Saya tidak mengerti.",
+        "domain": "media-sosial",
+        "source": "stif",
+        "license": "MIT",
+        "split": "train",
+    }
+    validate(example, load_schema())
+
+
+def test_duplicate_formal_terms_allowed() -> None:
+    example = {
+        "id": "slang-0004",
+        "input": "gw sama aku mau makan",
+        "output": "Saya dan saya ingin makan.",
+        "slang_terms": ["gw", "aku"],
+        "formal_terms": ["saya", "saya"],
+        "domain": "umum",
+        "source": "manual",
+        "license": "MIT",
+        "split": "test_ood",
+    }
+    validate(example, load_schema())
+
+
 @pytest.mark.parametrize(
     "path",
     sorted((ROOT / "data" / "processed").glob("*.jsonl")),

@@ -12,6 +12,9 @@ pandas
 streamlit
 requests
 evaluate
+sacrebleu
 bert-score
+pyyaml
+matplotlib
 jsonschema
 pytest

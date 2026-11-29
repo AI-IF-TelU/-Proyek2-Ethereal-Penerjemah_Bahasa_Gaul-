@@ -27,3 +27,11 @@ def test_prompt_has_no_placeholder() -> None:
     text = (ROOT / "prompts" / "system_id.txt").read_text(encoding="utf-8")
     assert "TODO" not in text
     assert "TBD" not in text
+
+
+def test_modelfiles_match_system_prompt_and_stop_token() -> None:
+    system_prompt = (ROOT / "prompts" / "system_id.txt").read_text(encoding="utf-8").strip()
+    for name in ("Modelfile.base", "Modelfile.tuned"):
+        modelfile = (ROOT / "demo" / name).read_text(encoding="utf-8")
+        assert system_prompt in modelfile
+        assert 'PARAMETER stop "<|im_end|>"' in modelfile

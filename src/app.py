@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import time
+from pathlib import Path
 
 import requests
 import streamlit as st
@@ -12,20 +13,23 @@ import streamlit as st
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
 MODEL_BASE = os.getenv("MODEL_BASE", "bakuin-base")
 MODEL_TUNED = os.getenv("MODEL_TUNED", "bakuin-tuned")
+SYSTEM_PROMPT_PATH = Path(__file__).resolve().parents[1] / "prompts" / "system_id.txt"
 
-SYSTEM_PROMPT = (
-    "Anda adalah penerjemah bahasa Indonesia informal ke bahasa Indonesia baku. "
-    "Pertahankan makna, nama entitas, angka, dan tautan. Jangan menambah informasi."
-)
+
+def load_system_prompt() -> str:
+    return SYSTEM_PROMPT_PATH.read_text(encoding="utf-8").strip()
 
 
 def generate(model: str, text: str) -> tuple[str, float]:
     start = time.perf_counter()
     response = requests.post(
-        f"{OLLAMA_HOST}/api/generate",
+        f"{OLLAMA_HOST}/api/chat",
         json={
             "model": model,
-            "prompt": f"{SYSTEM_PROMPT}\n\nTeks informal:\n{text}\n\nTerjemahan baku:",
+            "messages": [
+                {"role": "system", "content": load_system_prompt()},
+                {"role": "user", "content": text},
+            ],
             "stream": False,
             "options": {"temperature": 0},
         },
@@ -33,13 +37,14 @@ def generate(model: str, text: str) -> tuple[str, float]:
     )
     response.raise_for_status()
     elapsed = time.perf_counter() - start
-    return response.json().get("response", "").strip(), elapsed
+    content = response.json().get("message", {}).get("content", "").strip()
+    return content, elapsed
 
 
 def main() -> None:
     st.set_page_config(page_title="BAKUIN", page_icon="🇮🇩", layout="wide")
     st.title("BAKUIN")
-    st.caption("Penerjemah bahasa gaul ke bahasa Indonesia baku")
+    st.caption("Penerjemah bahasa gaul ke bahasa Indonesia baku — Kelompok Ethereal")
 
     text = st.text_area(
         "Teks informal",

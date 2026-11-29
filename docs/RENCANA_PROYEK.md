@@ -5,6 +5,7 @@
 | Item | Keterangan |
 |---|---|
 | Mata kuliah | CAK4KBB3 2026-1 |
+| Kelompok | Ethereal (4 anggota) |
 | Jenis tugas | Proyek kelompok, 4 anggota |
 | Studi kasus | Penerjemah bahasa Indonesia informal/slang → bahasa Indonesia baku |
 | Model | Qwen2.5-3B-Instruct (utama), Qwen2.5-7B-Instruct (opsional jika VRAM cukup) |
@@ -12,7 +13,7 @@
 | Deployment | Ollama + Streamlit/Gradio, berjalan lokal |
 | Output | Model fine-tuned, aplikasi demo, tutorial replikasi, repo Git, video/slide |
 
-> Dokumen ini adalah rencana kerja. Nama anggota, tenggat resmi, dan pilihan media publikasi dapat disesuaikan.
+> Dokumen ini adalah rencana kerja untuk aplikasi **BAKUIN** yang dikembangkan oleh **Kelompok Ethereal**. Nama anggota, tenggat resmi, dan pilihan media publikasi dapat disesuaikan.
 
 ---
 
@@ -45,10 +46,12 @@ Contoh:
 
 | Input informal | Output baku |
 |---|---|
-| `gw tadi gak sengaja liat story lo` | `Saya tadi tidak sengaja melihat cerita Anda.` |
+| `gw tadi gak sengaja liat story lo` | `Saya tadi tidak sengaja melihat unggahan cerita Anda.` |
 | `dia tuh bucin banget` | `Dia sangat terobsesi dengan pasangannya.` |
 | `mending kita mabar aja` | `Sebaiknya kita bermain bersama saja.` |
 | `skena ini vibe-nya udah beda` | `Suasana komunitas ini sudah berbeda.` |
+
+> Catatan: Padanan istilah media sosial seperti `story` → `unggahan cerita` mengikuti panduan anotasi *code-switching* agar kalimat baku tetap natural dan tidak kaku.
 
 Masalah yang diselesaikan bukan sekadar mengganti kata, tetapi menangani:
 
@@ -105,6 +108,15 @@ Proyek dinyatakan selesai jika:
 - [ ] Progress board dan `docs/PROGRESS.md` final.
 - [ ] Pembagian kontribusi 4 anggota terbukti di repo dan presentasi.
 
+### 2.4 Prioritas Eksekusi: MVP Wajib vs Stretch Goal
+
+Agar tim tidak kehabisan waktu pada administrasi atau eksperimen sekunder sebelum tenggat, target kerja dibagi menjadi dua tingkat:
+
+| Tingkat | Ruang lingkup |
+|---|---|
+| **MVP Wajib** (target utama memenuhi 100% rubrik) | • Minimal ~2.000 pasangan bersih (termasuk valid & test)<br>• 1 baseline kamus + 1 base model (`Qwen2.5-3B-Instruct`)<br>• Fine-tuning QLoRA v1 & v2 pada `Qwen2.5-3B-Instruct`<br>• Test in-domain (STIF) + 100–200 kalimat OOD<br>• Human evaluation 30–50 sampel (2 penilai)<br>• Deployment lokal Ollama (`Q4_K_M`) + Streamlit side-by-side<br>• Tutorial lengkap bergaya santai-ringkas + screenshot + video/PDF |
+| **Stretch Goal** (dikerjakan jika waktu & VRAM mencukupi) | • Perluasan dataset hingga 2.800–3.500 pasangan<br>• Ablation studi dengan/tanpa augmentasi kamus<br>• Eksperimen `Qwen2.5-7B-Instruct` dan perbandingan LoRA rank 8 vs 16<br>• Evaluasi word-level 500 kata dari IndoCollex/Kamus Alay<br>• Perluasan human evaluation hingga 100 sampel<br>• Endpoint FastAPI tambahan |
+
 ---
 
 ## 3. Ruang Lingkup
@@ -113,7 +125,7 @@ Proyek dinyatakan selesai jika:
 
 - Teks bahasa Indonesia informal/slang pada level kalimat.
 - Singkatan umum, variasi ejaan, pengulangan huruf, partikel (`sih`, `dong`, `deh`).
-- Slang perkotaan dan sebagian slang regional yang ada di dataset.
+- Slang perkotaan dan partikel/istilah serapan regional populer (bukan kalimat penuh bahasa daerah).
 - Code-switching terbatas: istilah Inggris yang umum (`vibe`, `mindset`, `support`).
 - Normalisasi ke bahasa Indonesia baku netral.
 
@@ -166,8 +178,8 @@ flowchart LR
 
 ### 4.2 Prinsip kerja
 
-- Semua eksperimen harus dapat diulang dari skrip, bukan langkah manual di notebook saja.
-- Notebook boleh dipakai untuk eksplorasi, tetapi skrip final harus ada di `src/`.
+- Semua eksperimen harus dapat diulang dari skrip di `src/` (jalur utama yang teruji), bukan langkah manual yang hanya ada di notebook.
+- Notebook di `notebooks/` dibatasi pada 1–2 notebook ringkas (misalnya notebook Google Colab untuk training dan ekspor model) agar tidak terjadi duplikasi pemeliharaan dengan `src/`.
 - Setiap keputusan data dan hyperparameter dicatat di `docs/experiments.md`.
 - Tidak ada data uji yang masuk ke training.
 
@@ -185,8 +197,8 @@ Namun, agar tidak ada anggota yang menganggur, **pekerjaan persiapan** boleh ber
 |---|---|---|---|---|---|
 | **G0** | Dataset siap | A1 | Sumber data dan lisensi diketahui | `train/valid/test` JSONL, dataset card, statistik, panduan anotasi, audit leakage | A2 mulai training; A3 boleh buat UI mock; A4 boleh tulis outline |
 | **G1** | Baseline & training v1 | A2 | G0 lulus | Config QLoRA, log training, kurva loss, baseline base + kamus, evaluasi valid | A3 integrasi model v1; A4 siapkan rubric evaluasi |
-| **G2** | Model final | A2 | G1 lulus dan ada error analysis | Adapter/merged model, eval in-domain + OOD, tabel before/after, rekomendasi model | A3 finalisasi deployment |
-| **G3** | Deployment siap | A3 | G2 lulus | Ollama berjalan, UI side-by-side, screenshot, latency, panduan deploy | A4 final QA dan tutorial |
+| **G2** | Model final | A2 | G1 lulus dan ada error analysis | Adapter & merged model (`models/merged/`), eval in-domain + OOD, tabel before/after, rekomendasi model | A3 konversi GGUF & finalisasi deployment |
+| **G3** | Deployment siap | A3 | G2 lulus | Model GGUF (`Q4_K_M`), `Modelfile`, Ollama berjalan, UI side-by-side, screenshot, latency, panduan deploy | A4 final QA dan tutorial |
 | **G4** | QA & dokumentasi siap | A4 | G3 lulus | Test report, tutorial lengkap, troubleshooting, video/slide, checklist rubrik | Submit |
 
 Aturan gate:
@@ -222,7 +234,7 @@ A3 dan A4 memang boleh mulai lebih awal, tetapi hasil finalnya tetap menunggu ga
 Format JSONL, satu contoh per baris:
 
 ```json
-{"id":"slang-0001","input":"gw tadi gak sengaja liat story lo, ternyata lo lagi di Bandung ya?","output":"Saya tadi tidak sengaja melihat cerita Anda; ternyata Anda sedang di Bandung, ya?","slang_terms":["gw","gak","liat","story","lo"],"formal_terms":["saya","tidak","melihat","cerita","Anda"],"domain":"media sosial","source":"parallel-corpus","license":"research-only","split":"train"}
+{"id":"slang-0001","input":"gw tadi gak sengaja liat story lo, ternyata lo lagi di Bandung ya?","output":"Saya tadi tidak sengaja melihat unggahan cerita Anda; ternyata Anda sedang di Bandung, ya?","slang_terms":["gw","gak","liat","story","lo"],"formal_terms":["saya","tidak","melihat","unggahan cerita","Anda"],"domain":"media-sosial","source":"parallel-corpus","license":"research-only","split":"train"}
 ```
 
 Field wajib:
@@ -232,13 +244,20 @@ Field wajib:
 | `id` | string | Unik, mis. `slang-0001` |
 | `input` | string | Kalimat informal |
 | `output` | string | Kalimat baku |
-| `slang_terms` | list[string] | Istilah yang dinormalisasi |
-| `formal_terms` | list[string] | Padanan baku |
 | `domain` | string | `media-sosial`, `customer-service`, `kampus`, `gaming`, `ecommerce`, `umum` |
 | `source` | string | Nama dataset |
 | `license` | string | MIT, CC BY 4.0, research-only, unknown |
 | `split` | string | `train`, `valid`, `test_indomain`, `test_ood` |
+
+Field opsional:
+
+| Field | Tipe | Keterangan |
+|---|---|---|
+| `slang_terms` | list[string] | Istilah slang yang dinormalisasi (opsional di `train`/`valid`; disarankan pada subset evaluasi istilah/`test_ood`) |
+| `formal_terms` | list[string] | Padanan baku berpasangan dengan `slang_terms` (panjang sama; nilai baku boleh berulang jika dua slang berbeda memetakan ke kata baku yang sama) |
 | `notes` | string | Ambiguitas, entitas, code-switching |
+
+> Catatan: `slang_terms` dan `formal_terms` dibuat opsional di `train`/`valid` karena sumber seperti STIF dan Parallel Corpus tidak menyediakannya dan proses training QLoRA tidak memakainya. Untuk evaluasi akurasi istilah, field ini diisi secara manual atau semi-otomatis pada subset evaluasi/`test_ood`.
 
 ### 5.2 Sumber data yang sudah tersedia
 
@@ -264,12 +283,12 @@ Catatan:
 
 | Split | Target | Isi |
 |---|---:|---|
-| Train | 2.000–2.500 | Campuran domain, sudah diverifikasi |
-| Valid | 300–400 | Untuk hyperparameter dan early stopping |
-| Test in-domain | 300–363 | Gunakan test STIF |
-| Test OOD | 200–300 | Kalimat sulit dari domain lain, dikurasi manual |
+| Train | 1.800–2.500 | Campuran domain (`customer-service`, `media-sosial`, `ecommerce`, `umum`), sudah diverifikasi |
+| Valid | 250–400 | Untuk hyperparameter dan early stopping |
+| Test in-domain | 300–363 | Gunakan test STIF / domain in-domain |
+| Test OOD | 100–250 | MVP: 100; target ideal: 200–250 kalimat sulit dari domain `gaming` & `kampus` + slang baru, dikurasi manual |
 
-Total data final: **2.500–3.500 pasangan**. Kualitas lebih penting daripada jumlah.
+Total data final: **2.450–3.500 pasangan** (MVP minimal ~2.450, dan untuk cakupan minimal rubrik tetap dapat berjalan di kisaran ~2.000+ pasangan bersih). Kualitas dan kebersihan data tetap lebih penting daripada sekadar jumlah.
 
 ### 5.4 Pipeline pengumpulan dan pembersihan
 
@@ -318,9 +337,11 @@ Proses:
 
 ### 5.6 Aturan split dan anti-leakage
 
-- Split berdasarkan **sumber/domain**, bukan random baris.
+- Split berdasarkan **sumber/domain/grup**, bukan random baris.
+- **Pembagian domain**:
+  - `train`, `valid`, dan `test_indomain` berasal dari domain **`customer-service`**, **`media-sosial`**, **`ecommerce`**, dan **`umum`** (dipisahkan ketat tanpa kebocoran antar split).
+  - `test_ood` berasal khusus dari domain **`gaming`** dan **`kampus`** serta kalimat kurasi manual berisi slang baru (*unseen slang*) yang **sama sekali tidak masuk ke training/valid**.
 - Hapus near-duplicate lintas split.
-- Test OOD harus berasal dari domain yang tidak ada di training.
 - Jangan memakai test untuk memilih hyperparameter; gunakan valid.
 - Simpan daftar ID test dan jangan mengubahnya setelah training dimulai.
 
@@ -355,24 +376,41 @@ Alasan memilih Qwen2.5:
 
 - Dukungan bahasa Indonesia cukup baik.
 - Tersedia varian Instruct.
-- Ukuran 3B realistis untuk QLoRA di laptop.
-- Ekosistem Hugging Face, PEFT, TRL, dan Ollama memadai.
+- Ukuran 3B realistis untuk QLoRA di laptop maupun GPU gratis.
+- Ekosistem Hugging Face, PEFT, TRL, Unsloth, dan Ollama memadai.
 
-### 6.2 Format training
+**Opsi lingkungan training untuk replikasi:**
+- **Lokal:** GPU NVIDIA 8–16 GB VRAM (Windows dengan TRL+PEFT atau WSL2/Linux dengan Unsloth).
+- **Cloud gratis (alternatif replikasi):** Google Colab (T4 15 GB) atau Kaggle GPU untuk proses fine-tuning QLoRA, lalu hasil model diunduh sebagai GGUF dan tetap di-deploy **100% lokal via Ollama + Streamlit**.
 
-Gunakan chat template model:
+### 6.2 Format training dan sumber kebenaran prompt
+
+Gunakan **satu sumber kebenaran prompt** dari `prompts/system_id.txt` untuk training, evaluasi, dan inferensi (jangan membuat variasi prompt berbeda atau menambahkan wrapper `Teks informal:`/`Terjemahan baku:`):
+
+```text
+Anda adalah penerjemah bahasa Indonesia informal ke bahasa Indonesia baku.
+
+Aturan:
+1. Pertahankan makna asli.
+2. Jangan menambah informasi yang tidak ada.
+3. Pertahankan nama orang, tempat, produk, angka, dan tautan.
+4. Gunakan bahasa Indonesia baku yang natural, bukan gaya surat resmi yang berlebihan.
+5. Jangan mempertahankan kata slang jika ada padanan baku yang wajar.
+6. Jika ada istilah yang tidak jelas, pilih makna yang paling masuk akal berdasarkan konteks.
+```
+
+Format ChatML Qwen2.5 yang benar (setiap blok wajib ditutup `<|im_end|>`):
 
 ```text
 <|im_start|>system
-Anda adalah penerjemah bahasa Indonesia informal ke bahasa Indonesia baku.
-Pertahankan makna, nama entitas, angka, dan tautan. Jangan menambah informasi.
+{isi prompts/system_id.txt}<|im_end|>
 <|im_start|>user
-{input}
+{input}<|im_end|>
 <|im_start|>assistant
 {output}<|im_end|>
 ```
 
-Latih hanya pada token completion (mask prompt), bukan seluruh percakapan.
+> **Wajib:** Selalu gunakan `tokenizer.apply_chat_template(...)` dari Hugging Face / TRL (jangan menyusun string token spesial secara manual di script) dan latih hanya pada token completion (mask prompt), bukan seluruh percakapan.
 
 ### 6.3 Konfigurasi awal QLoRA
 
@@ -380,7 +418,7 @@ Latih hanya pada token completion (mask prompt), bukan seluruh percakapan.
 model_name_or_path: Qwen/Qwen2.5-3B-Instruct
 load_in_4bit: true
 bnb_4bit_quant_type: nf4
-bnb_4bit_compute_dtype: bfloat16
+bnb_4bit_compute_dtype: auto   # bfloat16 (Ampere+: RTX 30xx/40xx/L4/A100) atau float16 (Turing/Colab T4)
 lora_r: 16
 lora_alpha: 32
 lora_dropout: 0.05
@@ -396,18 +434,22 @@ learning_rate: 2.0e-4
 num_train_epochs: 3
 per_device_train_batch_size: 1
 gradient_accumulation_steps: 8
-max_seq_length: 1024
+max_seq_length: 512            # bisa 256 untuk kalimat pendek agar lebih hemat VRAM
+gradient_checkpointing: true
 warmup_ratio: 0.03
 lr_scheduler_type: cosine
 logging_steps: 10
 eval_strategy: steps
+eval_steps: 50
 save_strategy: steps
+save_steps: 50
 ```
 
 Catatan:
 
-- Jika OOM: turunkan `max_seq_length` ke 512/768, kurangi batch, atau gradient checkpointing.
-- Jika loss tidak turun: cek format chat, masking, learning rate, dan kualitas data.
+- GPU Turing (GTX 16xx, RTX 20xx, Colab T4) tidak mendukung `bfloat16` secara native; nilai `auto` di script harus mendeteksi `torch.cuda.is_bf16_supported()` dan otomatis fallback ke `float16`.
+- Jika OOM: turunkan `max_seq_length` ke 256, atau kurangi `per_device_train_batch_size` / naikkan `gradient_accumulation_steps`.
+- Jika loss tidak turun: cek format chat (`apply_chat_template`), masking completion-only, learning rate, dan kualitas data.
 - Jika overfit: tambah dropout, kurangi epoch, atau tambah data.
 - Simpan log training dan kurva loss.
 
@@ -434,13 +476,14 @@ Dictionary baseline penting karena task ini terlihat sederhana; model harus terb
 
 Jika waktu memungkinkan, bandingkan 3B vs 7B dan LoRA rank 8 vs 16.
 
-### 6.6 Export
+### 6.6 Export dan konversi GGUF
 
-1. Merge LoRA adapter ke model base.
-2. Konversi ke GGUF `f16`.
-3. Kuantisasi ke `Q4_K_M`.
-4. Buat `Modelfile` Ollama.
-5. Uji dengan prompt yang sama seperti evaluasi.
+1. **A2 (ML Engineer)** melakukan merge LoRA adapter ke model base menjadi Hugging Face model utuh di `models/merged/`.
+2. **A3 (Deployment Specialist)** mengonversi `models/merged/` (dan base model pembanding jika pakai GGUF lokal) melalui salah satu dari dua jalur:
+   - **Jalur A (Paling praktis — Unsloth di Colab/WSL2):** jalankan `model.save_pretrained_gguf(..., quantization_method="q4_k_m")` untuk langsung menghasilkan GGUF `Q4_K_M`.
+   - **Jalur B (`llama.cpp` lokal):** konversi `models/merged/` ke GGUF `f16` memakai `convert_hf_to_gguf.py`, lalu kuantisasi ke `Q4_K_M` memakai binary rilis `llama-quantize` (tanpa perlu compile dari source di Windows).
+3. Buat `demo/Modelfile.base` dan `demo/Modelfile.tuned` dengan `TEMPLATE` ChatML identik, `SYSTEM` dari `prompts/system_id.txt`, `PARAMETER stop "<|im_end|>"`, `PARAMETER temperature 0`, dan kuantisasi setara (`Q4_K_M`) agar perbandingan adil.
+4. Uji via `ollama run` dan endpoint `/api/chat` dengan prompt yang sama seperti evaluasi.
 
 ---
 
@@ -477,7 +520,7 @@ flowchart LR
 - Salin output.
 - Waktu respons.
 - Contoh prompt yang bisa diklik.
-- Mode penjelasan: daftar slang yang dinormalisasi.
+- Mode penjelasan: daftar slang yang dinormalisasi (dihitung di sisi Python menggunakan `difflib` + lookup kamus `data/lexicon/`, bukan meminta LLM fine-tuned mengeluarkan teks penjelasan tambahan agar format output model tetap bersih).
 
 ### 7.4 Skenario demo
 
@@ -485,7 +528,7 @@ flowchart LR
 |---|---|---|---|
 | 1 | Slang umum | `gw gak ngerti maksud lo` | Base bisa benar; tuned konsisten |
 | 2 | Ambiguitas | `dia tuh bucin banget` | Tuned memberi makna, bukan sekadar mengganti kata |
-| 3 | Regional | `aku nggeh setuju` | Tuned menangani variasi regional |
+| 3 | Serapan regional | `jangan ngegas gitu dong, santuy aja rek` | Tuned menangani slang + partikel serapan regional populer tanpa keluar ke bahasa daerah penuh |
 | 4 | Code-switching | `vibe-nya udah beda` | Tuned memadankan istilah Inggris |
 | 5 | Entitas | `gue ketemu Budi di Bandung jam 3` | Nama dan angka dipertahankan |
 | 6 | Singkatan | `besok kita otw jam 8 ya` | Ekspansi singkatan |
@@ -517,10 +560,10 @@ Target: demo berjalan **offline** setelah model dan dependensi terpasang.
 
 | Test | Jumlah | Isi |
 |---|---:|---|
-| In-domain | 300–363 | Test STIF |
-| OOD | 200–300 | Media sosial, kampus, gaming, e-commerce |
-| Word-level | 500 | Kata dari IndoCollex/Kamus Alay |
-| Human evaluation | 100 | Sampel acak dari test |
+| In-domain | 300–363 | Test STIF / domain `customer-service`, `media-sosial`, `ecommerce`, `umum` |
+| OOD | 100–250 | MVP: 100; target ideal: 200–250 kalimat dari domain `gaming` & `kampus` + slang baru (*unseen slang*) |
+| Word-level (Stretch) | 500 | Kata dari IndoCollex/Kamus Alay |
+| Human evaluation | 30–100 | MVP: 30–50 sampel acak; target ideal: 100 sampel dari test |
 
 ### 8.2 Metrik
 
@@ -537,7 +580,7 @@ Target: demo berjalan **offline** setelah model dan dependensi terpasang.
 
 ### 8.3 Protokol human evaluation
 
-- 100 sampel acak, stratified per kategori.
+- 30–50 sampel acak (MVP) hingga 100 sampel (target ideal), stratified per kategori.
 - Dua penilai per sampel.
 - Skala 1–5 untuk adequacy, fluency, formality.
 - Hitung rata-rata dan kappa/agreement.
@@ -590,9 +633,9 @@ Aturan:
 | Peran | Anggota | Fokus | Deliverable utama |
 |---|---|---|---|
 | Data Engineer & Prep Specialist | [Nama 1] | Dataset, cleaning, anotasi, split | `data/processed/*.jsonl`, dataset card |
-| ML/Fine-Tuning Engineer | [Nama 2] | Training, evaluasi model, export | Adapter, log, kurva loss, model GGUF |
-| Deployment & Integration Specialist | [Nama 3] | Ollama, UI, API, benchmark | Aplikasi demo, README deployment |
-| Technical Writer & QA Engineer | [Nama 4] | Pengujian, tutorial, presentasi | Laporan tutorial, test report, video/slide |
+| ML/Fine-Tuning Engineer | [Nama 2] | Training, evaluasi otomatis, error analysis, merge model | Adapter, merged model (`models/merged/`), log, kurva loss |
+| Deployment & Integration Specialist | [Nama 3] | Konversi GGUF, Ollama, UI, benchmark | Model GGUF (`Q4_K_M`), `Modelfile`, aplikasi demo, README deployment |
+| Technical Writer & QA Engineer | [Nama 4] | Pengujian, human eval, tutorial, presentasi | Laporan tutorial, test report, human eval, video/slide |
 
 ### 9.2 RACI
 
@@ -601,8 +644,9 @@ Aturan:
 | Pengumpulan dataset | A/R | C | I | C |
 | Cleaning & anotasi | A/R | C | I | C |
 | Baseline & training | C | A/R | I | C |
-| Evaluasi model | C | C | C | A/R |
-| Export & deployment | I | C | A/R | C |
+| Evaluasi metrik otomatis & error analysis | C | A/R | I | C |
+| Human evaluation & QA fungsional | C | C | C | A/R |
+| Export GGUF & deployment | I | C | A/R | C |
 | Dokumentasi | C | C | C | A/R |
 | Presentasi | R | R | R | A/R |
 
@@ -647,7 +691,7 @@ Tugas:
 - [ ] Latih QLoRA v1; simpan log dan kurva loss.
 - [ ] Evaluasi di valid dan test in-domain/OOD.
 - [ ] Lakukan error analysis; latih v2.
-- [ ] Simpan adapter, merged model, dan skrip export.
+- [ ] Simpan adapter dan lakukan merge ke `models/merged/` (siap dikonversi ke GGUF).
 - [ ] Buat `reports/training_report.md`.
 
 Acceptance criteria:
@@ -656,16 +700,16 @@ Acceptance criteria:
 - Hyperparameter terdokumentasi.
 - Ada perbandingan base vs tuned.
 - Ada analisis error, bukan hanya skor.
-- Model dapat diekspor ke GGUF.
+- Model merged (`models/merged/`) valid dan siap dikonversi ke GGUF.
 
 ### 9.5 Anggota 3 — Deployment & Integration Specialist
 
-**Tujuan:** membuat model dapat dijalankan dan didemokan secara lokal.
+**Tujuan:** mengonversi model ke GGUF dan membuat model dapat dijalankan serta didemokan secara lokal.
 
 Tugas:
 
-- [ ] Konversi model ke GGUF `f16`, lalu `Q4_K_M`.
-- [ ] Buat `Modelfile` untuk `bakuin-base` dan `bakuin-tuned`.
+- [ ] Implementasikan/jalankan `src/export_gguf.py` (Unsloth atau `llama.cpp` `convert_hf_to_gguf.py` + `llama-quantize`) untuk konversi `models/merged/` ke GGUF `f16` → `Q4_K_M`.
+- [ ] Buat `demo/Modelfile.base` dan `demo/Modelfile.tuned` untuk `bakuin-base` dan `bakuin-tuned`.
 - [ ] Uji Ollama via CLI.
 - [ ] Bangun UI Streamlit/Gradio.
 - [ ] Tampilkan side-by-side base vs tuned.
@@ -726,8 +770,8 @@ Setiap perpindahan tahap wajib punya artefak dan checklist. Jangan hanya mengand
 | Dari | Ke | Artefak wajib | Kriteria siap |
 |---|---|---|---|
 | A1 → A2 | Data → ML | `train.jsonl`, `valid.jsonl`, `test_indomain.jsonl`, `test_ood.jsonl`, `DATASET_CARD.md`, `SOURCES.md`, statistik | Skrip `prepare_data.py` bisa dijalankan ulang; tidak ada leakage; lisensi tercatat |
-| A2 → A3 | ML → Deploy | Adapter/merged model, tokenizer, config, `training_report.md`, `evaluation_report.md`, prompt template | Model bisa di-load; output contoh tersedia; metrik base vs tuned ada |
-| A3 → A4 | Deploy → QA | `app.py`, `Modelfile`, `requirements.txt`, screenshot, latency, known bugs | UI berjalan lokal; base vs tuned tampil; fresh clone berhasil |
+| A2 → A3 | ML → Deploy | Adapter & merged model (`models/merged/`), tokenizer, config, `training_report.md`, `evaluation_report.md`, prompt template | Model merged bisa di-load dan siap konversi GGUF; output contoh tersedia; metrik base vs tuned ada |
+| A3 → A4 | Deploy → QA | Model GGUF `Q4_K_M`, `app.py`, `demo/Modelfile.*`, `requirements.txt`, screenshot, latency, known bugs | UI berjalan lokal via `/api/chat`; base vs tuned tampil; fresh clone berhasil |
 | A4 → All | QA → Final | Test report, human eval, tutorial, troubleshooting, checklist rubrik | Semua acceptance criteria terpenuhi; tidak ada blocker kritis |
 
 Template handoff disimpan di `docs/handoffs/`:
@@ -789,8 +833,8 @@ Isi minimal setiap handoff:
 | 1 | — | Setup & audit data | Unduh, cek lisensi, statistik awal | Setup environment, baseline base | Riset Ollama/UI | Susun outline tutorial & test plan |
 | 2 | **G0** | Dataset siap | Cleaning, anotasi, split, dataset card | Baseline dictionary | Prototipe UI dengan data dummy | Dokumentasi dataset |
 | 3 | **G1** | Training v1 | Finalisasi train/valid | QLoRA v1, log loss | UI dummy | Dokumentasi training |
-| 4 | **G2** | Evaluasi & model final | Audit leakage | Error analysis, QLoRA v2, export | Integrasi model | Human eval |
-| 5 | **G3** | Deployment siap | Dataset card final | Model card | Demo final, benchmark | Tutorial lengkap, troubleshooting |
+| 4 | **G2** | Evaluasi & model final | Audit leakage | Error analysis, QLoRA v2, merge model | Persiapan konversi GGUF | Human eval |
+| 5 | **G3** | Deployment siap | Dataset card final | Model card | Konversi GGUF, demo final, benchmark | Tutorial lengkap, troubleshooting |
 | 6 | **G4** | QA & finalisasi | Arsip data | Dukungan teknis | Uji fresh clone | Video/slide, presentasi, cek rubrik |
 
 Aturan timeline:
@@ -833,10 +877,7 @@ bakuin/
 │   │   └── test_ood.jsonl
 │   └── lexicon/
 ├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_baseline.ipynb
-│   ├── 03_finetune_qlora.ipynb
-│   └── 04_evaluation.ipynb
+│   └── 01_colab_finetune_and_export.ipynb
 ├── src/
 │   ├── prepare_data.py
 │   ├── baseline_dictionary.py
@@ -977,11 +1018,15 @@ Oleh: [Nama]
 
 | ID | Task | Owner | Gate | Status | Artefak | Blocker | Update |
 |---|---|---|---|---|---|---|---|
-| T-001 | Unduh dan audit dataset | A1 | G0 | SEDANG | `data/SOURCES.md` | - | 2026-01-01 |
-| T-002 | Cleaning dan dedup | A1 | G0 | BELUM | `data/processed/` | - | - |
-| T-003 | Setup environment | A2 | G1 | SELESAI | `docs/experiments.md` | - | 2026-01-01 |
-| T-004 | UI mock | A3 | G3 | PREP | `demo/mock.png` | - | 2026-01-01 |
-| T-005 | Test plan | A4 | G4 | PREP | `docs/evaluation.md` | - | 2026-01-01 |
+| T-001 | Audit sumber dan lisensi | A1 | G0 | SEDANG | `data/SOURCES.md` | - | 2026-01-01 |
+| T-002 | Cleaning dan dedup | A1 | G0 | BELUM | `data/interim/` | - | - |
+| T-003 | Anotasi dan split | A1 | G0 | BELUM | `data/processed/` | - | - |
+| T-004 | Baseline dan QLoRA v1 | A2 | G1 | BELUM | `reports/training_report.md` | - | - |
+| T-005 | Evaluasi dan QLoRA v2 | A2 | G2 | BELUM | `reports/evaluation_report.md` | - | - |
+| T-006 | Export GGUF | A3 | G3 | BELUM | `models/gguf/` | - | - |
+| T-007 | Ollama dan UI | A3 | G3 | PREP | `src/app.py` | - | 2026-01-01 |
+| T-008 | Tutorial dan QA | A4 | G4 | PREP | `docs/tutorial.md` | - | 2026-01-01 |
+| T-009 | Video/slide | A4 | G4 | BELUM | `video/link.md` | - | - |
 ```
 
 #### Aturan update
@@ -1190,7 +1235,9 @@ Dengan struktur ini, anggota dengan model AI berbeda tetap membaca konteks yang 
 
 ### 12.1 Struktur tutorial
 
-1. **Cover & ringkasan** — judul, anggota, demo GIF/screenshot.
+> **Gaya penulisan tutorial:** Sesuai Panduan Proyek 2, tulis `docs/tutorial.md` dan `README.md` dengan **bahasa yang santai namun ringkas, sangat jelas, mudah diikuti langkah demi langkah**, serta dilengkapi ilustrasi pendukung (diagram arsitektur, screenshot konfigurasi/loss, contoh output). Hindari gaya dokumen yang terlalu kaku atau birokratis.
+
+1. **Cover & ringkasan** — judul, anggota kelompok Ethereal, demo GIF/screenshot.
 2. **Latar belakang** — masalah slang dan tujuan.
 3. **Arsitektur** — diagram alur data dan model.
 4. **Prasyarat** — hardware, OS, Python, CUDA/Ollama.
@@ -1396,27 +1443,72 @@ pandas
 streamlit
 requests
 evaluate
+sacrebleu
 bert-score
+pyyaml
+matplotlib
+jsonschema
+pytest
 ```
 
-### 16.3 Prompt template
+### 16.3 Prompt template (identik dengan `prompts/system_id.txt`)
 
 ```text
 Anda adalah penerjemah bahasa Indonesia informal ke bahasa Indonesia baku.
+
 Aturan:
 1. Pertahankan makna asli.
-2. Jangan menambah informasi.
+2. Jangan menambah informasi yang tidak ada.
 3. Pertahankan nama orang, tempat, produk, angka, dan tautan.
-4. Gunakan bahasa Indonesia baku yang natural.
-5. Jangan mempertahankan kata slang jika ada padanan baku.
-
-Teks informal:
-{input}
-
-Terjemahan baku:
+4. Gunakan bahasa Indonesia baku yang natural, bukan gaya surat resmi yang berlebihan.
+5. Jangan mempertahankan kata slang jika ada padanan baku yang wajar.
+6. Jika ada istilah yang tidak jelas, pilih makna yang paling masuk akal berdasarkan konteks.
 ```
 
-### 16.4 Format evaluasi
+### 16.4 Contoh `Modelfile` Ollama (Qwen2.5 ChatML)
+
+```dockerfile
+FROM ./models/gguf/bakuin-tuned-q4_k_m.gguf
+
+TEMPLATE """{{- if .Messages }}
+{{- if or .System .Tools }}<|im_start|>system
+{{- if .System }}
+{{ .System }}
+{{- end }}<|im_end|>
+{{- end }}
+{{- range $i, $_ := .Messages }}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{- else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}<|im_end|>
+{{- end }}
+{{- end }}<|im_start|>assistant
+{{ else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ end }}"""
+
+SYSTEM """Anda adalah penerjemah bahasa Indonesia informal ke bahasa Indonesia baku.
+
+Aturan:
+1. Pertahankan makna asli.
+2. Jangan menambah informasi yang tidak ada.
+3. Pertahankan nama orang, tempat, produk, angka, dan tautan.
+4. Gunakan bahasa Indonesia baku yang natural, bukan gaya surat resmi yang berlebihan.
+5. Jangan mempertahankan kata slang jika ada padanan baku yang wajar.
+6. Jika ada istilah yang tidak jelas, pilih makna yang paling masuk akal berdasarkan konteks."""
+
+PARAMETER temperature 0
+PARAMETER top_p 0.9
+PARAMETER num_predict 256
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+```
+
+### 16.5 Format evaluasi
 
 Simpan `reports/eval_predictions.csv`:
 
@@ -1424,19 +1516,19 @@ Simpan `reports/eval_predictions.csv`:
 id,input,reference,base_output,tuned_output,dictionary_output,chrf_base,chrf_tuned,correct_base,correct_tuned,notes
 ```
 
-### 16.5 Troubleshooting yang harus didokumentasikan
+### 16.6 Troubleshooting yang harus didokumentasikan
 
 | Gejala | Penyebab umum | Solusi |
 |---|---|---|
-| CUDA OOM | Sequence/batch terlalu besar | Turunkan seq, batch, gradient checkpointing |
-| Loss tidak turun | Chat template/masking salah | Cek format, label mask, LR |
-| Output mengulang | Overfit/data kecil | Tambah data, kurangi epoch |
-| GGUF gagal | Adapter belum di-merge | Merge lalu convert |
+| CUDA OOM | Sequence/batch terlalu besar | Turunkan seq ke 256, kurangi batch, aktifkan gradient checkpointing |
+| Loss tidak turun | Chat template/masking salah | Cek `apply_chat_template`, label mask, LR |
+| Output mengulang | Overfit / stop token hilang | Tambah data, kurangi epoch, pasang `stop "<|im_end|>"` di Modelfile |
+| GGUF gagal | Adapter belum di-merge | Merge ke `models/merged/` lalu convert |
 | Ollama tidak menemukan model | Modelfile/path salah | Cek `ollama list`, path GGUF |
 | UI tidak connect | Ollama tidak berjalan | Jalankan `ollama serve` |
 | Unicode rusak | Encoding | Gunakan UTF-8 |
 
-### 16.6 Referensi
+### 16.7 Referensi
 
 - Panduan Proyek 2 — Local LLM, CAK4KBB3 2026-1.
 - [STIF-Indonesia](https://github.com/haryoa/stif-indonesia)

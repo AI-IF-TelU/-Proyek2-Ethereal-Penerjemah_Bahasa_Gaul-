@@ -23,7 +23,7 @@ Menjalankan model fine-tuned di Ollama dan membuat UI side-by-side.
 
 ## Input
 
-- `models/gguf/bakuin-q4_k_m.gguf`
+- `models/gguf/bakuin-tuned-q4_k_m.gguf`
 - `models/gguf/bakuin-base-q4_k_m.gguf`
 
 ## Output

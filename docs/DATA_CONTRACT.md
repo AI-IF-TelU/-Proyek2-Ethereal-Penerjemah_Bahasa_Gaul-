@@ -13,8 +13,8 @@ JSONL, satu objek per baris. Encoding UTF-8. Tidak ada baris kosong di file fina
 | `id` | string | ya | Unik, pola `slang-000001` |
 | `input` | string | ya | Kalimat informal, minimal 1 karakter |
 | `output` | string | ya | Kalimat baku, minimal 1 karakter |
-| `slang_terms` | array[string] | ya | Unik; boleh kosong jika tidak ada slang |
-| `formal_terms` | array[string] | ya | Panjang sama dengan `slang_terms` |
+| `slang_terms` | array[string] | tidak | Opsional di `train`/`valid`; disarankan pada subset evaluasi istilah/`test_ood` |
+| `formal_terms` | array[string] | tidak | Opsional; jika diisi, panjang harus sama dengan `slang_terms` (nilai baku boleh berulang) |
 | `domain` | enum | ya | media-sosial, customer-service, kampus, gaming, ecommerce, umum |
 | `source` | string | ya | Nama sumber, mis. `stif`, `parallel-corpus` |
 | `license` | string | ya | MIT, CC BY 4.0, research-only, unknown |
@@ -35,12 +35,12 @@ JSONL, satu objek per baris. Encoding UTF-8. Tidak ada baris kosong di file fina
 
 | Split | Aturan |
 |---|---|
-| train | 70–80% data bersih |
+| train | 70–80% data bersih (`customer-service`, `media-sosial`, `ecommerce`, `umum`) |
 | valid | 10–15%, untuk hyperparameter |
-| test_indomain | Test resmi STIF atau split sumber |
-| test_ood | 200–300 kalimat manual dari domain berbeda |
+| test_indomain | Test resmi STIF atau split in-domain |
+| test_ood | 100–250 kalimat manual dari domain `gaming` & `kampus` + slang baru (*unseen slang*) |
 
-Split berdasarkan sumber/domain, bukan random baris.
+Split berdasarkan sumber/domain/grup, bukan random baris. Domain OOD (`gaming`, `kampus`) tidak boleh masuk ke `train` atau `valid`.
 
 ## Contoh valid
 

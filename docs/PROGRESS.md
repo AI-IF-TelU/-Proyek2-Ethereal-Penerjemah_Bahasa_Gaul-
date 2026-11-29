@@ -22,7 +22,7 @@ Oleh: scaffold
 | T-003 | Anotasi dan split | A1 | G0 | BELUM | `data/processed/` | - | - |
 | T-004 | Baseline dan QLoRA v1 | A2 | G1 | BELUM | `reports/training_report.md` | - | - |
 | T-005 | Evaluasi dan QLoRA v2 | A2 | G2 | BELUM | `reports/evaluation_report.md` | - | - |
-| T-006 | Export GGUF | A2 | G2 | BELUM | `models/gguf/` | - | - |
+| T-006 | Export GGUF | A3 | G3 | BELUM | `models/gguf/` | - | - |
 | T-007 | Ollama dan UI | A3 | G3 | BELUM | `src/app.py` | - | - |
 | T-008 | Tutorial dan QA | A4 | G4 | BELUM | `docs/tutorial.md` | - | - |
 | T-009 | Video/slide | A4 | G4 | BELUM | `video/link.md` | - | - |

@@ -1,8 +1,8 @@
 # BAKUIN
 
-**Penerjemah Bahasa Gaul ke Bahasa Indonesia Baku**
+**Penerjemah Bahasa Gaul ke Bahasa Indonesia Baku — oleh Kelompok Ethereal**
 
-BAKUIN adalah proyek fine-tuning Local LLM untuk mengubah kalimat bahasa Indonesia informal/slang menjadi bahasa Indonesia baku yang tetap mempertahankan makna. Model utama yang direncanakan adalah **Qwen2.5-3B-Instruct** dengan **QLoRA**, diekspor ke **GGUF** dan dijalankan lokal melalui **Ollama** + **Streamlit**.
+BAKUIN adalah proyek fine-tuning Local LLM oleh **Kelompok Ethereal** untuk mengubah kalimat bahasa Indonesia informal/slang menjadi bahasa Indonesia baku yang tetap mempertahankan makna. Model utama yang direncanakan adalah **Qwen2.5-3B-Instruct** dengan **QLoRA**, diekspor ke **GGUF** dan dijalankan lokal melalui **Ollama** + **Streamlit**.
 
 > Status: **scaffold**. Model, dataset, dan hasil evaluasi belum diisi. Lihat [`docs/PROGRESS.md`](docs/PROGRESS.md) untuk status terbaru.
 
@@ -63,13 +63,13 @@ Rencana sumber data:
 
 Detail ada di [`data/SOURCES.md`](data/SOURCES.md) dan [`data/DATASET_CARD.md`](data/DATASET_CARD.md). Jangan commit data mentah yang lisensinya tidak jelas.
 
-## Tim
+## Tim — Kelompok Ethereal
 
 | Peran | Nama | Fokus |
 |---|---|---|
 | Data Engineer & Prep Specialist | [Nama 1] | Dataset, cleaning, anotasi, split |
-| ML/Fine-Tuning Engineer | [Nama 2] | Training, evaluasi, export |
-| Deployment & Integration | [Nama 3] | Ollama, UI, benchmark |
+| ML/Fine-Tuning Engineer | [Nama 2] | Training, evaluasi otomatis, merge model |
+| Deployment & Integration | [Nama 3] | Konversi GGUF, Ollama, UI, benchmark |
 | Technical Writer & QA | [Nama 4] | Tutorial, testing, publikasi |
 
 ## Untuk anggota dan AI

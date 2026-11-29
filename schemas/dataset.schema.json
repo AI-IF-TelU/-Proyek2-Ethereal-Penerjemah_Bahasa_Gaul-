@@ -8,8 +8,6 @@
     "id",
     "input",
     "output",
-    "slang_terms",
-    "formal_terms",
     "domain",
     "source",
     "license",
@@ -35,8 +33,7 @@
     },
     "formal_terms": {
       "type": "array",
-      "items": { "type": "string" },
-      "uniqueItems": true
+      "items": { "type": "string" }
     },
     "domain": {
       "type": "string",
