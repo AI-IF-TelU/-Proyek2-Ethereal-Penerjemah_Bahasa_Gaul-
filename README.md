@@ -2,7 +2,7 @@
 
 **Penerjemah Bahasa Gaul ke Bahasa Indonesia Baku — oleh Kelompok Ethereal**
 
-BAKUIN adalah proyek fine-tuning Local LLM oleh **Kelompok Ethereal** untuk mengubah kalimat bahasa Indonesia informal/slang menjadi bahasa Indonesia baku yang tetap mempertahankan makna. Model utama yang direncanakan adalah **Qwen2.5-3B-Instruct** dengan **QLoRA**, diekspor ke **GGUF** dan dijalankan lokal melalui **Ollama** + **Streamlit**.
+BAKUIN adalah proyek fine-tuning Local LLM oleh **Kelompok Ethereal** untuk mengubah kalimat bahasa Indonesia informal/slang menjadi bahasa Indonesia baku yang tetap mempertahankan makna. Model utama yang direncanakan adalah **Qwen2.5-3B-Instruct** dengan **QLoRA** (dilatih di **Google Colab** melalui `notebooks/01_colab_finetune_and_export.ipynb`), lalu diekspor ke **GGUF** dan dijalankan **100% lokal** melalui **Ollama** + **Streamlit**.
 
 > Status: **scaffold**. Model, dataset, dan hasil evaluasi belum diisi. Lihat [`docs/PROGRESS.md`](docs/PROGRESS.md) untuk status terbaru.
 
@@ -65,12 +65,14 @@ Detail ada di [`data/SOURCES.md`](data/SOURCES.md) dan [`data/DATASET_CARD.md`](
 
 ## Tim — Kelompok Ethereal
 
-| Peran | Nama | Fokus |
-|---|---|---|
-| Data Engineer & Prep Specialist | [Nama 1] | Dataset, cleaning, anotasi, split |
-| ML/Fine-Tuning Engineer | [Nama 2] | Training, evaluasi otomatis, merge model |
-| Deployment & Integration | [Nama 3] | Konversi GGUF, Ollama, UI, benchmark |
-| Technical Writer & QA | [Nama 4] | Tutorial, testing, publikasi |
+> **Tenggat resmi:** Presentasi & Demo Live **17 Desember 2026** · Commit Final **24 Desember 2026**.
+
+| Kode | Peran | Nama | NIM | Fokus |
+|---|---|---|---|---|
+| A1 | Data Engineer & Prep Specialist | Samuel Aaron | `103012580024` | Dataset, cleaning, anotasi, split |
+| A2 | ML/Fine-Tuning Engineer | Marthin M. Tambunan | `103012580055` | Training, evaluasi otomatis, merge model |
+| A3 | Deployment & Integration | Hafiz Fajar Ramadhan | `103012430027` | Konversi GGUF, Ollama, UI, benchmark |
+| A4 | Technical Writer & QA | Muhammad Rafiq Abdurrasyid | `103012400240` | Tutorial, human eval, testing, publikasi |
 
 ## Untuk anggota dan AI
 

@@ -6,10 +6,12 @@
 |---|---|
 | Mata kuliah | CAK4KBB3 2026-1 |
 | Kelompok | Ethereal (4 anggota) |
+| Tenggat resmi | Presentasi: 17 Desember 2026 · Commit final: 24 Desember 2026 |
 | Jenis tugas | Proyek kelompok, 4 anggota |
 | Studi kasus | Penerjemah bahasa Indonesia informal/slang → bahasa Indonesia baku |
 | Model | Qwen2.5-3B-Instruct (utama), Qwen2.5-7B-Instruct (opsional jika VRAM cukup) |
 | Metode | QLoRA 4-bit + LoRA adapter |
+| Lingkungan training | Google Colab (T4 gratis / L4–A100 Colab Pro); deployment 100% lokal |
 | Deployment | Ollama + Streamlit/Gradio, berjalan lokal |
 | Output | Model fine-tuned, aplikasi demo, tutorial replikasi, repo Git, video/slide |
 
@@ -379,9 +381,10 @@ Alasan memilih Qwen2.5:
 - Ukuran 3B realistis untuk QLoRA di laptop maupun GPU gratis.
 - Ekosistem Hugging Face, PEFT, TRL, Unsloth, dan Ollama memadai.
 
-**Opsi lingkungan training untuk replikasi:**
-- **Lokal:** GPU NVIDIA 8–16 GB VRAM (Windows dengan TRL+PEFT atau WSL2/Linux dengan Unsloth).
-- **Cloud gratis (alternatif replikasi):** Google Colab (T4 15 GB) atau Kaggle GPU untuk proses fine-tuning QLoRA, lalu hasil model diunduh sebagai GGUF dan tetap di-deploy **100% lokal via Ollama + Streamlit**.
+**Keputusan lingkungan training tim (Google Colab):**
+- **Utama:** **Google Colab** (`notebooks/01_colab_finetune_and_export.ipynb`) — gunakan **T4** untuk debug/*dry-run*, dan **L4 (*sweet spot*) / A100 Colab Pro** untuk training QLoRA v1/v2 serta merge & ekspor GGUF; tetap kompatibel di T4 gratis (`bnb_4bit_compute_dtype: auto`, `max_seq_length: 512`) untuk replikasi pembaca.
+- **Pertukaran artefak:** Simpan checkpoint, `models/adapter/`, `models/merged/`, dan file `.gguf` di folder **Google Drive bersama** (tidak di-commit ke Git).
+- **Cadangan/Opsional:** GPU NVIDIA lokal 8–16 GB VRAM jika ingin eksperimen offline; **deployment tetap 100% lokal via Ollama + Streamlit**.
 
 ### 6.2 Format training dan sumber kebenaran prompt
 
@@ -480,8 +483,8 @@ Jika waktu memungkinkan, bandingkan 3B vs 7B dan LoRA rank 8 vs 16.
 
 1. **A2 (ML Engineer)** melakukan merge LoRA adapter ke model base menjadi Hugging Face model utuh di `models/merged/`.
 2. **A3 (Deployment Specialist)** mengonversi `models/merged/` (dan base model pembanding jika pakai GGUF lokal) melalui salah satu dari dua jalur:
-   - **Jalur A (Paling praktis — Unsloth di Colab/WSL2):** jalankan `model.save_pretrained_gguf(..., quantization_method="q4_k_m")` untuk langsung menghasilkan GGUF `Q4_K_M`.
-   - **Jalur B (`llama.cpp` lokal):** konversi `models/merged/` ke GGUF `f16` memakai `convert_hf_to_gguf.py`, lalu kuantisasi ke `Q4_K_M` memakai binary rilis `llama-quantize` (tanpa perlu compile dari source di Windows).
+   - **Jalur Utama (Unsloth di Google Colab):** jalankan `model.save_pretrained_gguf(..., quantization_method="q4_k_m")` di `notebooks/01_colab_finetune_and_export.ipynb`, simpan ke Google Drive bersama, lalu unduh ke `models/gguf/` lokal.
+   - **Jalur Cadangan (`llama.cpp` lokal):** konversi `models/merged/` ke GGUF `f16` memakai `convert_hf_to_gguf.py`, lalu kuantisasi ke `Q4_K_M` memakai binary rilis `llama-quantize` (tanpa perlu compile dari source di Windows).
 3. Buat `demo/Modelfile.base` dan `demo/Modelfile.tuned` dengan `TEMPLATE` ChatML identik, `SYSTEM` dari `prompts/system_id.txt`, `PARAMETER stop "<|im_end|>"`, `PARAMETER temperature 0`, dan kuantisasi setara (`Q4_K_M`) agar perbandingan adil.
 4. Uji via `ollama run` dan endpoint `/api/chat` dengan prompt yang sama seperti evaluasi.
 
@@ -632,10 +635,10 @@ Aturan:
 
 | Peran | Anggota | Fokus | Deliverable utama |
 |---|---|---|---|
-| Data Engineer & Prep Specialist | [Nama 1] | Dataset, cleaning, anotasi, split | `data/processed/*.jsonl`, dataset card |
-| ML/Fine-Tuning Engineer | [Nama 2] | Training, evaluasi otomatis, error analysis, merge model | Adapter, merged model (`models/merged/`), log, kurva loss |
-| Deployment & Integration Specialist | [Nama 3] | Konversi GGUF, Ollama, UI, benchmark | Model GGUF (`Q4_K_M`), `Modelfile`, aplikasi demo, README deployment |
-| Technical Writer & QA Engineer | [Nama 4] | Pengujian, human eval, tutorial, presentasi | Laporan tutorial, test report, human eval, video/slide |
+| Data Engineer & Prep Specialist | Samuel Aaron (`103012580024`) | Dataset, cleaning, anotasi, split | `data/processed/*.jsonl`, dataset card |
+| ML/Fine-Tuning Engineer | Marthin M. Tambunan (`103012580055`) | Training, evaluasi otomatis, error analysis, merge model | Adapter, merged model (`models/merged/`), log, kurva loss |
+| Deployment & Integration Specialist | Hafiz Fajar Ramadhan (`103012430027`) | Konversi GGUF, Ollama, UI, benchmark | Model GGUF (`Q4_K_M`), `Modelfile`, aplikasi demo, README deployment |
+| Technical Writer & QA Engineer | Muhammad Rafiq Abdurrasyid (`103012400240`) | Pengujian, human eval, tutorial, presentasi | Laporan tutorial, test report, human eval, video/slide |
 
 ### 9.2 RACI
 
@@ -683,8 +686,8 @@ Acceptance criteria:
 
 Tugas:
 
-- [ ] Siapkan environment: Python, CUDA, PyTorch, Transformers, PEFT, TRL, bitsandbytes.
-- [ ] Pilih jalur: Unsloth via WSL2/Linux atau TRL+PEFT yang kompatibel Windows.
+- [ ] Siapkan environment Google Colab (`notebooks/01_colab_finetune_and_export.ipynb`) dan mount folder Google Drive bersama untuk menyimpan checkpoint, log, dan model.
+- [ ] Gunakan jalur Unsloth di Google Colab sebagai jalur utama (atau TRL+PEFT jika eksperimen di GPU lokal).
 - [ ] Jalankan baseline base model pada test set.
 - [ ] Implementasikan dictionary baseline.
 - [ ] Buat `configs/qlora_qwen3b.yaml`.
@@ -826,23 +829,22 @@ Isi minimal setiap handoff:
 
 ## 10. Timeline Kerja
 
-> Timeline contoh 6 minggu. Sesuaikan dengan tenggat resmi.
+> Jadwal aktual **29 November – 24 Desember 2026** (target **MVP Wajib** siap demo **16 Desember** untuk **Presentasi 17 Desember**, dilanjutkan perbaikan, tutorial PDF, video, dan **Commit Final 24 Desember**).
 
-| Minggu | Gate | Fokus | Data | ML | Deploy | Writer/QA |
+| Periode | Gate | Fokus | A1 Data (Samuel) | A2 ML (Marthin) | A3 Deploy (Hafiz) | A4 Writer/QA (Rafiq) |
 |---|---|---|---|---|---|---|
-| 1 | — | Setup & audit data | Unduh, cek lisensi, statistik awal | Setup environment, baseline base | Riset Ollama/UI | Susun outline tutorial & test plan |
-| 2 | **G0** | Dataset siap | Cleaning, anotasi, split, dataset card | Baseline dictionary | Prototipe UI dengan data dummy | Dokumentasi dataset |
-| 3 | **G1** | Training v1 | Finalisasi train/valid | QLoRA v1, log loss | UI dummy | Dokumentasi training |
-| 4 | **G2** | Evaluasi & model final | Audit leakage | Error analysis, QLoRA v2, merge model | Persiapan konversi GGUF | Human eval |
-| 5 | **G3** | Deployment siap | Dataset card final | Model card | Konversi GGUF, demo final, benchmark | Tutorial lengkap, troubleshooting |
-| 6 | **G4** | QA & finalisasi | Arsip data | Dukungan teknis | Uji fresh clone | Video/slide, presentasi, cek rubrik |
+| **29 Nov – 1 Des** | — | Kickoff & Vertical Slice | `T-001` audit sumber/lisensi + buat 30–50 sampel valid awal | Setup environment (lokal/Colab) & dry-run load Qwen2.5-3B | Setup Ollama lokal, uji `qwen2.5:3b`, kerangka UI | Buat template kurasi 100 OOD (`gaming`/`kampus`) & outline `tutorial.md` |
+| **2 – 6 Des** | **G0** | Dataset siap | `T-002` cleaning/dedup, `T-003` split final + dataset card | Implementasi baseline kamus & baseline base model | UI *side-by-side* + diff highlight + timer latency | Koordinasi patungan 100 OOD (25/orang) & rubrik human eval |
+| **7 – 11 Des** | **G1 → G2** | Training v1 → Eval → v2 | Audit leakage & finalisasi `DATASET_CARD.md` | `T-004` QLoRA v1, `T-005` evaluasi & error analysis, QLoRA v2, merge model | Persiapan skrip/jalur konversi GGUF (`export_gguf.py`) | Mulai draft `docs/tutorial.md` & siapkan instrumen human eval |
+| **12 – 16 Des** | **G3** | Deploy, Human Eval & Freeze Demo | Arsip & verifikasi reproduksi `prepare_data.py` | Dukungan error analysis & tabel before/after | `T-006` GGUF `Q4_K_M`, `T-007` Ollama + UI final, benchmark latency, screenshot | `T-008` human eval 30–50 sampel, slide presentasi, gladi resik demo offline (16 Des) |
+| **17 Des** | — | **Presentasi & Demo Live** | Paparan dataset & anti-leakage | Paparan training, loss & evaluasi | Demo live Ollama + Streamlit lokal | Pengantar, human eval & keterbatasan |
+| **18 – 24 Des** | **G4** | Revisi, Tutorial Final, Video & Commit Akhir | Perbaikan minor jika ada masukan | Opsional: 1 Stretch Goal (mis. pembanding 7B) jika aman | Uji *fresh clone* di mesin bersih & cek troubleshooting | Finalisasi `docs/tutorial.md` + ekspor PDF, `T-009` video demo 5–8 menit, cek rubrik & handoff G0–G4 |
 
 Aturan timeline:
 
-- Gate direview di akhir minggu yang ditentukan.
-- Pekerjaan final di hilir tidak dimulai sebelum gate lulus.
-- Pekerjaan persiapan boleh berjalan paralel dan ditandai `PREP`.
-- Buffer: sisakan 2–3 hari sebelum deadline untuk perbaikan.
+- **Freeze demo pada 16 Desember malam** (H-1 presentasi); tidak ada perubahan kode/model berisiko di hari presentasi.
+- Pekerjaan final di hilir tidak dimulai sebelum gate lulus; pekerjaan persiapan tetap jalan paralel dengan status `PREP`.
+- **Target commit & push final maksimal 24 Desember 2026** setelah seluruh checklist rubrik dan handoff `G0`–`G4` lengkap.
 
 ---
 
@@ -1002,7 +1004,7 @@ Milestone: `G0 Dataset`, `G1 Training v1`, `G2 Model Final`, `G3 Deployment`, `G
 # Progress Proyek BAKUIN
 
 Terakhir diperbarui: YYYY-MM-DD
-Oleh: [Nama]
+Oleh: [Nama Pengisi]
 
 ## Ringkasan Gate
 

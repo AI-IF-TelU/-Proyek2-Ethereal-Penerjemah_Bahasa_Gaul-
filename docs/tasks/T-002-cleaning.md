@@ -1,7 +1,7 @@
 # T-002 — Cleaning dan deduplikasi dataset
 
 - Gate: G0
-- Owner: A1
+- Owner: A1 — Samuel Aaron (`103012580024`)
 - Status: BELUM
 - Dependency: T-001
 

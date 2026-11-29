@@ -1,7 +1,8 @@
-# Progress Proyek BAKUIN
+# Progress Proyek BAKUIN — Kelompok Ethereal
 
-Terakhir diperbarui: 2026-11-27
-Oleh: scaffold
+Terakhir diperbarui: 2026-11-29
+Tenggat resmi: Presentasi 17 Desember 2026 · Commit final 24 Desember 2026
+Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`) · A3 Hafiz Fajar Ramadhan (`103012430027`) · A4 Muhammad Rafiq Abdurrasyid (`103012400240`)
 
 ## Ringkasan Gate
 

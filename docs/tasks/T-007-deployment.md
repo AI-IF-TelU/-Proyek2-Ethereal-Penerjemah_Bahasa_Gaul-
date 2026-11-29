@@ -1,7 +1,7 @@
 # T-007 — Ollama dan UI demo
 
 - Gate: G3
-- Owner: A3
+- Owner: A3 — Hafiz Fajar Ramadhan (`103012430027`)
 - Status: BELUM
 - Dependency: T-006
 

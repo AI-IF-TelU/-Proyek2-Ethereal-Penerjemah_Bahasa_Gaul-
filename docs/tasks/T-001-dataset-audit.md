@@ -1,7 +1,7 @@
 # T-001 — Audit sumber dan lisensi dataset
 
 - Gate: G0
-- Owner: A1
+- Owner: A1 — Samuel Aaron (`103012580024`)
 - Status: BELUM
 - Dependency: none
 

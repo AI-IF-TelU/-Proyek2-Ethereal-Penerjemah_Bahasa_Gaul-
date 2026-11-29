@@ -69,10 +69,10 @@ Jika `make` tidak tersedia di Windows:
 
 | Area | Owner utama |
 |---|---|
-| `data/`, `src/prepare_data.py` | A1 Data Engineer |
-| `configs/`, `src/train_qlora.py`, `src/evaluate.py`, `reports/` | A2 ML Engineer |
-| `demo/`, `src/export_gguf.py`, `src/app.py`, `docs/deployment.md` | A3 Deployment |
-| `docs/tutorial.md`, `docs/PROGRESS.md`, `video/`, `README.md` | A4 Writer/QA |
+| `data/`, `src/prepare_data.py` | A1 Data Engineer — Samuel Aaron (`103012580024`) |
+| `configs/`, `src/train_qlora.py`, `src/evaluate.py`, `reports/` | A2 ML Engineer — Marthin M. Tambunan (`103012580055`) |
+| `demo/`, `src/export_gguf.py`, `src/app.py`, `docs/deployment.md` | A3 Deployment — Hafiz Fajar Ramadhan (`103012430027`) |
+| `docs/tutorial.md`, `docs/PROGRESS.md`, `video/`, `README.md` | A4 Writer/QA — Muhammad Rafiq Abdurrasyid (`103012400240`) |
 
 Satu task = satu branch = satu owner. Gunakan `.github/CODEOWNERS` untuk review.
 

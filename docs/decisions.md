@@ -27,3 +27,10 @@
 - Konteks: data media sosial dan CS berbeda distribusi.
 - Keputusan: split berdasarkan sumber/domain, plus test OOD manual.
 - Konsekuensi: metrik in-domain bisa lebih rendah, tetapi generalisasi lebih jujur.
+
+## ADR-005 — Google Colab sebagai Lingkungan Training Utama
+
+- Status: accepted
+- Konteks: variasi spesifikasi GPU laptop anggota dan kebutuhan kemudahan replikasi pada dokumen tutorial.
+- Keputusan: proses fine-tuning QLoRA dan ekspor GGUF dijalankan utama di Google Colab (T4 gratis atau L4/A100 Colab Pro) melalui `notebooks/01_colab_finetune_and_export.ipynb` dengan Google Drive bersama sebagai tempat penyimpanan checkpoint dan `models/merged/`, sementara deployment tetap berjalan 100% lokal di Ollama + Streamlit.
+- Konsekuensi: perlu disiplin melakukan mount Google Drive serta mencatat tipe GPU setiap run di `docs/experiments.md`; `src/` tetap dijaga sinkron sebagai referensi utama.
