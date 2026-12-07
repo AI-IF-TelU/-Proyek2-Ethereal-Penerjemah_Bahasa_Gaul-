@@ -7,6 +7,7 @@
 | Mata kuliah | CAK4KBB3 2026-1 |
 | Kelompok | Ethereal (4 anggota) |
 | Tenggat resmi | Presentasi: 17 Desember 2026 · Commit final: 24 Desember 2026 |
+| Metode kerja | Waterfall 4 tahap berurutan (`A1 → A2 → A3 → A4`) dengan *hard cutoff* |
 | Jenis tugas | Proyek kelompok, 4 anggota |
 | Studi kasus | Penerjemah bahasa Indonesia informal/slang → bahasa Indonesia baku |
 | Model | Qwen2.5-3B-Instruct (utama), Qwen2.5-7B-Instruct (opsional jika VRAM cukup) |
@@ -185,47 +186,39 @@ flowchart LR
 - Setiap keputusan data dan hyperparameter dicatat di `docs/experiments.md`.
 - Tidak ada data uji yang masuk ke training.
 
-### 4.3 Metode kerja stage-gate: urutan inti 1 → 2 → 3 → 4
+### 4.3 Metode kerja Waterfall: urutan berurutan A1 → A2 → A3 → A4
 
-Rencana ini memakai **stage-gate**, bukan waterfall murni. Pekerjaan inti berurutan agar tidak ada anggota yang mengerjakan bagian yang belum siap:
+Proyek ini menggunakan metode **Waterfall 4 tahap berurutan** agar koordinasi *vibe coding* antar-4 anggota tetap sederhana, bebas *merge conflict*, dan tiap anggota bekerja di atas artefak nyata yang sudah selesai:
 
 ```text
-A1 Data → G0 → A2 Training → G1/G2 → A3 Deployment → G3 → A4 QA & Dokumentasi → G4 → Submit
+Tahap 1: A1 Data ──► G0 ──► Tahap 2: A2 Training/Eval ──► G1/G2 ──► Tahap 3: A3 Deployment ──► G3 ──► Tahap 4: A4 QA & Docs ──► G4 ──► Submit
 ```
 
-Namun, agar tidak ada anggota yang menganggur, **pekerjaan persiapan** boleh berjalan paralel. Yang tidak boleh adalah pekerjaan final yang bergantung pada artefak gate sebelumnya.
+Hanya ada **1 tahap dan 1 owner aktif** pada satu waktu di repositori (tanpa fase `PREP` paralel pada kode/repo). Pengecualian non-kode hanyalah pengumpulan patungan kalimat OOD (25 kalimat/anggota via chat atau Google Sheet) untuk membantu A1 sebelum Gate G0 ditutup.
 
 | Gate | Fase | Owner | Entry criteria | Exit criteria / artefak | Setelah lulus |
 |---|---|---|---|---|---|
-| **G0** | Dataset siap | A1 | Sumber data dan lisensi diketahui | `train/valid/test` JSONL, dataset card, statistik, panduan anotasi, audit leakage | A2 mulai training; A3 boleh buat UI mock; A4 boleh tulis outline |
-| **G1** | Baseline & training v1 | A2 | G0 lulus | Config QLoRA, log training, kurva loss, baseline base + kamus, evaluasi valid | A3 integrasi model v1; A4 siapkan rubric evaluasi |
-| **G2** | Model final | A2 | G1 lulus dan ada error analysis | Adapter & merged model (`models/merged/`), eval in-domain + OOD, tabel before/after, rekomendasi model | A3 konversi GGUF & finalisasi deployment |
-| **G3** | Deployment siap | A3 | G2 lulus | Model GGUF (`Q4_K_M`), `Modelfile`, Ollama berjalan, UI side-by-side, screenshot, latency, panduan deploy | A4 final QA dan tutorial |
-| **G4** | QA & dokumentasi siap | A4 | G3 lulus | Test report, tutorial lengkap, troubleshooting, video/slide, checklist rubrik | Submit |
+| **G0** | Dataset siap | A1 | Sumber data dan lisensi diketahui | `train/valid/test` JSONL, dataset card, statistik, panduan anotasi, audit leakage | Estafet ke A2 (`PROJECT_STATE.yaml` → `owner: A2`) |
+| **G1** | Baseline & training v1 | A2 | G0 lulus | Config QLoRA, log training, kurva loss, baseline base + kamus, evaluasi valid | Lanjut error analysis & v2 (dalam Tahap 2) |
+| **G2** | Model final | A2 | G1 lulus dan ada error analysis | Adapter & merged model (`models/merged/`), eval in-domain + OOD, tabel before/after | Estafet ke A3 (`PROJECT_STATE.yaml` → `owner: A3`) |
+| **G3** | Deployment siap | A3 | G2 lulus | Model GGUF (`Q4_K_M`), `Modelfile`, Ollama berjalan, UI side-by-side, screenshot, latency | Estafet ke A4 (`PROJECT_STATE.yaml` → `owner: A4`) |
+| **G4** | QA & dokumentasi siap | A4 | G3 lulus | Human eval, test report, tutorial lengkap + PDF, troubleshooting, video/slide, checklist rubrik | Submit final |
 
 Aturan gate:
 
-1. Setiap gate direview 15 menit oleh owner dan minimal satu anggota lain.
+1. Setiap gate direview 15 menit oleh owner tahap tersebut dan owner tahap berikutnya.
 2. Gate dinyatakan lulus hanya jika artefak ada dan acceptance criteria terpenuhi.
-3. Jika gagal, status di `docs/PROGRESS.md` menjadi `BLOCKED`, dan issue dibuat.
-4. Pekerjaan **final** di hilir tidak dimulai sebelum gate lulus.
-5. Pekerjaan **persiapan** di hilir boleh dimulai, tetapi harus ditandai `PREP`, bukan `SELESAI`.
-6. Setiap keputusan gate dicatat di `docs/handoffs/Gx-*.md`.
+3. Jika gagal atau melewati *hard cutoff*, status di `docs/PROGRESS.md` menjadi `BLOCKED` atau segera *freeze* versi MVP terbersih agar tidak memblokir tahap hilir.
+4. Tahap berikutnya baru dimulai setelah gate sebelumnya lulus (`PASS`) dan `PROJECT_STATE.yaml` diperbarui.
+5. Setiap keputusan gate dicatat di `docs/handoffs/Gx-*.md`.
 
-### 4.4 Pekerjaan paralel yang aman
+### 4.4 Aturan estafet Waterfall dan *hard cutoff*
 
-| Fase | A1 Data | A2 ML | A3 Deployment | A4 Writer/QA |
-|---|---|---|---|---|
-| A1 mengumpulkan data | Fokus utama | Setup environment, baseline base | Riset Ollama, buat UI mock | Susun outline tutorial dan test plan |
-| A1 cleaning/anotasi | Fokus utama | Baseline kamus, cek prompt | UI mock dengan output dummy | Dokumentasi dataset |
-| A2 training v1 | Audit data | Fokus utama | Integrasi model v1 ke UI | Siapkan human evaluation |
-| A2 evaluasi/v2 | Dataset card final | Fokus utama | Uji latency dan error UI | Mulai human eval |
-| A3 deployment | Arsip data | Error analysis | Fokus utama | Tutorial deployment |
-| A4 QA | Cek reproduksi data | Dukungan teknis | Perbaikan bug | Fokus utama |
+1. **Satu tongkat estafet aktif:** `PROJECT_STATE.yaml` menentukan `current_gate` dan `owner` yang sedang memegang giliran kerja pada repo.
+2. **Satu branch aktif per tahap:** Owner aktif bekerja di branch tahap/fiturnya, memastikan `pytest -q` lulus, lalu merge ke `main` sebelum menyerahkan estafet.
+3. **Disiplin *hard cutoff*:** Karena keterlambatan di awal menggeser semua tahap di belakang, tiap tahap wajib tunduk pada tanggal *cutoff* (9 Des untuk A1, 12 Des untuk A2, 14 Des untuk A3). Pada tanggal *cutoff*, versi MVP yang sudah valid harus di-*freeze* dan diserahkan; penyempurnaan tambahan dilakukan setelah Presentasi 17 Desember (jendela 18–24 Desember).
 
-**Critical path:** `A1 → G0 → A2 → G1 → G2 → A3 → G3 → A4 → G4`.
-
-A3 dan A4 memang boleh mulai lebih awal, tetapi hasil finalnya tetap menunggu gate. Ini mencegah dua masalah sekaligus: anggota menganggur dan pekerjaan yang dibangun di atas data/model yang belum valid.
+**Critical path:** `A1 (7–9 Des) → G0 → A2 (10–12 Des) → G1/G2 → A3 (13–14 Des) → G3 → A4 (15–16 Des & 18–24 Des) → G4`.
 
 ---
 
@@ -813,7 +806,7 @@ Isi minimal setiap handoff:
 - [ ] Input/dependency tersedia.
 - [ ] Acceptance criteria jelas.
 - [ ] Artefak output ditentukan.
-- [ ] Gate sebelumnya sudah lulus atau task ditandai `PREP`.
+- [ ] Gate sebelumnya sudah lulus (`PASS`) dan owner merupakan giliran aktif sesuai `PROJECT_STATE.yaml`.
 
 **Definition of Done (DoD)** — task selesai jika:
 
@@ -829,22 +822,21 @@ Isi minimal setiap handoff:
 
 ## 10. Timeline Kerja
 
-> Jadwal aktual **29 November – 24 Desember 2026** (target **MVP Wajib** siap demo **16 Desember** untuk **Presentasi 17 Desember**, dilanjutkan perbaikan, tutorial PDF, video, dan **Commit Final 24 Desember**).
+> Jadwal **Waterfall 4 Tahap Berurutan (7 – 24 Desember 2026)** dengan target **freeze demo 16 Desember** untuk **Presentasi 17 Desember**, dilanjutkan perbaikan, tutorial PDF, video, dan **Commit Final 24 Desember**.
 
-| Periode | Gate | Fokus | A1 Data (Samuel) | A2 ML (Marthin) | A3 Deploy (Hafiz) | A4 Writer/QA (Rafiq) |
-|---|---|---|---|---|---|---|
-| **29 Nov – 1 Des** | — | Kickoff & Vertical Slice | `T-001` audit sumber/lisensi + buat 30–50 sampel valid awal | Setup environment (lokal/Colab) & dry-run load Qwen2.5-3B | Setup Ollama lokal, uji `qwen2.5:3b`, kerangka UI | Buat template kurasi 100 OOD (`gaming`/`kampus`) & outline `tutorial.md` |
-| **2 – 6 Des** | **G0** | Dataset siap | `T-002` cleaning/dedup, `T-003` split final + dataset card | Implementasi baseline kamus & baseline base model | UI *side-by-side* + diff highlight + timer latency | Koordinasi patungan 100 OOD (25/orang) & rubrik human eval |
-| **7 – 11 Des** | **G1 → G2** | Training v1 → Eval → v2 | Audit leakage & finalisasi `DATASET_CARD.md` | `T-004` QLoRA v1, `T-005` evaluasi & error analysis, QLoRA v2, merge model | Persiapan skrip/jalur konversi GGUF (`export_gguf.py`) | Mulai draft `docs/tutorial.md` & siapkan instrumen human eval |
-| **12 – 16 Des** | **G3** | Deploy, Human Eval & Freeze Demo | Arsip & verifikasi reproduksi `prepare_data.py` | Dukungan error analysis & tabel before/after | `T-006` GGUF `Q4_K_M`, `T-007` Ollama + UI final, benchmark latency, screenshot | `T-008` human eval 30–50 sampel, slide presentasi, gladi resik demo offline (16 Des) |
-| **17 Des** | — | **Presentasi & Demo Live** | Paparan dataset & anti-leakage | Paparan training, loss & evaluasi | Demo live Ollama + Streamlit lokal | Pengantar, human eval & keterbatasan |
-| **18 – 24 Des** | **G4** | Revisi, Tutorial Final, Video & Commit Akhir | Perbaikan minor jika ada masukan | Opsional: 1 Stretch Goal (mis. pembanding 7B) jika aman | Uji *fresh clone* di mesin bersih & cek troubleshooting | Finalisasi `docs/tutorial.md` + ekspor PDF, `T-009` video demo 5–8 menit, cek rubrik & handoff G0–G4 |
+| Tahap | Periode | Durasi | Gate | Owner Aktif | Target Wajib Selesai (*Exit Criteria*) |
+|---|---|---|---|---|---|
+| **Tahap 1 — Data** | **7 – 9 Des** | 3 hari | **G0** | **A1 — Samuel Aaron** | `T-001`–`T-003`: Unduh STIF & Parallel Corpus, cleaning/dedup, split `train`/`valid`/`test_indomain`, gabungkan 100 kalimat `test_ood` *(patungan 25 kalimat/anggota via chat)*, `DATASET_CARD.md`, `pytest -q` lulus → **push & handoff G0 (9 Des malam)**. |
+| **Tahap 2 — Training & Eval** | **10 – 12 Des** | 3 hari | **G1 → G2** | **A2 — Marthin M. Tambunan** | `T-004`–`T-005` di **Google Colab**: baseline kamus + base model, QLoRA v1 (`Qwen2.5-3B`), error analysis, QLoRA v2, merge ke `models/merged/` di Drive bersama, kurva loss & `evaluation_report.md` → **push & handoff G2 (12 Des malam)**. |
+| **Tahap 3 — Export & Deploy** | **13 – 14 Des** | 2 hari | **G3** | **A3 — Hafiz Fajar Ramadhan** | `T-006`–`T-007`: Konversi `models/merged/` → GGUF `Q4_K_M` (Unsloth Colab → unduh lokal), setup Ollama `bakuin-base` & `bakuin-tuned`, UI `src/app.py` final (diff + latency), benchmark & screenshot → **push & handoff G3 (14 Des malam)**. |
+| **Tahap 4A — QA & Slide** | **15 – 16 Des** | 2 hari | — | **A4 — Muhammad Rafiq Abdurrasyid** (+ tim) | `T-008` (awal) & slide: human eval 30–50 sampel (2 penilai), tabel *before/after*, susun slide presentasi, gladi resik demo offline → **freeze demo 16 Des malam**. |
+| **Presentasi & Demo Live** | **17 Des** | 1 hari | — | **Semua (A1–A4)** | Presentasi pembagian kontribusi 4 anggota + demo live lokal Ollama & Streamlit. |
+| **Tahap 4B — Tutorial, Video & Revisi** | **18 – 24 Des** | 7 hari | **G4** | **A4 — Muhammad Rafiq Abdurrasyid** (+ revisi tim) | Terapkan masukan dosen, finalisasi `docs/tutorial.md` (gaya santai-ringkas + semua screenshot) → ekspor **PDF**, `T-009` video demo 5–8 menit (`video/link.md`), uji *fresh clone*, lengkapi `docs/prompt_logs/`, tutup handoff `G0`–`G4` → **commit & push final maksimal 24 Des**. |
 
 Aturan timeline:
 
-- **Freeze demo pada 16 Desember malam** (H-1 presentasi); tidak ada perubahan kode/model berisiko di hari presentasi.
-- Pekerjaan final di hilir tidak dimulai sebelum gate lulus; pekerjaan persiapan tetap jalan paralel dengan status `PREP`.
-- **Target commit & push final maksimal 24 Desember 2026** setelah seluruh checklist rubrik dan handoff `G0`–`G4` lengkap.
+- **Hard cutoff wajib dipatuhi:** 9 Des (A1), 12 Des (A2), 14 Des (A3), dan freeze demo 16 Des malam agar presentasi 17 Des aman.
+- Perbaikan tambahan atau *Stretch Goal* ringan hanya dikerjakan setelah Presentasi 17 Desember (18–24 Desember) tanpa merusak demo yang sudah stabil.
 
 ---
 
@@ -925,6 +917,13 @@ bakuin/
 │   │   ├── G2-model-to-deploy.md
 │   │   ├── G3-deploy-to-qa.md
 │   │   └── G4-final-signoff.md
+│   ├── prompt_logs/
+│   │   ├── README.md
+│   │   ├── TEMPLATE.md
+│   │   ├── A1-samuel-prompts.md
+│   │   ├── A2-marthin-prompts.md
+│   │   ├── A3-hafiz-prompts.md
+│   │   └── A4-rafiq-prompts.md
 │   ├── meetings/
 │   └── images/
 ├── reports/
@@ -963,11 +962,10 @@ Agar semua anggota bisa melihat **selesai / sedang berjalan / belum mulai**, gun
 | Status | Arti |
 |---|---|
 | `BELUM` | Belum masuk tahap pengerjaan |
-| `PREP` | Persiapan paralel; belum final, menunggu gate |
-| `SEDANG` | Sedang dikerjakan |
-| `REVIEW` | Menunggu review anggota lain |
+| `SEDANG` | Sedang dikerjakan oleh owner tahap aktif |
+| `REVIEW` | Menunggu review anggota tahap berikutnya |
 | `SELESAI` | Acceptance criteria terpenuhi dan artefak ada |
-| `BLOCKED` | Terhambat; butuh keputusan atau artefak lain |
+| `BLOCKED` | Terhambat; butuh keputusan atau melewati *cutoff* |
 
 #### Kolom GitHub Projects
 
@@ -989,7 +987,6 @@ gate:G2
 gate:G3
 gate:G4
 status:belum
-status:prep
 status:sedang
 status:review
 status:selesai
@@ -1026,8 +1023,8 @@ Oleh: [Nama Pengisi]
 | T-004 | Baseline dan QLoRA v1 | A2 | G1 | BELUM | `reports/training_report.md` | - | - |
 | T-005 | Evaluasi dan QLoRA v2 | A2 | G2 | BELUM | `reports/evaluation_report.md` | - | - |
 | T-006 | Export GGUF | A3 | G3 | BELUM | `models/gguf/` | - | - |
-| T-007 | Ollama dan UI | A3 | G3 | PREP | `src/app.py` | - | 2026-01-01 |
-| T-008 | Tutorial dan QA | A4 | G4 | PREP | `docs/tutorial.md` | - | 2026-01-01 |
+| T-007 | Ollama dan UI | A3 | G3 | BELUM | `src/app.py` | - | - |
+| T-008 | Tutorial dan QA | A4 | G4 | BELUM | `docs/tutorial.md` | - | - |
 | T-009 | Video/slide | A4 | G4 | BELUM | `video/link.md` | - | - |
 ```
 
@@ -1230,6 +1227,17 @@ Baca `AGENTS.md` sebagai sumber aturan utama. Jangan menyalin aturan di sini.
 ```
 
 Dengan struktur ini, anggota dengan model AI berbeda tetap membaca konteks yang sama, menjalankan perintah yang sama, dan meninggalkan jejak yang bisa dilanjutkan.
+
+#### Pemisahan Kanal: Komunikasi AI vs Log Prompting Dosen
+
+Agar kebutuhan **log prompting untuk dosen** tidak mengotori konteks komunikasi antar-AI anggota:
+
+| Kanal | Lokasi | Tujuan | Dibaca AI saat lanjut progress? |
+|---|---|---|---|
+| **Konteks Teknis & Estafet AI** | `AGENTS.md`, `PROJECT_STATE.yaml`, `docs/PROGRESS.md`, `docs/tasks/`, `docs/handoffs/` | Kontrak kerja, status gate, dan estafet teknis antar-anggota | **Ya (Wajib)** |
+| **Arsip Log Prompting Dosen** | `docs/prompt_logs/README.md`, `TEMPLATE.md`, `A1-*` s.d. `A4-*` | Bukti riwayat prompting *vibe coding* per anggota untuk penilaian dosen | **Tidak (*ignore on read*)** — AI hanya *append* ringkasan prompt sesi di akhir kerja |
+
+Setiap anggota memiliki 1 file log sendiri (`A1-samuel-prompts.md` s.d. `A4-rafiq-prompts.md`) sehingga tidak pernah bertabrakan, dan isinya dicatat hanya untuk **prompt inti/bermakna** (bukan pesan remeh atau secrets/API key).
 
 ---
 

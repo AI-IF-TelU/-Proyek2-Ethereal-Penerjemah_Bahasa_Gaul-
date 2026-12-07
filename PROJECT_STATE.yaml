@@ -1,9 +1,12 @@
 project: bakuin
+workflow: waterfall
 current_gate: G0
 gate_status: not_started
 owner: A1
 next_task: T-001
 frozen_paths: []
+audit_only_paths:
+  - docs/prompt_logs/
 commands:
   prepare: python src/prepare_data.py
   baseline: python src/baseline_dictionary.py
@@ -12,5 +15,7 @@ commands:
   app: streamlit run src/app.py
   check: pytest -q
 notes: >
-  Update file ini hanya saat gate berubah atau task berpindah owner.
+  Metode kerja Waterfall berurutan (A1 -> A2 -> A3 -> A4).
+  Update file ini saat gate berubah atau estafet berpindah owner.
+  AI tidak perlu membaca audit_only_paths (docs/prompt_logs/) saat melanjutkan progress.
   Status detail ada di docs/PROGRESS.md.

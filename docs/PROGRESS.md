@@ -1,6 +1,7 @@
 # Progress Proyek BAKUIN — Kelompok Ethereal
 
-Terakhir diperbarui: 2026-11-29
+Terakhir diperbarui: 2026-12-07
+Metode: Waterfall 4 Tahap Berurutan (A1 → A2 → A3 → A4)
 Tenggat resmi: Presentasi 17 Desember 2026 · Commit final 24 Desember 2026
 Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`) · A3 Hafiz Fajar Ramadhan (`103012430027`) · A4 Muhammad Rafiq Abdurrasyid (`103012400240`)
 
@@ -31,11 +32,10 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 ## Status
 
 - `BELUM` — belum masuk tahap
-- `PREP` — persiapan paralel
-- `SEDANG` — sedang dikerjakan
-- `REVIEW` — menunggu review
+- `SEDANG` — sedang dikerjakan oleh owner tahap aktif
+- `REVIEW` — menunggu review anggota tahap berikutnya
 - `SELESAI` — artefak ada dan acceptance criteria terpenuhi
-- `BLOCKED` — terhambat
+- `BLOCKED` — terhambat / butuh keputusan *cutoff*
 
 ## Aturan update
 

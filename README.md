@@ -46,7 +46,7 @@ bakuin/
 ├── schemas/               # kontrak data dan output
 ├── tests/                 # smoke test dan validasi
 ├── demo/                  # Modelfile Ollama
-├── docs/                  # tutorial, arsitektur, progress, task, handoff
+├── docs/                  # tutorial, arsitektur, progress, task, handoff, prompt_logs
 ├── reports/               # hasil training/evaluasi
 └── video/                 # link publikasi
 ```
@@ -65,7 +65,7 @@ Detail ada di [`data/SOURCES.md`](data/SOURCES.md) dan [`data/DATASET_CARD.md`](
 
 ## Tim — Kelompok Ethereal
 
-> **Tenggat resmi:** Presentasi & Demo Live **17 Desember 2026** · Commit Final **24 Desember 2026**.
+> **Metode & Tenggat:** Waterfall 4 Tahap Berurutan (`A1 → A2 → A3 → A4`, 7–24 Des 2026) · Presentasi & Demo Live **17 Desember 2026** · Commit Final **24 Desember 2026**.
 
 | Kode | Peran | Nama | NIM | Fokus |
 |---|---|---|---|---|

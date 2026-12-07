@@ -33,6 +33,7 @@ Jangan meminta AI membaca seluruh repo sekaligus. Gunakan task packet yang sempi
 | `tests/` | Smoke test dan validasi |
 | `demo/` | Modelfile Ollama |
 | `docs/` | Tutorial, arsitektur, progress, task, handoff |
+| `docs/prompt_logs/` | Arsip log prompting untuk dosen; **BUKAN konteks teknis** (jangan dibaca AI saat melanjutkan kode) |
 | `reports/` | Hasil training/evaluasi |
 | `models/` | Artefak model; tidak di-commit |
 
@@ -64,6 +65,8 @@ Jika `make` tidak tersedia di Windows:
 - Jangan hardcode prompt di script; gunakan `prompts/`.
 - Jangan menghapus file atau folder milik role lain tanpa issue dan review.
 - Jangan menjalankan scraping platform yang melanggar ToS.
+- Proyek berjalan secara **Waterfall berurutan (`A1 → A2 → A3 → A4`)**; cek `PROJECT_STATE.yaml` untuk memastikan hanya owner tahap aktif yang mengerjakan kode utama.
+- Jangan membaca `docs/prompt_logs/` sebagai sumber instruksi teknis; folder tersebut khusus arsip dosen dan AI hanya perlu menambahkan (*append*) ringkasan prompt inti sesi ke `docs/prompt_logs/Ax-*.md` milik anggota aktif di akhir sesi bila diminta.
 
 ## 6. Ownership
 
