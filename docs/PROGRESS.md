@@ -9,7 +9,7 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 
 | Gate | Owner | Status | Bukti | Reviewer | Tanggal |
 |---|---|---|---|---|---|
-| G0 Dataset | A1 | BELUM | - | - | - |
+| G0 Dataset | A1 | SEDANG | `data/SOURCES.md` (T-001) | - | 2026-12-07 |
 | G1 Training v1 | A2 | BELUM | - | - | - |
 | G2 Model final | A2 | BELUM | - | - | - |
 | G3 Deployment | A3 | BELUM | - | - | - |
@@ -19,8 +19,8 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 
 | ID | Task | Owner | Gate | Status | Artefak | Blocker | Update |
 |---|---|---|---|---|---|---|---|
-| T-001 | Audit sumber dan lisensi | A1 | G0 | BELUM | `data/SOURCES.md` | - | - |
-| T-002 | Cleaning dan dedup | A1 | G0 | BELUM | `data/interim/` | - | - |
+| T-001 | Audit sumber dan lisensi | A1 | G0 | SELESAI | `data/SOURCES.md` | - | 2026-12-07 |
+| T-002 | Cleaning dan dedup | A1 | G0 | SELESAI | `data/interim/`, `reports/data_stats.md`, `data/lexicon/combined_slang.json` | - | 2026-12-07 |
 | T-003 | Anotasi dan split | A1 | G0 | BELUM | `data/processed/` | - | - |
 | T-004 | Baseline dan QLoRA v1 | A2 | G1 | BELUM | `reports/training_report.md` | - | - |
 | T-005 | Evaluasi dan QLoRA v2 | A2 | G2 | BELUM | `reports/evaluation_report.md` | - | - |

@@ -1,9 +1,9 @@
 project: bakuin
 workflow: waterfall
 current_gate: G0
-gate_status: not_started
+gate_status: in_progress
 owner: A1
-next_task: T-001
+next_task: T-003
 frozen_paths: []
 audit_only_paths:
   - docs/prompt_logs/
