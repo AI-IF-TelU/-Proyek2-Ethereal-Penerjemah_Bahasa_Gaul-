@@ -1,0 +1,271 @@
+DRAF OOD MARTHIN - BAHAN EDIT SEMENTARA
+
+50 pasangan: 25 perkuliahan dan 25 gaming.
+Draf berbantuan AI untuk dinaturalisasi dan ditinjau Marthin/Samuel.
+M01-M50 adalah nomor kontribusi sementara, bukan ID final dataset.
+Silakan edit baris Gaul, lalu sesuaikan Baku dan Istilah agar maknanya tetap sama.
+Belum tervalidasi manusia dan belum diintegrasikan ke dataset final.
+
+PERKULIAHAN - 25 PASANGAN
+========================
+
+[M01]
+Gaul: matkulnya tabrakan yg gw pilih euy, tau gitu nanya lu pd dulu sblm gw milih kelas matkul
+Baku: Jadwal mata kuliah yang saya pilih bertabrakan. Seandainya tahu, saya akan bertanya kepada kalian terlebih dahulu sebelum memilih kelas mata kuliah.
+Istilah: matkul -> mata kuliah; tau gitu -> seandainya tahu; lu pd -> kalian
+
+[M02]
+Gaul: gw masih di waiting list kls statistik, gk nentu bakal dapet kursi
+Baku: Saya masih berada dalam daftar tunggu kelas statistika, belum tentu mendapatkan tempat.
+Istilah: waiting list -> daftar tunggu; statistik -> statistika; dapet kursi -> mendapatkan tempat
+
+[M03]
+Gaul: katanya bentar lgi ada quis dadakan, minto ringkasan lu donks
+Baku: Kabarnya sebentar lagi ada kuis mendadak, tolong berikan ringkasan Anda.
+Istilah: bentar lgi -> sebentar lagi; quis -> kuis; minto -> tolong berikan
+
+[M04]
+Gaul: besok ujian, gw blom belajar nnti lah malam gw baru mulai belajar 
+Baku: Besok ujian, saya belum belajar. Saya baru akan mulai belajar nanti malam.
+Istilah: gw -> saya; blom -> belum; nnti -> nanti
+
+[M05]
+Gaul: gw kmrn sakit pas ujian, bisa ngajuin ujian susulan ga?
+Baku: Saya kemarin sakit saat ujian, apakah bisa mengajukan ujian susulan?
+Istilah: kmrn -> kemarin; pas -> saat; ngajuin -> mengajukan
+
+[M06]
+Gaul: klo ikut ujian remed, nilainya nnti yg diambil paling tinggi atau yg remed?
+Baku: Jika mengikuti ujian perbaikan, apakah nilai yang nanti digunakan adalah nilai tertinggi atau nilai ujian perbaikan?
+Istilah: klo -> jika; ujian remed -> ujian perbaikan; yg remed -> nilai ujian perbaikan
+
+[M07]
+Gaul: lohh kok gw kebagian hampir semua analisis, yg lain cuma bikin sampul?
+Baku: Wah, mengapa saya mendapat bagian hampir seluruh analisis, sedangkan yang lain hanya membuat sampul?
+Istilah: kok -> mengapa; kebagian -> mendapat bagian; bikin -> membuat
+
+[M08]
+Gaul: lah dia cuma numpang nama di tugas kelompok? dia aja gk ikut ngerjain samsek
+Baku: Jadi, dia hanya mencantumkan nama pada tugas kelompok? Dia bahkan tidak ikut mengerjakan sama sekali.
+Istilah: numpang nama -> mencantumkan nama; ngerjain -> mengerjakan; samsek -> sama sekali
+
+[M09]
+Gaul: file tugas yg barusan lo upload malah nimpa tugas versi revisi kelompok kita woi
+Baku: Berkas tugas yang baru saja Anda unggah justru menimpa tugas versi revisi kelompok kita.
+Istilah: file -> berkas; lo upload -> Anda unggah; nimpa -> menimpa
+
+[M10]
+Gaul: jadwal presentasi kelompok kita ketuker sama kelompok sebelah, cb cek lagi
+Baku: Jadwal presentasi kelompok kita tertukar dengan kelompok sebelah, coba periksa kembali.
+Istilah: ketuker -> tertukar; sama -> dengan; cb cek lagi -> coba periksa kembali
+
+[M11]
+Gaul: aplikasi buat praktikumnya ga mau kebuka di laptop gua
+Baku: Aplikasi untuk praktikum tidak dapat dibuka di laptop saya.
+Istilah: buat -> untuk; ga mau kebuka -> tidak dapat dibuka; laptop gua -> laptop saya
+
+[M12]
+Gaul: tanyain dong minjam alat praktikumya mesti lewat asprak atau ngambil dri lab?
+Baku: Tolong tanyakan apakah alat praktikum harus dipinjam melalui asisten praktikum atau diambil dari laboratorium.
+Istilah: tanyain dong -> tolong tanyakan; asprak -> asisten praktikum; ngambil dri lab -> diambil dari laboratorium
+
+[M13]
+Gaul: hasil percobaan kita beda jauh dari acuan modul, ulangin pengukurannya yuk
+Baku: Hasil percobaan kita sangat berbeda dari acuan modul, mari mengulangi pengukurannya.
+Istilah: beda jauh -> sangat berbeda; ulangin -> mengulangi; yuk -> mari
+
+[M14]
+Gaul: buku perpus yg ini jatuh temponya hari ini, gw nitip balikin ya
+Baku: Buku perpustakaan yang ini jatuh tempo hari ini, tolong kembalikan untuk saya.
+Istilah: perpus -> perpustakaan; gw nitip balikin -> tolong kembalikan untuk saya
+
+[M15]
+Gaul: ruang diskusi perpus bisa gk dibooking buat besok?
+Baku: Apakah ruang diskusi perpustakaan bisa dipesan untuk besok?
+Istilah: perpus -> perpustakaan; dibooking -> dipesan; buat -> untuk
+
+[M16]
+Gaul: gua grogi bgt nunggu giliran wawancara beasiswa
+Baku: Saya sangat gugup menunggu giliran wawancara beasiswa.
+Istilah: gua -> saya; grogi bgt -> sangat gugup
+
+[M17]
+Gaul: berkas beasiswa gw blm lengkap, surat rekomendasinya masih nyangkut di dosen
+Baku: Berkas beasiswa saya belum lengkap, surat rekomendasinya masih tertahan pada dosen.
+Istilah: berkas beasiswa gw -> berkas beasiswa saya; blm -> belum; nyangkut -> tertahan
+
+[M18]
+Gaul: asek gw lolos screening magang, tapi jadwal interview-nya blm dikabarin
+Baku: Asyik, saya lolos seleksi awal magang, tetapi jadwal wawancaranya belum diberitahukan.
+Istilah: asek -> asyik; screening -> seleksi awal; interview-nya -> wawancaranya
+
+[M19]
+Gaul: catatan harian magang udah full, tinggal dirangkum buat laporan kegiatan
+Baku: Catatan harian magang sudah penuh, hanya perlu dirangkum untuk laporan kegiatan.
+Istilah: udah full -> sudah penuh; tinggal -> hanya perlu; buat -> untuk
+
+[M20]
+Gaul: rapat hima nanti bahas proker doang atau sekalian anggarannya?
+Baku: Apakah rapat himpunan mahasiswa nanti hanya membahas program kerja atau sekaligus anggarannya?
+Istilah: hima -> himpunan mahasiswa; proker -> program kerja; doang -> hanya
+
+[M21]
+Gaul: jobdesc tiap divisi panitia masih ngambang, siapa yg ngurus perlengkapan?
+Baku: Uraian tugas setiap divisi panitia masih belum jelas, siapa yang mengurus perlengkapan?
+Istilah: jobdesc -> uraian tugas; ngambang -> belum jelas; ngurus -> mengurus
+
+[M22]
+Gaul: ada yg mau tukeran jadwal piket panitia gk? gw ga bisa jaga pagi
+Baku: Apakah ada yang bersedia bertukar jadwal piket panitia? Saya tidak bisa bertugas pada pagi hari.
+Istilah: mau tukeran -> bersedia bertukar; ga -> tidak; jaga pagi -> bertugas pada pagi hari
+
+[M23]
+Gaul: seminar ini wajib diikutin sampe kelar biar dapet sertifikat?
+Baku: Apakah seminar ini wajib diikuti sampai selesai agar mendapatkan sertifikat?
+Istilah: diikutin -> diikuti; sampe kelar -> sampai selesai; dapet -> mendapatkan
+
+[M24]
+Gaul: reimburse biaya acara kampus blm cair juga, padahal kuitansinya udah diserahin
+Baku: Penggantian biaya acara kampus belum dibayarkan juga, padahal kuitansinya sudah diserahkan.
+Istilah: reimburse -> penggantian; blm cair -> belum dibayarkan; diserahin -> diserahkan
+
+[M25]
+Gaul: sebelum nilai kelompok ditentuin, yuk evaluasi kontribusi masing2
+Baku: Sebelum nilai kelompok ditentukan, mari mengevaluasi kontribusi masing-masing.
+Istilah: ditentuin -> ditentukan; yuk evaluasi -> mari mengevaluasi; masing2 -> masing-masing
+
+GAMING - 25 PASANGAN
+===================
+
+[M26]
+Gaul: udah ngeque match 5 menit, kok blm ketemu lawan?
+Baku: Sudah mengantre mencari pertandingan selama 5 menit, mengapa belum menemukan lawan?
+Istilah: ngeque -> mengantre; match -> pertandingan; blm -> belum
+
+[M27]
+Gaul: matchmaking-nya ga balance, masa newbie ketemu smurfing
+Baku: Pencocokan pemainnya tidak seimbang, mengapa pemula justru dipertemukan dengan pemain berpengalaman yang menggunakan akun berperingkat rendah?
+Istilah: ga balance -> tidak seimbang; newbie -> pemula; smurfing -> pemain berpengalaman yang menggunakan akun berperingkat rendah
+
+[M28]
+Gaul: ga bisa terima invite lo skrg, gw masih in game
+Baku: Tidak bisa menerima ajakan bermain Anda sekarang, saya masih bermain.
+Istilah: invite -> ajakan bermain; skrg -> sekarang; in game -> bermain
+
+[M29]
+Gaul: sebelum matchnya mulai,  tuker role ga? gua jadi support
+Baku: Sebelum pertandingannya dimulai, apakah Anda mau bertukar peran? Saya akan menjadi pemain pendukung.
+Istilah: matchnya -> pertandingannya; tuker role -> bertukar peran; support -> pemain pendukung
+
+[M30]
+Gaul : hero favorit gw kena ban mulu di rank, ga bisa dipake match ini
+Baku: Karakter favorit saya terus dilarang dalam mode pertandingan berperingkat, tidak bisa digunakan dalam pertandingan ini.
+Istilah: hero favorit -> karakter favorit; kena ban mulu -> terus dilarang; rank -> mode pertandingan berperingkat
+
+[M31]
+Gaul: sebelum match mulai, ganti loadout dulu biar senjatanya cocok buat jarak deket
+Baku: Sebelum pertandingan dimulai, ganti susunan perlengkapan terlebih dahulu agar senjatanya sesuai untuk jarak dekat.
+Istilah: match -> pertandingan; loadout -> susunan perlengkapan; deket -> dekat
+
+[M32]
+Gaul: sensitivitas mouse lu ketinggian, scope malah nguawur dari target
+Baku: Sensitivitas tetikus Anda terlalu tinggi, arah bidikan justru menyimpang dari sasaran.
+Istilah: mouse lu -> tetikus Anda; ketinggian -> terlalu tinggi; scope malah nguawur -> arah bidikan justru menyimpang
+
+[M33]
+Gaul: tombol lompat sama jongkok ketuker melulu kelar update setting kontrol
+Baku: Tombol lompat dan jongkok terus tertukar setelah pengaturan kontrol diperbarui.
+Istilah: ketuker melulu -> terus tertukar; kelar -> setelah; update setting kontrol -> pengaturan kontrol diperbarui
+
+[M34]
+Gaul: mic lo berisik bgt, suara kipasnya masuk terus
+Baku: Mikrofon Anda sangat bising, suara kipasnya terus tertangkap.
+Istilah: mic -> mikrofon; berisik bgt -> sangat bising; masuk terus -> terus tertangkap
+
+[M35]
+Gaul: kecilin volume game dong, voice tim mantul suara senjata lu
+Baku: Tolong kecilkan volume permainan, suara senjata Anda bergema di percakapan suara tim.
+Istilah: kecilin -> kecilkan; voice tim -> percakapan suara tim; mantul -> bergema
+Catatan: Mantul ditafsirkan sebagai gema audio, bukan suara senjata yang menutupi percakapan. Tafsiran ini perlu dikonfirmasi saat review.
+
+[M36]
+Gaul: posisi musuh udah gua mark di map, ayo rush aja yok 
+Baku: Posisi lawan sudah saya tandai pada peta, mari menyerbu saja.
+Istilah: mark -> tandai; map -> peta; rush -> menyerbu
+
+[M37]
+Gaul: pura2 nyerang dari kiri aje, gua flank  lewat kanan aja
+Baku: Berpura-puralah menyerang dari kiri saja, saya akan menyerang dari sisi kanan.
+Istilah: pura2 nyerang -> berpura-puralah menyerang; gua -> saya; flank lewat kanan -> menyerang dari sisi kanan
+
+[M38]
+Gaul: ganti senjatanya kelamaan, musuh udah nembak duluan
+Baku: Pergantian senjatanya terlalu lama, lawan sudah menembak lebih dahulu.
+Istilah: kelamaan -> terlalu lama; udah -> sudah; nembak duluan -> menembak lebih dahulu
+
+[M39]
+Gaul: peluru ijo gw abis pas duel, padahal lawannya tinggal one hit lagi
+Baku: Amunisi hijau saya habis saat duel, padahal lawannya hanya perlu terkena satu serangan lagi untuk dikalahkan.
+Istilah: peluru ijo gw -> amunisi hijau saya; abis -> habis; one hit -> satu serangan
+
+[M40]
+Gaul: lootingan gua jangan disikat semua ya, ntar lagi gua recall
+Baku: Jangan ambil semua hasil jarahan saya, sebentar lagi saya akan menggunakan fitur recall.
+Istilah: lootingan gua -> hasil jarahan saya; disikat -> ambil; recall -> fitur recall
+Catatan: Makna fitur recall bergantung pada permainan. Istilah ini dipertahankan karena nama permainan tidak disebutkan, tanpa mengasumsikan efeknya.
+
+[M41]
+Gaul: sisa medkit cuma satu ni, simpen buat yg yang low aja  
+Baku: Perlengkapan medis hanya tersisa satu, simpan saja untuk yang poin nyawanya rendah.
+Istilah: medkit -> perlengkapan medis; simpen -> simpan; low -> poin nyawanya rendah
+
+[M42]
+Gaul: zona makin jauh nih , yok rotasi skrg sebelum diambil musuh
+Baku: Zona semakin jauh, mari berpindah posisi sekarang sebelum dikuasai lawan.
+Istilah: rotasi -> berpindah posisi; skrg -> sekarang; diambil musuh -> dikuasai lawan
+
+[M43]
+Gaul: temen kita knock di balik batu, tolong revive dulu
+Baku: Rekan kita tumbang di balik batu, tolong bantu dia bangkit terlebih dahulu.
+Istilah: temen -> rekan; knock -> tumbang; revive -> bantu dia bangkit
+
+[M44]
+Gaul: jangan nembak dulu, takut kita ketahuan ngendok
+Baku: Jangan menembak dahulu, saya khawatir kita diketahui sedang bersembunyi.
+Istilah: nembak -> menembak; takut -> khawatir; ngendok -> bersembunyi
+
+[M45]
+Gaul: gua mau latihan aim di training dulu, aim gua masih bapuk
+Baku: Saya ingin berlatih membidik di arena latihan terlebih dahulu, bidikan saya masih buruk.
+Istilah: latihan aim -> berlatih membidik; training -> arena latihan; bapuk -> buruk
+
+[M46]
+Gaul: sisa 19 detik lagi ini matchnya, coba ulang time trial-nya yuk
+Baku: Waktu pertandingan ini masih tersisa 19 detik, mari mencoba kembali uji waktunya.
+Istilah: sisa -> tersisa; matchnya -> pertandingan; time trial-nya -> uji waktunya
+
+[M47]
+Gaul: yah gagal di challenge terakhir, mesti ngulang level dari awal
+Baku: Sayang sekali, gagal pada tantangan terakhir, harus mengulangi level dari awal.
+Istilah: challenge -> tantangan; mesti -> harus; ngulang -> mengulangi
+
+[M48]
+Gaul: jangan keluar game dulu, progres gua blm kesave
+Baku: Jangan keluar dari permainan dahulu, kemajuan permainan saya belum tersimpan.
+Istilah: game -> permainan; progres gua -> kemajuan permainan saya; kesave -> tersimpan
+
+[M49]
+Gaul: quest harian udah kelar semua, tapi hadiahnya blm gua claim
+Baku: Semua misi harian sudah selesai, tetapi hadiahnya belum saya ambil.
+Istilah: quest harian -> misi harian; udah kelar -> sudah selesai; gua claim -> saya ambil
+
+[M50]
+Gaul: skin cuma ngubah tampilan char, ga nambahin stat
+Baku: Tampilan alternatif hanya mengubah penampilan karakter, tidak meningkatkan nilai atribut.
+Istilah: skin -> tampilan alternatif; char -> karakter; nambahin stat -> meningkatkan nilai atribut
+
+CATATAN KURASI
+==============
+A1 meninjau hasil edit, menetapkan ID final/sumber/lisensi dan persetujuan pemakaian,
+memeriksa duplikasi serta kebocoran lintas split, lalu mengintegrasikan pasangan
+yang diterima sebagai test_ood, bukan tambahan train/valid.

@@ -1,6 +1,6 @@
 # Progress Proyek BAKUIN — Kelompok Ethereal
 
-Terakhir diperbarui: 2026-12-07
+Terakhir diperbarui: 2026-12-10
 Metode: Waterfall 4 Tahap Berurutan (A1 → A2 → A3 → A4)
 Tenggat resmi: Presentasi 17 Desember 2026 · Commit final 24 Desember 2026
 Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`) · A3 Hafiz Fajar Ramadhan (`103012430027`) · A4 Muhammad Rafiq Abdurrasyid (`103012400240`)
@@ -28,6 +28,13 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 | T-007 | Ollama dan UI | A3 | G3 | BELUM | `src/app.py` | - | - |
 | T-008 | Tutorial dan QA | A4 | G4 | BELUM | `docs/tutorial.md` | - | - |
 | T-009 | Video/slide | A4 | G4 | BELUM | `video/link.md` | - | - |
+
+## Kontribusi untuk T-003
+
+- Marthin menyerahkan [50 draf pasangan OOD](../draf_ood_marthin.txt): 25 kampus dan 25 gaming, dengan versi baku dan padanan istilah. Draf berbantuan AI; baris gaul telah disunting Marthin.
+- A1 perlu mengonfirmasi tafsiran M35 (`mantul`) dan M40 (`recall`), menetapkan ID final/sumber/lisensi, serta memeriksa duplikasi dan kebocoran lintas split sebelum integrasi sebagai `test_ood`.
+- Pemeriksaan draf memastikan 50 nomor berurutan, istilah selaras, angka dipertahankan, serta input unik dan tidak identik dengan 50 input OOD existing. Pemeriksaan proyek melalui Python Anaconda: **11 passed**; bukan bukti review linguistik atau kebebasan leakage lintas seluruh split.
+- Kontribusi ini tidak mengubah `data/processed/`, schema, owner, atau gate. G0 tetap berlangsung dengan A1; T-003 belum ditandai selesai.
 
 ## Status
 
