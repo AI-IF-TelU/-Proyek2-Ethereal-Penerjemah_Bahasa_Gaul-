@@ -64,3 +64,22 @@
 - Merangkai dan merevisi 50 pasangan kalimat chat informal → baku (`25 gaming` dan `25 kampus`) sesuai gaya chat pengguna dengan `slang_terms`, `formal_terms`, dan `notes` ambiguitas.
 - Menyimpan hasil awal ke `data/processed/test_ood.jsonl` (menunggu tambahan ~50 kalimat dari Marthin, Hafiz, dan Rafiq hingga total 100+ kalimat).
 - Verifikasi: `pytest -q` lulus seluruhnya (`11 passed, 0 skipped`, termasuk `test_processed_jsonl`) dan `0` overlap terhadap STIF serta Parallel Corpus.
+
+## Sesi 4 — 2026-12-10
+
+- **Tanggal sesi:** 2026-12-10
+- **Nama anggota:** A1 — Samuel Aaron (`103012580024`)
+- **Target modul:** `src/prepare_data.py`, `data/processed/*.jsonl`, `data/DATASET_CARD.md`, `docs/handoffs/G0-data-to-ml.md`, `PROJECT_STATE.yaml`
+- **Alasan prompt:** melanjutkan proyek — review & merge branch OOD Marthin (`feat/T-003-marthin-ood`), menyelesaikan `T-003` split dataset final + audit anti-leakage, dan menutup Gate `G0` untuk estafet ke `A2`
+- **Task / Gate:** `T-003` (Gate `G0` → `PASS`)
+- **Tool & Model AI:** Antigravity — Gemini 4 Neon (High)
+
+### Prompt Inti yang Digunakan
+1. `teman saya sudah melakukan progress dan di jadikan branch baru tinggal merge coba diliat`
+2. `ya langsung merge branch dan selesaikan T-003`
+
+### Ringkasan Hasil & File Berubah
+- Mengaudit dan me-merge branch `origin/feat/T-003-marthin-ood` ke `main`, mengonfirmasi tafsiran `M35` & `M40`, memperbaiki typo minor, dan menggabungkan 50 OOD Marthin (`ood-0051`–`ood-0100`) ke `data/processed/test_ood.jsonl` (total **100** OOD).
+- Memperluas `src/prepare_data.py` untuk membangun `train.jsonl` (**2.132**), `valid.jsonl` (**270**), dan `test_indomain.jsonl` (**347**) bebas leakage (total **2.849** pasangan bersih).
+- Melengkapi `data/DATASET_CARD.md`, `reports/data_stats.md`, `docs/tasks/T-003-annotation-split.md`, `docs/handoffs/G0-data-to-ml.md`, `docs/PROGRESS.md`, `CHANGELOG.md`, dan memperbarui `PROJECT_STATE.yaml` ke `owner: A2` (`next_task: T-004`).
+- Verifikasi: `pytest -q` lulus penuh dan audit independen mengonfirmasi `0` overlap/leakage lintas 4 split.

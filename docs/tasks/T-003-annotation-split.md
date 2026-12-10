@@ -2,7 +2,7 @@
 
 - Gate: G0
 - Owner: A1 — Samuel Aaron (`103012580024`)
-- Status: BELUM
+- Status: SELESAI
 - Dependency: T-002
 
 ## Tujuan
@@ -26,39 +26,38 @@ Menghasilkan dataset paralel final (`train`, `valid`, `test_indomain`, `test_ood
 
 - `data/interim/stif_pairs.csv`
 - `data/interim/parallel_pairs.jsonl`
-- Kurasi manual 100+ kalimat OOD (`gaming`, `kampus`, dan slang baru) dari 4 anggota
-- [Draf kontribusi Marthin](../../draf_ood_marthin.txt): 50 pasangan tambahan (25 kampus, 25 gaming), berbantuan AI dan disunting Marthin; bahan review, bukan data final.
+- 50 pasangan OOD A1 (`ood-0001`–`ood-0050`) + 50 pasangan OOD kontribusi Marthin (`M01`–`M50` dari `feat/T-003-marthin-ood`, diarsipkan ke `data/interim/draf_ood_marthin.txt`)
 
 ## Output
 
-- `data/processed/train.jsonl`
-- `data/processed/valid.jsonl`
-- `data/processed/test_indomain.jsonl`
-- `data/processed/test_ood.jsonl`
+- `data/processed/train.jsonl` (2.132 pasang)
+- `data/processed/valid.jsonl` (270 pasang)
+- `data/processed/test_indomain.jsonl` (347 pasang)
+- `data/processed/test_ood.jsonl` (100 pasang: 50 `gaming` + 50 `kampus`)
 - `data/DATASET_CARD.md`
 
 ## Acceptance criteria
 
-- [ ] Seluruh file JSONL valid terhadap `schemas/dataset.schema.json`.
-- [ ] Tidak ada exact/near-duplicate lintas split.
-- [ ] Domain OOD (`gaming`, `kampus`) tidak masuk ke `train` atau `valid`.
-- [ ] `data/DATASET_CARD.md` lengkap berisi statistik, lisensi, dan panduan anotasi.
-- [ ] `make check` (`pytest -q`) lulus tanpa error.
+- [x] Seluruh file JSONL valid terhadap `schemas/dataset.schema.json`.
+- [x] Tidak ada exact/near-duplicate lintas split.
+- [x] Domain OOD (`gaming`, `kampus`) tidak masuk ke `train` atau `valid`.
+- [x] `data/DATASET_CARD.md` lengkap berisi statistik, lisensi, dan panduan anotasi.
+- [x] `make check` (`pytest -q`) lulus tanpa error.
 
 ## Perintah
 
 ```bash
-make data
-make check
+python src/prepare_data.py
+pytest -q
 ```
 
 ## Known issues
 
-- Pastikan `test_ood` dan `test_indomain` dibekukan setelah Gate G0 lulus.
+- Seluruh `data/processed/*.jsonl` kini berstatus **frozen** setelah Gate G0 (`PASS`) dan tidak boleh diubah di tahap A2/A3/A4.
 
 ## Handoff
 
-- Apa yang berubah: tersedia `draf_ood_marthin.txt` berisi M01-M50, masing-masing dengan kalimat gaul, versi baku, dan padanan istilah. Kontribusi Marthin diserahkan kepada A1 untuk kurasi T-003.
-- Yang belum selesai: A1 mengonfirmasi makna `mantul` (M35) dan fitur `recall` (M40), meninjau kesetiaan makna seluruh pasangan, menetapkan ID final/sumber/lisensi dan persetujuan pemakaian, lalu memeriksa exact/near-duplicate lintas split sebelum mengintegrasikan pasangan yang diterima sebagai `test_ood`. Domain kampus/gaming tidak dimasukkan ke `train` atau `valid`.
-- Perintah yang sudah dijalankan: pemeriksaan Python read-only terhadap 50 blok draf (jumlah 25/25, urutan M01-M50, keselarasan istilah, angka, keunikan input, dan exact-duplicate terhadap 50 input OOD existing); `"C:/Users/autoc/anaconda3/python.exe" -m pytest -q` menghasilkan **11 passed**. Python default belum memiliki `pytest`; pemeriksaan dijalankan melalui interpreter Anaconda yang tersedia.
-- Blocker: bukan penghalang untuk memulai kurasi; dua tafsiran dan metadata pemakaian draf belum diputuskan. Pemeriksaan draf dan test suite tidak menggantikan review manusia atau pemeriksaan leakage lintas seluruh split. Dataset final, schema, owner, dan gate tidak diubah.
+- Apa yang berubah: Branch `origin/feat/T-003-marthin-ood` di-merge ke `main`; 50 pasangan OOD Marthin dikonversi dan dirapikan menjadi `ood-0051`–`ood-0100` (konfirmasi A1: `M35` `mantul` = bergema di audio tim, `M40` `recall` dipertahankan sebagai fitur recall; typo `yg yang` di `M41` diperbaiki), lalu `draf_ood_marthin.txt` dipindahkan ke `data/interim/`. `src/prepare_data.py` diperluas untuk membangun `train.jsonl` (2.132), `valid.jsonl` (270), dan `test_indomain.jsonl` (347) bebas leakage, serta `data/DATASET_CARD.md` dan `reports/data_stats.md` diperbarui.
+- Yang belum selesai: Gate `G0` telah lulus; estafet dilanjutkan ke **A2 (Marthin)** untuk `T-004` (baseline & QLoRA v1 di Google Colab).
+- Perintah yang sudah dijalankan: `git merge --no-ff origin/feat/T-003-marthin-ood`, `python src/prepare_data.py ...`, audit anti-leakage lintas 4 split (`0` overlap exact/near-duplicate), dan `pytest -q` (**14 passed**).
+- Blocker: Tidak ada.

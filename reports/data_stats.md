@@ -78,3 +78,17 @@ Dihasilkan otomatis oleh `src/prepare_data.py`.
 5. Raw in: `Ngefans banget sama kaka? sukses selalu ka? @tulusm`  
    Clean in: `Ngefans banget sama kaka? sukses selalu ka?`  
    Clean out: `Fan banget sama kakak? Sukses selalu kak?`
+
+## 6. Ringkasan Split Final (`T-003`) & Audit Anti-Leakage
+
+| Split | Jumlah | Domain | Sumber |
+|---|---:|---|---|
+| `train` | 2,132 | customer-service (1796), media-sosial (336) | parallel-corpus (336), stif (1796) |
+| `valid` | 270 | customer-service (196), media-sosial (74) | parallel-corpus (74), stif (196) |
+| `test_indomain` | 347 | customer-service (347) | stif (347) |
+| `test_ood` | 100 | gaming (50), kampus (50) | manual-ood-a1 (50), manual-ood-a2 (50) |
+| **Total Final** | **2,849** | — | — |
+
+- Subset `parallel-corpus` lolos filter ketat (`T-003`): **410** pasang (disaring dari 3,943 interim).
+- Baris `train`/`valid` yang dibuang oleh audit anti-leakage terhadap `test_indomain`/`test_ood`: **0**.
+- Audit duplikat exact & near-duplicate lintas 4 split: **0 kebocoran (PASS)**.

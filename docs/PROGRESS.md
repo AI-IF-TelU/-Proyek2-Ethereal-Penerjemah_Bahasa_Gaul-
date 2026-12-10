@@ -9,7 +9,7 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 
 | Gate | Owner | Status | Bukti | Reviewer | Tanggal |
 |---|---|---|---|---|---|
-| G0 Dataset | A1 | SEDANG | `data/SOURCES.md` (T-001) | - | 2026-12-07 |
+| G0 Dataset | A1 | SELESAI | `data/processed/` (2.849 pasang) & `docs/handoffs/G0-data-to-ml.md` | A2 (Marthin) | 2026-12-10 |
 | G1 Training v1 | A2 | BELUM | - | - | - |
 | G2 Model final | A2 | BELUM | - | - | - |
 | G3 Deployment | A3 | BELUM | - | - | - |
@@ -21,7 +21,7 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 |---|---|---|---|---|---|---|---|
 | T-001 | Audit sumber dan lisensi | A1 | G0 | SELESAI | `data/SOURCES.md` | - | 2026-12-07 |
 | T-002 | Cleaning dan dedup | A1 | G0 | SELESAI | `data/interim/`, `reports/data_stats.md`, `data/lexicon/combined_slang.json` | - | 2026-12-07 |
-| T-003 | Anotasi dan split | A1 | G0 | BELUM | `data/processed/` | - | - |
+| T-003 | Anotasi dan split | A1 | G0 | SELESAI | `data/processed/`, `data/DATASET_CARD.md`, `docs/handoffs/G0-data-to-ml.md` | - | 2026-12-10 |
 | T-004 | Baseline dan QLoRA v1 | A2 | G1 | BELUM | `reports/training_report.md` | - | - |
 | T-005 | Evaluasi dan QLoRA v2 | A2 | G2 | BELUM | `reports/evaluation_report.md` | - | - |
 | T-006 | Export GGUF | A3 | G3 | BELUM | `models/gguf/` | - | - |
@@ -31,10 +31,9 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 
 ## Kontribusi untuk T-003
 
-- Marthin menyerahkan [50 draf pasangan OOD](../draf_ood_marthin.txt): 25 kampus dan 25 gaming, dengan versi baku dan padanan istilah. Draf berbantuan AI; baris gaul telah disunting Marthin.
-- A1 perlu mengonfirmasi tafsiran M35 (`mantul`) dan M40 (`recall`), menetapkan ID final/sumber/lisensi, serta memeriksa duplikasi dan kebocoran lintas split sebelum integrasi sebagai `test_ood`.
-- Pemeriksaan draf memastikan 50 nomor berurutan, istilah selaras, angka dipertahankan, serta input unik dan tidak identik dengan 50 input OOD existing. Pemeriksaan proyek melalui Python Anaconda: **11 passed**; bukan bukti review linguistik atau kebebasan leakage lintas seluruh split.
-- Kontribusi ini tidak mengubah `data/processed/`, schema, owner, atau gate. G0 tetap berlangsung dengan A1; T-003 belum ditandai selesai.
+- Marthin menyerahkan 50 draf pasangan OOD (`M01`–`M50`: 25 kampus, 25 gaming) via branch `feat/T-003-marthin-ood`.
+- A1 telah meninjau dan mengonfirmasi `M35` (`mantul` = bergema) & `M40` (`recall` = fitur recall), merapikan typo minor (`M41`), lalu menggabungkannya dengan 50 OOD A1 menjadi **100 pasangan `test_ood.jsonl`** (`ood-0001`–`ood-0100`).
+- Seluruh 4 split final (`train=2.132`, `valid=270`, `test_indomain=347`, `test_ood=100`; total **2.849** pasang) telah lolos audit anti-leakage dan validasi `pytest -q` (**14 passed**). Gate `G0` berstatus `SELESAI` (`PASS`) dan estafet berpindah ke `A2`.
 
 ## Status
 

@@ -1,10 +1,16 @@
 project: bakuin
 workflow: waterfall
-current_gate: G0
-gate_status: in_progress
-owner: A1
-next_task: T-003
-frozen_paths: []
+current_gate: G1
+gate_status: ready
+owner: A2
+next_task: T-004
+frozen_paths:
+  - data/processed/
+  - data/processed/train.jsonl
+  - data/processed/valid.jsonl
+  - data/processed/test_indomain.jsonl
+  - data/processed/test_ood.jsonl
+  - prompts/system_id.txt
 audit_only_paths:
   - docs/prompt_logs/
 commands:
@@ -16,6 +22,6 @@ commands:
   check: pytest -q
 notes: >
   Metode kerja Waterfall berurutan (A1 -> A2 -> A3 -> A4).
-  Update file ini saat gate berubah atau estafet berpindah owner.
+  Gate G0 PASS (2026-12-10); data/processed/ berstatus frozen dan estafet aktif berada di A2 (Marthin).
   AI tidak perlu membaca audit_only_paths (docs/prompt_logs/) saat melanjutkan progress.
   Status detail ada di docs/PROGRESS.md.
