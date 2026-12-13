@@ -1,38 +1,40 @@
-# Statistik Cleaning & Deduplikasi Dataset (T-002)
+# Statistik Cleaning, Deduplikasi & Split Dataset (`v1.1-mit-clean`)
 
 Dihasilkan otomatis oleh `src/prepare_data.py`.
 
 ## 1. Ringkasan Sumber
 
-| Sumber | Mentah | Lolos Bersih | Dibuang | Retensi |
-|---|---:|---:|---:|---:|
-| `stif` | 2,499 | 2,339 | 160 | 93.6% |
-| `parallel-corpus` | 4,909 | 3,943 | 966 | 80.3% |
-| **Total** | **7,408** | **6,282** | **1,126** | **84.8%** |
+| Sumber | Lisensi | Mentah | Lolos Bersih (Interim) | Dibuang | Retensi | Status Split Final |
+|---|---|---:|---:|---:|---:|---|
+| `stif` | MIT | 2,499 | 2,259 | 240 | 90.4% | Masuk `train`/`valid`/`test_indomain` |
+| `parallel-corpus` | research-only (no `LICENSE`) | 4,909 | 3,805 | 1,104 | 77.5% | Dikecualikan (`0` baris di `data/processed/`) |
+| **Total Interim** | — | **7,408** | **6,064** | **1,344** | **81.9%** | **Hanya MIT masuk final** |
 
-- Breakdown STIF bersih per split asli: `train=1796`, `dev=196`, `test=347`.
+- Breakdown STIF MIT bersih per split asli: `train=1727`, `dev=190`, `test=342`.
 
 ## 2. Rincian Alasan Pembuangan
 
-| Alasan | `stif` | `parallel-corpus` |
+| Alasan | `stif` | `parallel-corpus` (interim) |
 |---|---:|---:|
-| PII mentah (email/HP/angka panjang) | 0 | 171 |
+| PII mentah (email/HP/angka panjang >= 12 digit/alamat RT-RW) | 2 | 171 |
 | Placeholder kontak (`xxxemailxxx`/`xxxphonexxx`) | 45 | 0 |
-| Spam/promosi olshop | 0 | 53 |
-| Kosong atau < 3 kata | 0 | 694 |
-| > 100 kata | 0 | 24 |
-| Rasio panjang output/input ekstrem (<0.4 atau >2.5) | 3 | 0 |
-| Identik setelah normalisasi kapitalisasi & tanda baca | 111 | 4 |
-| Dominan bahasa Inggris | 0 | 5 |
-| Duplikat exact | 1 | 13 |
-| Near-duplicate (Jaccard 3-gram >= 0.90) | 0 | 2 |
+| Kode resi/invoice alfanumerik, fragmen ID pesanan (>= 6 `xxxnumberxxx`), ID bertanda `-`/`inv/`, struk `sn/ref`, atau nomor termasking `+ ... xx` | 31 | 126 |
+| Inkonsistensi angka input vs output atau artefak pengulangan `3 3` | 46 | 36 |
+| Spam/promosi olshop | 0 | 41 |
+| Kosong atau < 3 kata | 0 | 689 |
+| > 100 kata | 0 | 23 |
+| Rasio panjang output/input ekstrem (<0.4 atau >2.5) | 2 | 0 |
+| Identik setelah normalisasi kapitalisasi & tanda baca | 109 | 4 |
+| Dominan bahasa Inggris | 4 | 3 |
+| Duplikat exact | 1 | 10 |
+| Near-duplicate (Jaccard 3-gram >= 0.90) | 0 | 1 |
 
-## 3. Distribusi Panjang Kalimat (Jumlah Kata)
+## 3. Distribusi Panjang Kalimat STIF MIT Bersih (Jumlah Kata)
 
 | Sisi | Min | Median | Rata-rata | Maks |
 |---|---:|---:|---:|---:|
-| `input` (informal) | 3 | 9.0 | 12.5 | 97 |
-| `output` (baku) | 3 | 9.0 | 12.5 | 100 |
+| `input` (informal) | 3 | 12.0 | 12.7 | 26 |
+| `output` (baku) | 3 | 12.0 | 12.5 | 28 |
 
 ## 4. Kamus Gabungan MIT (`data/lexicon/combined_slang.json`)
 
@@ -41,9 +43,7 @@ Dihasilkan otomatis oleh `src/prepare_data.py`.
 - Entri valid `indo-collex` `full.csv`: **2,124**
 - Total entri unik kamus gabungan: **3,506**
 
-## 5. Sampel Cleaning (Before -> After)
-
-### STIF (`customer-service`)
+## 5. Sampel Cleaning STIF MIT (Before -> After)
 
 1. Raw in: `alhamdulillah stlh libur xxxnumberxxx hari onbid lgsg dikasih orderan , food lg . thanks xxxuserxxx cc`  
    Clean in: `alhamdulillah stlh libur 3 hari onbid lgsg dikasih orderan, food lg. thanks`  
@@ -61,34 +61,19 @@ Dihasilkan otomatis oleh `src/prepare_data.py`.
    Clean in: `min pembelian token pln apa ada kendala, ini blm masuk udah 3 jam lebih?`  
    Clean out: `Admin, pembelian token pln apa ada kendala? Ini belum masuk sudah 3 jam lebih.`
 
-### Parallel Corpus (`media-sosial`)
+## 6. Ringkasan Split Final (`v1.1-mit-clean`) & Audit Kualitas
 
-1. Raw in: `Selamat ulang tahun kakak tulus semoga panjang umur kakak,sehat selalu juga,murah rezeki ya kakak dan jangan sombong kalo sukses di karirnya aminn @tulusm`  
-   Clean in: `Selamat ulang tahun kakak tulus semoga panjang umur kakak,sehat selalu juga,murah rezeki ya kakak dan jangan sombong kalo sukses di karirnya aminn`  
-   Clean out: `Selamat ulang tahun kakak tulus semoga panjang umur kakak,sehat selalu juga,murah rezeki ya kakak dan jangan sombong kalau sukses dikarirnya amin.`
-2. Raw in: `Birthday yg keberpa kak?`  
-   Clean in: `Birthday yg keberpa kak?`  
-   Clean out: `Birthday yang keberapa kak?`
-3. Raw in: `Eh ada @ghessawarsana . Eeeehhhh`  
-   Clean in: `Eh ada. Eeeehhhh`  
-   Clean out: `Eh ada. Eh.`
-4. Raw in: `Hallo kakak tulus`  
-   Clean in: `Hallo kakak tulus`  
-   Clean out: `Halo kakak tulus.`
-5. Raw in: `Ngefans banget sama kaka? sukses selalu ka? @tulusm`  
-   Clean in: `Ngefans banget sama kaka? sukses selalu ka?`  
-   Clean out: `Fan banget sama kakak? Sukses selalu kak?`
+| Split | Jumlah | Domain | Sumber | Lisensi | Rata-rata Token (`in`/`out`) |
+|---|---:|---|---|---|---:|
+| `train` | 1,727 | customer-service (1727) | stif (1727) | MIT (1727) | 12.7 / 12.5 |
+| `valid` | 190 | customer-service (190) | stif (190) | MIT (190) | 12.3 / 12.2 |
+| `test_indomain` | 342 | customer-service (342) | stif (342) | MIT (342) | 13.0 / 12.9 |
+| `test_ood` | 100 | gaming (50), kampus (50) | manual-ood-a1 (50), manual-ood-a2 (50) | MIT (100) | 10.8 / 12.4 |
+| **Total Final** | **2,359** | — | — | **100% MIT** | **12.6 / 12.5** |
 
-## 6. Ringkasan Split Final (`T-003`) & Audit Anti-Leakage
-
-| Split | Jumlah | Domain | Sumber |
-|---|---:|---|---|
-| `train` | 2,132 | customer-service (1796), media-sosial (336) | parallel-corpus (336), stif (1796) |
-| `valid` | 270 | customer-service (196), media-sosial (74) | parallel-corpus (74), stif (196) |
-| `test_indomain` | 347 | customer-service (347) | stif (347) |
-| `test_ood` | 100 | gaming (50), kampus (50) | manual-ood-a1 (50), manual-ood-a2 (50) |
-| **Total Final** | **2,849** | — | — |
-
-- Subset `parallel-corpus` lolos filter ketat (`T-003`): **410** pasang (disaring dari 3,943 interim).
-- Baris `train`/`valid` yang dibuang oleh audit anti-leakage terhadap `test_indomain`/`test_ood`: **0**.
-- Audit duplikat exact & near-duplicate lintas 4 split: **0 kebocoran (PASS)**.
+- Versi dataset disetujui: **`v1.1-mit-clean`** (100% berlisensi `MIT`).
+- `parallel-corpus` dikecualikan penuh dari split final: **0 baris masuk** (3,805 baris interim berstatus `research-only` tanpa `LICENSE` eksplisit tidak digunakan).
+- Baris `train`/`valid`/`test_indomain` yang dibuang oleh audit anti-leakage lintas split: **0**.
+- Audit kode resi/invoice alfanumerik & fragmen ID pesanan pada `train`/`valid`/`test_indomain`: **0 (PASS)**.
+- Audit artefak pengulangan `3 3` & inkonsistensi angka input vs output pada `train`/`valid`/`test_indomain`: **0 (PASS)**.
+- Audit duplikat exact & near-duplicate (`Jaccard 3-gram >= 0.90`) lintas 4 split: **0 kebocoran (PASS)**.

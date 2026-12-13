@@ -1,6 +1,6 @@
 # Progress Proyek BAKUIN — Kelompok Ethereal
 
-Terakhir diperbarui: 2026-12-10
+Terakhir diperbarui: 2026-12-13
 Metode: Waterfall 4 Tahap Berurutan (A1 → A2 → A3 → A4)
 Tenggat resmi: Presentasi 17 Desember 2026 · Commit final 24 Desember 2026
 Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`) · A3 Hafiz Fajar Ramadhan (`103012430027`) · A4 Muhammad Rafiq Abdurrasyid (`103012400240`)
@@ -9,7 +9,7 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 
 | Gate | Owner | Status | Bukti | Reviewer | Tanggal |
 |---|---|---|---|---|---|
-| G0 Dataset | A1 | SELESAI | `data/processed/` (2.849 pasang) & `docs/handoffs/G0-data-to-ml.md` | A2 (Marthin) | 2026-12-10 |
+| G0 Dataset | A1 | SELESAI (`v1.1-mit-clean`) | `data/processed/` (2.359 pasang, 100% MIT) & `docs/handoffs/G0-data-to-ml.md` | A2 (Marthin) | 2026-12-13 |
 | G1 Training v1 | A2 | BELUM | - | - | - |
 | G2 Model final | A2 | BELUM | - | - | - |
 | G3 Deployment | A3 | BELUM | - | - | - |
@@ -20,8 +20,8 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 | ID | Task | Owner | Gate | Status | Artefak | Blocker | Update |
 |---|---|---|---|---|---|---|---|
 | T-001 | Audit sumber dan lisensi | A1 | G0 | SELESAI | `data/SOURCES.md` | - | 2026-12-07 |
-| T-002 | Cleaning dan dedup | A1 | G0 | SELESAI | `data/interim/`, `reports/data_stats.md`, `data/lexicon/combined_slang.json` | - | 2026-12-07 |
-| T-003 | Anotasi dan split | A1 | G0 | SELESAI | `data/processed/`, `data/DATASET_CARD.md`, `docs/handoffs/G0-data-to-ml.md` | - | 2026-12-10 |
+| T-002 | Cleaning dan dedup | A1 | G0 | SELESAI | `src/prepare_data.py`, `reports/data_stats.md`, `data/lexicon/combined_slang.json` | - | 2026-12-13 |
+| T-003 | Anotasi dan split | A1 | G0 | SELESAI | `data/processed/` (`v1.1-mit-clean`), `data/DATASET_CARD.md`, `docs/handoffs/G0-data-to-ml.md` | - | 2026-12-13 |
 | T-004 | Baseline dan QLoRA v1 | A2 | G1 | BELUM | `reports/training_report.md` | - | - |
 | T-005 | Evaluasi dan QLoRA v2 | A2 | G2 | BELUM | `reports/evaluation_report.md` | - | - |
 | T-006 | Export GGUF | A3 | G3 | BELUM | `models/gguf/` | - | - |
@@ -29,11 +29,11 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 | T-008 | Tutorial dan QA | A4 | G4 | BELUM | `docs/tutorial.md` | - | - |
 | T-009 | Video/slide | A4 | G4 | BELUM | `video/link.md` | - | - |
 
-## Kontribusi untuk T-003
+## Kontribusi & Revisi Dataset G0 (`v1.1-mit-clean`)
 
 - Marthin menyerahkan 50 draf pasangan OOD (`M01`–`M50`: 25 kampus, 25 gaming) via branch `feat/T-003-marthin-ood`.
 - A1 telah meninjau dan mengonfirmasi `M35` (`mantul` = bergema) & `M40` (`recall` = fitur recall), merapikan typo minor (`M41`), lalu menggabungkannya dengan 50 OOD A1 menjadi **100 pasangan `test_ood.jsonl`** (`ood-0001`–`ood-0100`).
-- Seluruh 4 split final (`train=2.132`, `valid=270`, `test_indomain=347`, `test_ood=100`; total **2.849** pasang) telah lolos audit anti-leakage dan validasi `pytest -q` (**14 passed**). Gate `G0` berstatus `SELESAI` (`PASS`) dan estafet berpindah ke `A2`.
+- Pada **2026-12-13**, A1 menindaklanjuti 3 temuan audit A2 (kode resi & pengulangan `3 3`/mismatch angka, lisensi `parallel-corpus` non-MIT, serta spam/normalisasi rusak pada `parallel-corpus`) sekaligus menyaring PII alamat RT/RW, struk `sn/ref`, baris berbahasa Inggris penuh, serta artefak tanda baca/Unicode dengan merilis versi disetujui **`v1.1-mit-clean`**: `train=1.727`, `valid=190`, `test_indomain=342`, `test_ood=100` (total **2.359** pasang, **100% `MIT`**, `0` kode resi, `0` mismatch angka, `0` kebocoran lintas split; `pytest -q` **45 passed**). Gate `G0` berstatus `SELESAI` (`PASS`) dan siap digunakan A2 untuk `T-004`.
 
 ## Status
 

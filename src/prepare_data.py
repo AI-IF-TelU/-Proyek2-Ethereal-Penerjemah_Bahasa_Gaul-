@@ -1,8 +1,9 @@
 """Prepare BAKUIN dataset: raw -> interim -> processed, lexicon, and statistics.
 
-Implements tasks T-002 (extraction, PII/placeholder sanitization, quality
-filtering, exact & near-duplicate deduplication, MIT lexicon merge) and T-003
-(high-quality split construction and cross-split anti-leakage audit).
+Implements tasks T-002 (extraction, PII/placeholder/tracking-code sanitization,
+numeric consistency filtering, exact & near-duplicate deduplication, MIT lexicon
+merge) and T-003 (100% MIT split construction `v1.1-mit-clean` and cross-split
+anti-leakage audit).
 """
 
 from __future__ import annotations
@@ -10,7 +11,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import random
 import re
 import statistics
 import unicodedata
@@ -19,7 +19,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-EXPECTED_RAW = ("stif", "parallel", "lexicon")
+DATASET_VERSION = "v1.1-mit-clean"
+EXPECTED_RAW = ("stif", "lexicon")
 
 STIF_PLACEHOLDER_MAP = {
     "xxxnumberxxx": "3",
@@ -33,6 +34,35 @@ STIF_DROP_PLACEHOLDERS = ("xxxemailxxx", "xxxphonexxx")
 EMAIL_RE = re.compile(r"\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b", re.IGNORECASE)
 PHONE_RE = re.compile(r"(?:\+?62|0)8[1-9][0-9\-\s]{7,13}\b")
 LONG_ID_RE = re.compile(r"\b\d{12,}\b")
+ADDRESS_PII_RE = re.compile(
+    r"(?:\b(?:rt|tr)\s*/\s*rw\b|\brt\s+(?:xxxnumberxxx|\d+)\s*/\s*(?:xxxnumberxxx|\d+)\b"
+    r"|\bkp\.?\s+[a-z]+\b.*\b(?:rt|desa|kec)\b)",
+    re.IGNORECASE,
+)
+TRACKING_CODE_RE = re.compile(
+    r"\b(?=[a-z0-9]*[a-z])(?=(?:[a-z0-9]*\d){4,})[a-z0-9]{8,}\b",
+    re.IGNORECASE,
+)
+STIF_CONSEC_NUMBER_RE = re.compile(r"\bxxxnumberxxx(?:\s+xxxnumberxxx)+\b", re.IGNORECASE)
+STIF_LONG_NUMBER_RUN_RE = re.compile(
+    r"\bxxxnumberxxx(?:\s+xxxnumberxxx){5,}\b",
+    re.IGNORECASE,
+)
+STIF_DASHED_ID_RE = re.compile(
+    r"\bxxxnumberxxx\s*-\s*xxxnumberxxx\s*-\s*xxxnumberxxx\b",
+    re.IGNORECASE,
+)
+STIF_INVOICE_PATH_RE = re.compile(
+    r"\b(?:inv|ivr)\s*/\s*xxxnumberxxx(?:\s*/\s*[a-z0-9]+)+",
+    re.IGNORECASE,
+)
+RECEIPT_OR_MASKED_PHONE_RE = re.compile(
+    r"(?:\bsn\s*/\s*ref\b|\+\s*xxxnumberxxx(?:\s+xxxnumberxxx)+\s+xx\b)",
+    re.IGNORECASE,
+)
+CONSEC_REPLACED_NUM_RE = re.compile(r"\b3(?:\s+3)+\b")
+REDUPL_2_RE = re.compile(r"\b([a-z]{2,})2([a-z]*)\b", re.IGNORECASE)
+STANDALONE_NUMBER_RE = re.compile(r"\b\d+(?:[.,]\d+)*\b")
 MENTION_HASHTAG_RE = re.compile(r"(?:\[(?:mention|hashtag)\]|[@#][A-Za-z0-9_.-]+)", re.IGNORECASE)
 SPAM_PROMO_RE = re.compile(
     r"\b(?:order wa|cek bio|ready stock|open po|follow ig|reseller|dropship|pin bb|whatsapp|jilbab|gamis|katalog)\b",
@@ -44,20 +74,21 @@ ALPHA_WORD_RE = re.compile(r"[a-z]+", re.IGNORECASE)
 STOP_ENGLISH_HINT = {
     "the", "you", "your", "love", "so", "much", "always", "wish", "best",
     "happy", "birthday", "forever", "with", "for", "and", "this", "that",
-    "support", "very", "good", "nice",
+    "support", "very", "good", "nice", "what", "is", "are", "to", "of",
+    "please", "check", "out", "work", "one", "my", "our", "even", "make",
+    "made", "from", "have", "has", "been", "can", "cant", "cannot",
+    "thanks", "thank",
 }
-INFORMAL_OUTPUT_RE = re.compile(
-    r"\b(?:gw|gue|gua|lo|lu|elu|gak|ga|nggak|enggak|bgt|banget|kayak|kyk|dong|sih|deh|nih|tuh|kok|mah|"
-    r"wkwk\w*|wqwq\w*|haha\w*|hehe\w*|hihi\w*|wk+|bor|bro|sis|gan|cuy|woi|oi|njir|anjir|"
-    r"baper|kepo|mager|bucin|skuy|kuy|yg|dgn|tdk|blm|udh|sm|jd|tp|krn|utk)\b",
-    re.IGNORECASE,
-)
-GOOD_FORMAL_REPLACEMENT_RE = re.compile(
-    r"\b(?:tidak|yang|dengan|sudah|belum|bagaimana|mengapa|tetapi|karena|untuk|saja|saya|anda|kalau|jika|"
-    r"sedang|sangat|sekali|sampai|lagi|kembali|menjadi|bisa|dapat|membuat|melihat|mengerti|memahami)\b",
-    re.IGNORECASE,
-)
-REPEATED_CHAR_RE = re.compile(r"([a-z])\1{2,}", re.IGNORECASE)
+INDONESIAN_GUARD_WORDS = {
+    "yang", "yg", "tidak", "gak", "ga", "nggak", "bisa", "sudah", "udah",
+    "sdh", "saya", "aku", "sy", "gw", "gue", "min", "admin", "kak", "tolong",
+    "mohon", "kenapa", "knp", "kok", "dari", "dr", "ke", "di", "dan", "tapi",
+    "tp", "karena", "krn", "kalau", "kalo", "ada", "aja", "saja", "belum",
+    "blm", "masih", "mau", "buat", "untuk", "utk", "pakai", "pake", "ini",
+    "itu", "selamat", "pagi", "siang", "sore", "malam", "terima", "kasih",
+    "makasih", "halo", "hallo", "hai", "apakah", "gimana", "bagaimana",
+}
+SPLIT_PRIORITY = {"test": 0, "dev": 1, "train": 2, "unsplit": 3}
 
 
 @dataclass
@@ -108,6 +139,9 @@ def parse_args() -> argparse.Namespace:
 
 def detokenize_punctuation(text: str) -> str:
     text = unicodedata.normalize("NFKC", text)
+    # Remove invisible Unicode format controls (bidi isolates, stray ZWJ) and orphan variation selectors.
+    text = "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
+    text = re.sub(r"(?:^|\s)\ufe0f+", " ", text)
     text = re.sub(r"[\r\n\t]+", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
 
@@ -120,15 +154,17 @@ def detokenize_punctuation(text: str) -> str:
     # Fix hyphenated reduplication ("bisa - bisa" -> "bisa-bisa").
     text = re.sub(r"\b(\w+)\s+-\s+(\w+)\b", r"\1-\2", text)
 
-    # Remove space before standard punctuation.
+    # Remove space before standard punctuation and clean comma before terminal punctuation
+    # left behind after stripping mentions ("halo , xxxuserxxx ." -> "halo.").
     text = re.sub(r"\s+([,.;:!?])", r"\1", text)
+    text = re.sub(r",\s*([.!?])", r"\1", text)
     # Fix spaces inside parentheses and quotes.
     text = re.sub(r"\(\s+", "(", text)
     text = re.sub(r"\s+\)", ")", text)
     text = re.sub(r'"\s+([^"]+?)\s+"', r'"\1"', text)
 
-    # Remove leading/trailing dangling punctuation artifacts from stripped mentions.
-    text = re.sub(r"^[,;:\s]+", "", text)
+    # Remove leading dangling punctuation artifacts (preserving ellipses "...").
+    text = re.sub(r"^(?:[,;:\s]+|\.(?!\.))+", "", text)
     text = re.sub(r"\s+([,.;:!?])", r"\1", text)
     text = re.sub(r"([,.;:!?])\1+", r"\1", text) if "..." not in text else text
     return re.sub(r"\s+", " ", text).strip()
@@ -161,7 +197,38 @@ def normalize_for_compare(text: str) -> str:
 
 def has_raw_pii(text: str) -> bool:
     return bool(
-        EMAIL_RE.search(text) or PHONE_RE.search(text) or LONG_ID_RE.search(text)
+        EMAIL_RE.search(text)
+        or PHONE_RE.search(text)
+        or LONG_ID_RE.search(text)
+        or ADDRESS_PII_RE.search(text)
+    )
+
+
+def has_tracking_or_order_code(text: str) -> bool:
+    return bool(
+        TRACKING_CODE_RE.search(text)
+        or STIF_LONG_NUMBER_RUN_RE.search(text)
+        or STIF_DASHED_ID_RE.search(text)
+        or STIF_INVOICE_PATH_RE.search(text)
+        or RECEIPT_OR_MASKED_PHONE_RE.search(text)
+    )
+
+
+def collapse_consecutive_stif_numbers(text: str) -> str:
+    return STIF_CONSEC_NUMBER_RE.sub("xxxnumberxxx", text)
+
+
+def extract_numbers_for_consistency(text: str) -> list[str]:
+    without_reduplication = REDUPL_2_RE.sub(r"\1\2", text)
+    return re.findall(r"\d+", without_reduplication)
+
+
+def has_consistent_numbers(inp: str, out: str) -> bool:
+    if CONSEC_REPLACED_NUM_RE.search(inp) or CONSEC_REPLACED_NUM_RE.search(out):
+        return False
+    return (
+        extract_numbers_for_consistency(inp) == extract_numbers_for_consistency(out)
+        and STANDALONE_NUMBER_RE.findall(inp) == STANDALONE_NUMBER_RE.findall(out)
     )
 
 
@@ -169,6 +236,9 @@ def sanitize_stif_pair(inp: str, out: str) -> tuple[str, str] | None:
     joined = f"{inp} {out}".lower()
     if any(tok in joined for tok in STIF_DROP_PLACEHOLDERS):
         return None
+
+    inp = collapse_consecutive_stif_numbers(inp)
+    out = collapse_consecutive_stif_numbers(out)
 
     for placeholder, replacement in STIF_PLACEHOLDER_MAP.items():
         pat = re.compile(re.escape(placeholder), re.IGNORECASE)
@@ -196,6 +266,8 @@ def sanitize_parallel_pair(inp: str, out: str) -> tuple[str, str] | None:
 def is_predominantly_english(text: str) -> bool:
     words = [w.lower() for w in ALPHA_WORD_RE.findall(text)]
     if len(words) < 4:
+        return False
+    if any(w in INDONESIAN_GUARD_WORDS for w in words):
         return False
     eng_hits = sum(1 for w in words if w in STOP_ENGLISH_HINT)
     return (eng_hits / len(words)) >= 0.4
@@ -281,6 +353,10 @@ def filter_and_deduplicate(raw_pairs: list[RawPair]) -> tuple[list[CleanPair], d
             reasons_by_source[rp.source]["drop_pii"] += 1
             continue
 
+        if has_tracking_or_order_code(rp.raw_input) or has_tracking_or_order_code(rp.raw_output):
+            reasons_by_source[rp.source]["drop_tracking_code"] += 1
+            continue
+
         if rp.source == "stif":
             sanitized = sanitize_stif_pair(rp.raw_input, rp.raw_output)
             if sanitized is None:
@@ -293,6 +369,14 @@ def filter_and_deduplicate(raw_pairs: list[RawPair]) -> tuple[list[CleanPair], d
                 continue
 
         clean_in, clean_out = sanitized
+        if TRACKING_CODE_RE.search(clean_in) or TRACKING_CODE_RE.search(clean_out):
+            reasons_by_source[rp.source]["drop_tracking_code"] += 1
+            continue
+
+        if not has_consistent_numbers(clean_in, clean_out):
+            reasons_by_source[rp.source]["drop_number_mismatch"] += 1
+            continue
+
         in_tokens = WORD_TOKEN_RE.findall(clean_in)
         out_tokens = WORD_TOKEN_RE.findall(clean_out)
 
@@ -312,7 +396,7 @@ def filter_and_deduplicate(raw_pairs: list[RawPair]) -> tuple[list[CleanPair], d
             reasons_by_source[rp.source]["drop_identical"] += 1
             continue
 
-        if rp.source == "parallel-corpus" and is_predominantly_english(clean_out):
+        if is_predominantly_english(clean_in) or is_predominantly_english(clean_out):
             reasons_by_source[rp.source]["drop_non_indonesian"] += 1
             continue
 
@@ -329,8 +413,14 @@ def filter_and_deduplicate(raw_pairs: list[RawPair]) -> tuple[list[CleanPair], d
             )
         )
 
-    # Exact deduplication (keep STIF first because STIF has higher gold quality).
-    staged.sort(key=lambda x: (0 if x.source == "stif" else 1))
+    # Exact deduplication: prioritize STIF over parallel-corpus, and test > dev > train
+    # so official test pairs are preserved on cross-split collisions.
+    staged.sort(
+        key=lambda x: (
+            0 if x.source == "stif" else 1,
+            SPLIT_PRIORITY.get(x.orig_split, 9),
+        )
+    )
     seen_exact: set[str] = set()
     after_exact: list[CleanPair] = []
     for item in staged:
@@ -422,7 +512,11 @@ def build_mit_lexicon(lexicon_dir: Path, out_path: Path) -> dict[str, int]:
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     ordered = dict(sorted(merged.items()))
-    out_path.write_text(json.dumps(ordered, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(
+        json.dumps(ordered, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     counts["merged_unique"] = len(ordered)
     return counts
 
@@ -488,43 +582,67 @@ def write_stats_report(
     stif_by_split = Counter(p.orig_split for p in stif_kept)
     parallel_kept = [p for p in pairs if p.source == "parallel-corpus"]
 
-    in_lens = [len(WORD_TOKEN_RE.findall(p.input)) for p in pairs]
-    out_lens = [len(WORD_TOKEN_RE.findall(p.output)) for p in pairs]
+    length_source = stif_kept if stif_kept else pairs
+    in_lens = [len(WORD_TOKEN_RE.findall(p.input)) for p in length_source]
+    out_lens = [len(WORD_TOKEN_RE.findall(p.output)) for p in length_source]
 
     lines: list[str] = [
-        "# Statistik Cleaning & Deduplikasi Dataset (T-002)",
+        f"# Statistik Cleaning, Deduplikasi & Split Dataset (`{DATASET_VERSION}`)",
         "",
         "Dihasilkan otomatis oleh `src/prepare_data.py`.",
         "",
         "## 1. Ringkasan Sumber",
         "",
-        "| Sumber | Mentah | Lolos Bersih | Dibuang | Retensi |",
-        "|---|---:|---:|---:|---:|",
+        "| Sumber | Lisensi | Mentah | Lolos Bersih (Interim) | Dibuang | Retensi | Status Split Final |",
+        "|---|---|---:|---:|---:|---:|---|",
     ]
-    for src in ("stif", "parallel-corpus"):
+    source_meta = [
+        ("stif", "MIT", "Masuk `train`/`valid`/`test_indomain`"),
+        (
+            "parallel-corpus",
+            "research-only (no `LICENSE`)",
+            "Dikecualikan (`0` baris di `data/processed/`)",
+        ),
+    ]
+    for src, lic, status in source_meta:
         c = reasons[src]
         raw_n = c["raw_total"]
         kept_n = c["kept"]
         drop_n = raw_n - kept_n
         pct = (kept_n / raw_n * 100) if raw_n else 0.0
-        lines.append(f"| `{src}` | {raw_n:,} | {kept_n:,} | {drop_n:,} | {pct:.1f}% |")
+        lines.append(
+            f"| `{src}` | {lic} | {raw_n:,} | {kept_n:,} | {drop_n:,} | {pct:.1f}% | {status} |"
+        )
     total_pct = (total_kept / total_raw * 100) if total_raw else 0.0
-    lines.append(f"| **Total** | **{total_raw:,}** | **{total_kept:,}** | **{total_raw - total_kept:,}** | **{total_pct:.1f}%** |")
+    lines.append(
+        f"| **Total Interim** | — | **{total_raw:,}** | **{total_kept:,}** | "
+        f"**{total_raw - total_kept:,}** | **{total_pct:.1f}%** | **Hanya MIT masuk final** |"
+    )
 
     lines.extend(
         [
             "",
-            f"- Breakdown STIF bersih per split asli: `train={stif_by_split['train']}`, `dev={stif_by_split['dev']}`, `test={stif_by_split['test']}`.",
+            (
+                f"- Breakdown STIF MIT bersih per split asli: "
+                f"`train={stif_by_split['train']}`, `dev={stif_by_split['dev']}`, "
+                f"`test={stif_by_split['test']}`."
+            ),
             "",
             "## 2. Rincian Alasan Pembuangan",
             "",
-            "| Alasan | `stif` | `parallel-corpus` |",
+            "| Alasan | `stif` | `parallel-corpus` (interim) |",
             "|---|---:|---:|",
         ]
     )
     reason_keys = [
-        ("drop_pii", "PII mentah (email/HP/angka panjang)"),
+        ("drop_pii", "PII mentah (email/HP/angka panjang >= 12 digit/alamat RT-RW)"),
         ("drop_pii_placeholder", "Placeholder kontak (`xxxemailxxx`/`xxxphonexxx`)"),
+        (
+            "drop_tracking_code",
+            "Kode resi/invoice alfanumerik, fragmen ID pesanan (>= 6 `xxxnumberxxx`), "
+            "ID bertanda `-`/`inv/`, struk `sn/ref`, atau nomor termasking `+ ... xx`",
+        ),
+        ("drop_number_mismatch", "Inkonsistensi angka input vs output atau artefak pengulangan `3 3`"),
         ("drop_spam_promo", "Spam/promosi olshop"),
         ("drop_short_or_empty", "Kosong atau < 3 kata"),
         ("drop_too_long", "> 100 kata"),
@@ -537,15 +655,27 @@ def write_stats_report(
     for key, label in reason_keys:
         lines.append(f"| {label} | {reasons['stif'][key]:,} | {reasons['parallel-corpus'][key]:,} |")
 
+    if in_lens and out_lens:
+        lines.extend(
+            [
+                "",
+                "## 3. Distribusi Panjang Kalimat STIF MIT Bersih (Jumlah Kata)",
+                "",
+                "| Sisi | Min | Median | Rata-rata | Maks |",
+                "|---|---:|---:|---:|---:|",
+                (
+                    f"| `input` (informal) | {min(in_lens)} | {statistics.median(in_lens):.1f} | "
+                    f"{statistics.mean(in_lens):.1f} | {max(in_lens)} |"
+                ),
+                (
+                    f"| `output` (baku) | {min(out_lens)} | {statistics.median(out_lens):.1f} | "
+                    f"{statistics.mean(out_lens):.1f} | {max(out_lens)} |"
+                ),
+            ]
+        )
+
     lines.extend(
         [
-            "",
-            "## 3. Distribusi Panjang Kalimat (Jumlah Kata)",
-            "",
-            "| Sisi | Min | Median | Rata-rata | Maks |",
-            "|---|---:|---:|---:|---:|",
-            f"| `input` (informal) | {min(in_lens)} | {statistics.median(in_lens):.1f} | {statistics.mean(in_lens):.1f} | {max(in_lens)} |",
-            f"| `output` (baku) | {min(out_lens)} | {statistics.median(out_lens):.1f} | {statistics.mean(out_lens):.1f} | {max(out_lens)} |",
             "",
             "## 4. Kamus Gabungan MIT (`data/lexicon/combined_slang.json`)",
             "",
@@ -554,66 +684,72 @@ def write_stats_report(
             f"- Entri valid `indo-collex` `full.csv`: **{lexicon_counts.get('indo_collex_full_csv', 0):,}**",
             f"- Total entri unik kamus gabungan: **{lexicon_counts.get('merged_unique', 0):,}**",
             "",
-            "## 5. Sampel Cleaning (Before -> After)",
-            "",
-            "### STIF (`customer-service`)",
+            "## 5. Sampel Cleaning STIF MIT (Before -> After)",
             "",
         ]
     )
-    for idx, p in enumerate(stif_kept[:5], 1):
-        lines.append(f"{idx}. Raw in: `{p.raw_input}`  \n   Clean in: `{p.input}`  \n   Clean out: `{p.output}`")
-
-    lines.extend(["", "### Parallel Corpus (`media-sosial`)", ""])
-    for idx, p in enumerate(parallel_kept[:5], 1):
-        lines.append(f"{idx}. Raw in: `{p.raw_input}`  \n   Clean in: `{p.input}`  \n   Clean out: `{p.output}`")
+    sample_stif = [p for p in stif_kept if p.orig_split == "train"][:5] or stif_kept[:5]
+    for idx, p in enumerate(sample_stif, 1):
+        lines.append(
+            f"{idx}. Raw in: `{p.raw_input}`  \n   Clean in: `{p.input}`  \n   Clean out: `{p.output}`"
+        )
 
     if split_summary:
         lines.extend(
             [
                 "",
-                "## 6. Ringkasan Split Final (`T-003`) & Audit Anti-Leakage",
+                f"## 6. Ringkasan Split Final (`{split_summary['version']}`) & Audit Kualitas",
                 "",
-                "| Split | Jumlah | Domain | Sumber |",
-                "|---|---:|---|---|",
+                "| Split | Jumlah | Domain | Sumber | Lisensi | Rata-rata Token (`in`/`out`) |",
+                "|---|---:|---|---|---|---:|",
             ]
         )
         for split_name in ("train", "valid", "test_indomain", "test_ood"):
             info = split_summary["splits"].get(split_name, {})
             lines.append(
-                f"| `{split_name}` | {info.get('count', 0):,} | {info.get('domains', '-')} | {info.get('sources', '-')} |"
+                f"| `{split_name}` | {info.get('count', 0):,} | {info.get('domains', '-')} | "
+                f"{info.get('sources', '-')} | {info.get('licenses', '-')} | "
+                f"{info.get('avg_in_tokens', 0.0):.1f} / {info.get('avg_out_tokens', 0.0):.1f} |"
             )
         lines.extend(
             [
-                f"| **Total Final** | **{split_summary['total_final']:,}** | — | — |",
+                (
+                    f"| **Total Final** | **{split_summary['total_final']:,}** | — | — | "
+                    f"**100% MIT** | **{split_summary['avg_in_tokens']:.1f} / "
+                    f"{split_summary['avg_out_tokens']:.1f}** |"
+                ),
                 "",
-                f"- Subset `parallel-corpus` lolos filter ketat (`T-003`): **{split_summary['parallel_selected']:,}** pasang (disaring dari {len(parallel_kept):,} interim).",
-                f"- Baris `train`/`valid` yang dibuang oleh audit anti-leakage terhadap `test_indomain`/`test_ood`: **{split_summary['leakage_removed']:,}**.",
-                f"- Audit duplikat exact & near-duplicate lintas 4 split: **0 kebocoran (PASS)**.",
+                f"- Versi dataset disetujui: **`{split_summary['version']}`** (100% berlisensi `MIT`).",
+                (
+                    f"- `parallel-corpus` dikecualikan penuh dari split final: **0 baris masuk** "
+                    f"({len(parallel_kept):,} baris interim berstatus `research-only` tanpa `LICENSE` "
+                    f"eksplisit tidak digunakan)."
+                ),
+                (
+                    f"- Baris `train`/`valid`/`test_indomain` yang dibuang oleh audit anti-leakage "
+                    f"lintas split: **{split_summary['leakage_removed']:,}**."
+                ),
+                (
+                    "- Audit kode resi/invoice alfanumerik & fragmen ID pesanan pada "
+                    "`train`/`valid`/`test_indomain`: **0 (PASS)**."
+                ),
+                (
+                    "- Audit artefak pengulangan `3 3` & inkonsistensi angka input vs output pada "
+                    "`train`/`valid`/`test_indomain`: **0 (PASS)**."
+                ),
+                (
+                    "- Audit duplikat exact & near-duplicate (`Jaccard 3-gram >= 0.90`) lintas 4 split: "
+                    "**0 kebocoran (PASS)**."
+                ),
             ]
         )
 
-    stats_out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    stats_out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
-def is_high_quality_parallel_for_training(pair: CleanPair) -> bool:
-    in_words = WORD_TOKEN_RE.findall(pair.input.lower())
-    out_words = WORD_TOKEN_RE.findall(pair.output.lower())
-    if len(in_words) < 5 or len(in_words) > 40:
-        return False
-    if INFORMAL_OUTPUT_RE.search(pair.output) or REPEATED_CHAR_RE.search(pair.output):
-        return False
-    if ".." in pair.output or "??" in pair.output or "!!" in pair.output:
-        return False
-    if "?" in pair.output[:-1] or "!" in pair.output[:-1]:
-        return False
-    if not GOOD_FORMAL_REPLACEMENT_RE.search(pair.output):
-        return False
-    if len(set(in_words) ^ set(out_words)) < 2:
-        return False
-    return True
-
-
-def _build_trigram_index(texts: list[str]) -> tuple[dict[tuple[str, ...], list[int]], list[set[tuple[str, ...]]], list[int]]:
+def _build_trigram_index(
+    texts: list[str],
+) -> tuple[dict[tuple[str, ...], list[int]], list[set[tuple[str, ...]]], list[int]]:
     index: dict[tuple[str, ...], list[int]] = defaultdict(list)
     trigrams_list: list[set[tuple[str, ...]]] = []
     lengths: list[int] = []
@@ -650,7 +786,6 @@ def _is_near_duplicate_against(
 def build_processed_splits(
     clean_pairs: list[CleanPair],
     processed_dir: Path,
-    seed: int = 42,
 ) -> dict[str, object]:
     processed_dir.mkdir(parents=True, exist_ok=True)
     ood_path = processed_dir / "test_ood.jsonl"
@@ -662,29 +797,44 @@ def build_processed_splits(
             if line.strip()
         ]
 
-    stif_train = [p for p in clean_pairs if p.source == "stif" and p.orig_split == "train"]
-    stif_valid = [p for p in clean_pairs if p.source == "stif" and p.orig_split == "dev"]
-    stif_test = [p for p in clean_pairs if p.source == "stif" and p.orig_split == "test"]
+    # v1.1-mit-clean: only MIT-licensed STIF pairs enter train/valid/test_indomain.
+    # parallel-corpus (research-only without explicit LICENSE) is excluded.
+    stif_mit_pairs = [p for p in clean_pairs if p.source == "stif" and p.license == "MIT"]
+    stif_train = [p for p in stif_mit_pairs if p.orig_split == "train"]
+    stif_valid = [p for p in stif_mit_pairs if p.orig_split == "dev"]
+    stif_test = [p for p in stif_mit_pairs if p.orig_split == "test"]
 
-    parallel_hq = [
-        p
-        for p in clean_pairs
-        if p.source == "parallel-corpus" and is_high_quality_parallel_for_training(p)
-    ]
-    rng = random.Random(seed)
-    parallel_shuffled = list(parallel_hq)
-    rng.shuffle(parallel_shuffled)
-    n_valid_par = max(1, round(len(parallel_shuffled) * 0.18))
-    par_valid = parallel_shuffled[:n_valid_par]
-    par_train = parallel_shuffled[n_valid_par:]
+    leakage_removed = 0
 
-    # Protect all test splits (test_indomain + test_ood) against any leakage from train/valid.
-    protected_texts = [p.input for p in stif_test] + [r["input"] for r in ood_records]
+    # Ensure test_indomain does not overlap with curated test_ood.
+    ood_texts = [r["input"] for r in ood_records]
+    ood_exact = {normalize_for_compare(t) for t in ood_texts}
+    ood_index, ood_trigrams, ood_lens = _build_trigram_index(ood_texts)
+
+    test_indomain_items: list[CleanPair] = []
+    seen_test_exact: set[str] = set()
+    for item in stif_test:
+        key = normalize_for_compare(item.input)
+        if (
+            key in ood_exact
+            or key in seen_test_exact
+            or _is_near_duplicate_against(item.input, ood_index, ood_trigrams, ood_lens)
+        ):
+            leakage_removed += 1
+            continue
+        seen_test_exact.add(key)
+        test_indomain_items.append(item)
+
+    # Protect all test splits (test_indomain + test_ood) against any leakage from train/valid,
+    # and enforce exact + near-duplicate disjointness between train and valid.
+    protected_texts = [p.input for p in test_indomain_items] + ood_texts
     protected_exact = {normalize_for_compare(t) for t in protected_texts}
     p_index, p_trigrams, p_lens = _build_trigram_index(protected_texts)
 
-    leakage_removed = 0
-    seen_train_valid_exact: set[str] = set()
+    seen_tv_exact: set[str] = set()
+    tv_index: dict[tuple[str, ...], list[int]] = defaultdict(list)
+    tv_trigrams: list[set[tuple[str, ...]]] = []
+    tv_lens: list[int] = []
 
     def filter_non_leaking(items: list[CleanPair]) -> list[CleanPair]:
         nonlocal leakage_removed
@@ -693,23 +843,30 @@ def build_processed_splits(
             key = normalize_for_compare(item.input)
             if (
                 key in protected_exact
-                or key in seen_train_valid_exact
+                or key in seen_tv_exact
                 or _is_near_duplicate_against(item.input, p_index, p_trigrams, p_lens)
+                or _is_near_duplicate_against(item.input, tv_index, tv_trigrams, tv_lens)
             ):
                 leakage_removed += 1
                 continue
-            seen_train_valid_exact.add(key)
+            seen_tv_exact.add(key)
+            toks = key.split()
+            tset = token_trigrams(toks)
+            idx = len(tv_trigrams)
+            tv_trigrams.append(tset)
+            tv_lens.append(len(toks))
+            for tg in tset:
+                tv_index[tg].append(idx)
             kept_items.append(item)
         return kept_items
 
-    train_items = filter_non_leaking(stif_train + par_train)
-    valid_items = filter_non_leaking(stif_valid + par_valid)
-    test_indomain_items = list(stif_test)
+    # Preserve dev (valid) > train priority on any cross-split collision.
+    valid_items = filter_non_leaking(stif_valid)
+    train_items = filter_non_leaking(stif_train)
 
     def to_jsonl_records(items: list[CleanPair], split_name: str, start_idx: int) -> list[dict]:
         recs: list[dict] = []
         for idx, item in enumerate(items, start_idx):
-            note = "Clean STIF customer-service pair" if item.source == "stif" else "Filtered high-quality parallel-corpus pair"
             recs.append(
                 {
                     "id": f"slang-{idx:06d}",
@@ -719,7 +876,7 @@ def build_processed_splits(
                     "source": item.source,
                     "license": item.license,
                     "split": split_name,
-                    "notes": note,
+                    "notes": "Clean STIF customer-service pair",
                 }
             )
         return recs
@@ -732,27 +889,47 @@ def build_processed_splits(
         ),
     }
 
+    all_for_summary = {**split_records, "test_ood": ood_records}
+    for split_name, recs in all_for_summary.items():
+        for rec in recs:
+            if rec.get("license") != "MIT":
+                raise ValueError(
+                    f"Non-MIT record detected in {split_name}: {rec.get('id')} ({rec.get('license')})"
+                )
+
     for split_name, recs in split_records.items():
         out_file = processed_dir / f"{split_name}.jsonl"
         with out_file.open("w", encoding="utf-8", newline="\n") as f:
             for rec in recs:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-    all_for_summary = {**split_records, "test_ood": ood_records}
     splits_meta: dict[str, dict[str, object]] = {}
+    all_in_lens: list[int] = []
+    all_out_lens: list[int] = []
     for split_name, recs in all_for_summary.items():
         dom_counts = Counter(r["domain"] for r in recs)
         src_counts = Counter(r["source"] for r in recs)
+        lic_counts = Counter(r["license"] for r in recs)
+        s_in = [len(WORD_TOKEN_RE.findall(r["input"])) for r in recs]
+        s_out = [len(WORD_TOKEN_RE.findall(r["output"])) for r in recs]
+        all_in_lens.extend(s_in)
+        all_out_lens.extend(s_out)
         splits_meta[split_name] = {
             "count": len(recs),
             "domains": ", ".join(f"{k} ({v})" for k, v in sorted(dom_counts.items())),
             "sources": ", ".join(f"{k} ({v})" for k, v in sorted(src_counts.items())),
+            "licenses": ", ".join(f"{k} ({v})" for k, v in sorted(lic_counts.items())),
+            "avg_in_tokens": statistics.mean(s_in) if s_in else 0.0,
+            "avg_out_tokens": statistics.mean(s_out) if s_out else 0.0,
         }
 
     return {
+        "version": DATASET_VERSION,
         "splits": splits_meta,
         "total_final": sum(len(v) for v in all_for_summary.values()),
-        "parallel_selected": len(parallel_hq),
+        "avg_in_tokens": statistics.mean(all_in_lens) if all_in_lens else 0.0,
+        "avg_out_tokens": statistics.mean(all_out_lens) if all_out_lens else 0.0,
+        "parallel_selected": 0,
         "leakage_removed": leakage_removed,
     }
 
@@ -761,12 +938,13 @@ def main() -> int:
     args = parse_args()
     missing = [name for name in EXPECTED_RAW if not (args.raw_dir / name).exists()]
 
+    print(f"version   : {DATASET_VERSION}")
     print(f"raw       : {args.raw_dir}")
     print(f"interim   : {args.interim_dir}")
     print(f"processed : {args.processed_dir}")
 
     if missing:
-        print("Sumber belum tersedia:")
+        print("Sumber MIT wajib belum tersedia:")
         for name in missing:
             print(f"  - {args.raw_dir / name}")
         print("Lihat data/SOURCES.md dan unduh data terlebih dahulu.")
@@ -779,7 +957,11 @@ def main() -> int:
     args.interim_dir.mkdir(parents=True, exist_ok=True)
     args.processed_dir.mkdir(parents=True, exist_ok=True)
 
-    raw_pairs = load_stif_pairs(args.raw_dir / "stif") + load_parallel_pairs(args.raw_dir / "parallel")
+    raw_pairs = load_stif_pairs(args.raw_dir / "stif")
+    parallel_corpus_path = args.raw_dir / "parallel" / "parralel-corpus.txt"
+    if parallel_corpus_path.exists():
+        raw_pairs += load_parallel_pairs(args.raw_dir / "parallel")
+
     clean_pairs, reasons = filter_and_deduplicate(raw_pairs)
     lexicon_counts = build_mit_lexicon(args.raw_dir / "lexicon", args.lexicon_out)
     stif_out, parallel_out = write_interim_outputs(clean_pairs, args.interim_dir)
@@ -790,12 +972,16 @@ def main() -> int:
 
     write_stats_report(clean_pairs, reasons, lexicon_counts, args.stats_out, split_summary=split_summary)
 
-    print(f"STIF bersih     : {reasons['stif']['kept']:,} -> {stif_out}")
-    print(f"Parallel bersih : {reasons['parallel-corpus']['kept']:,} -> {parallel_out}")
+    print(f"STIF MIT bersih : {reasons['stif']['kept']:,} -> {stif_out}")
+    print(
+        f"Parallel interim: {reasons['parallel-corpus']['kept']:,} -> {parallel_out} "
+        "(dikecualikan dari split final)"
+    )
     print(f"Kamus MIT       : {lexicon_counts['merged_unique']:,} -> {args.lexicon_out}")
     if split_summary:
         for s_name in ("train", "valid", "test_indomain", "test_ood"):
             print(f"Split {s_name:13s}: {split_summary['splits'][s_name]['count']:,}")
+        print(f"Total final     : {split_summary['total_final']:,} (100% MIT)")
         print(f"Leakage removed : {split_summary['leakage_removed']}")
     print(f"Laporan         : {args.stats_out}")
     return 0

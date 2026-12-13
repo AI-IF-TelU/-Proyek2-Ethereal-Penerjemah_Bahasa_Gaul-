@@ -49,11 +49,11 @@ make check
 
 ## Known issues
 
-- Parallel corpus mengandung banyak noise dan placeholder.
+- Parallel corpus mengandung banyak noise, iklan/promosi, normalisasi rusak, dan tidak memiliki file `LICENSE` eksplisit sehingga dikecualikan penuh dari `data/processed/` mulai revisi `v1.1-mit-clean` (2026-12-13).
 
 ## Handoff
 
-- Apa yang berubah: Mengimplementasikan pipeline cleaning, sanitasi PII/placeholder, filter kualitas, deduplikasi exact + near-duplicate, pembangun kamus MIT (`data/lexicon/combined_slang.json`), dan generator `reports/data_stats.md` di `src/prepare_data.py`. Hasil bersih: STIF `2,339` (`train=1796`, `dev=196`, `test=347`), Parallel Corpus `3,943` (total `6,282` pasangan dari `7,408` mentah), dan kamus MIT `3,506` entri.
-- Yang belum selesai: Lanjut `T-003` — menyaring subset terbaik `parallel-corpus` untuk `train.jsonl`/`valid.jsonl`, menggabungkan 100 kalimat OOD (`gaming` & `kampus`) setoran tim, validasi schema `pytest -q`, dan menulis `data/DATASET_CARD.md` + `docs/handoffs/G0-data-to-ml.md`.
-- Perintah yang sudah dijalankan: `python src/prepare_data.py ...`, `python src/baseline_dictionary.py --lexicon data/lexicon/combined_slang.json --text "..."`, dan `pytest -q`.
-- Blocker: Menunggu setoran masing-masing 25 kalimat OOD (`gaming` & `kampus`) dari anggota tim untuk `T-003`. Catatan untuk `T-003`: output `parallel-corpus` masih lebih informal/noisy dibanding STIF sehingga perlu penyaringan/kurasi tambahan sebelum masuk `train.jsonl`.
+- Apa yang berubah: Mengimplementasikan dan memperbarui pipeline cleaning di `src/prepare_data.py` (`v1.1-mit-clean`, 2026-12-13): sanitasi PII (kontak & alamat `RT/RW`/`Kp.`), ringkasan `xxxnumberxxx` beruntun (`0` artefak `3 3`), filter kode resi/invoice/struk `sn/ref`/nomor termasking, konsistensi angka input vs output, filter kalimat berbahasa Inggris penuh, pembersihan tanda baca sisa mention & karakter kontrol Unicode, deduplikasi exact + near-duplicate (`test > dev > train`), pembangun kamus MIT (`data/lexicon/combined_slang.json`), dan generator `reports/data_stats.md`. Hasil bersih STIF MIT: **2.259** (`train=1.727`, `dev=190`, `test=342`), interim `parallel-corpus` **3.805** (dikecualikan dari split final), dan kamus MIT **3.506** entri.
+- Yang belum selesai: Gate `G0` (`T-002` & `T-003`, `v1.1-mit-clean`) telah selesai; lanjut estafet `A2` (`T-004`).
+- Perintah yang sudah dijalankan: `python src/prepare_data.py`, `python src/baseline_dictionary.py --lexicon data/lexicon/combined_slang.json --text "..."`, dan `pytest -q` (**45 passed**).
+- Blocker: Tidak ada.

@@ -1,5 +1,6 @@
 project: bakuin
 workflow: waterfall
+dataset_version: v1.1-mit-clean
 current_gate: G1
 gate_status: ready
 owner: A2
@@ -22,6 +23,8 @@ commands:
   check: pytest -q
 notes: >
   Metode kerja Waterfall berurutan (A1 -> A2 -> A3 -> A4).
-  Gate G0 PASS (2026-12-10); data/processed/ berstatus frozen dan estafet aktif berada di A2 (Marthin).
+  Gate G0 PASS; revisi dataset yang disetujui v1.1-mit-clean (2026-12-13, 2.359 pasang, 100% MIT,
+  0 kode resi, 0 mismatch angka, 0 PII alamat/kontak, 0 leakage) telah menindaklanjuti 3 temuan audit A2.
+  data/processed/ berstatus frozen dan estafet aktif berada di A2 (Marthin) untuk T-004.
   AI tidak perlu membaca audit_only_paths (docs/prompt_logs/) saat melanjutkan progress.
   Status detail ada di docs/PROGRESS.md.
