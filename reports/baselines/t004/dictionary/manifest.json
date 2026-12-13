@@ -36,13 +36,13 @@
   "method": "dictionary",
   "split": "valid",
   "num_examples": 190,
-  "started_at_utc": "2026-12-13T12:42:48.609703+00:00",
-  "finished_at_utc": "2026-12-13T12:42:55.252480+00:00",
-  "elapsed_seconds": 6.642598799997359,
-  "source_revision": "28ab42a05327550b59d7a30617f2c7aa3b625751",
+  "started_at_utc": "2026-12-13T12:50:32.236841+00:00",
+  "finished_at_utc": "2026-12-13T12:50:38.756073+00:00",
+  "elapsed_seconds": 6.519899999999325,
+  "source_revision": "0fee94576a1e8db54fe0c5780e47fa80384dcb7a",
   "source_sha256": {
-    "run_baselines.py": "13a34c792075784da1244e282063d362ca6d5eddc4579baeadd98e7a7db86dff",
-    "train_qlora.py": "2a1715e0f076b9350789c546477b3bcbf73fdbd9825dee33612b5be22b3543a9",
+    "run_baselines.py": "70c28f45517ae8687cee97f415f7fb0e1bcd761fa4caeb258c1f9e5d0ef789f9",
+    "train_qlora.py": "e2ce055547a9edb420313fe2f975eaa158d179a47b71624bd6f8abd111923eda",
     "baseline_dictionary.py": "183caec1e0210f8269db782e85cdb33baae6247c905a9864b5dddb9f315f7d29"
   },
   "config_file": {
@@ -152,7 +152,7 @@
     },
     "metrics": {
       "path": "reports\\baselines\\t004\\dictionary\\metrics.json",
-      "sha256": "09b65f24fd521c4b44e56eeceac8dd3613d17178e636495f10d2bfcc21e25d62"
+      "sha256": "7c51374d59b4a5008c4aad4c1d8b05fbb95d4bdbe7d5d52a3e24567818b20554"
     }
   }
 }

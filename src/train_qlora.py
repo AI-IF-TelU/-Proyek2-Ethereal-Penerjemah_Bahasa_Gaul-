@@ -379,7 +379,7 @@ def generate_predictions(model: Any, tokenizer: Any, rows: list[dict], system_pr
 
 
 def _write_json(path: Path, value: Any) -> None:
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
 
 
 def _plot_loss(history: list[dict], path: Path) -> None:

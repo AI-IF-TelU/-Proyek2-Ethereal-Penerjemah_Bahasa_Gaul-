@@ -25,7 +25,7 @@
 ## Known issues
 
 - Colab yang dapat diakses belum terautentikasi. Baseline base Qwen 3B, training final, dan adapter final belum tersedia.
-- `pytest -q`: **60 passed**; smoke LoRA CPU enam langkah dan adapter reload berhasil; tokenizer produksi lolos pada seluruh train/valid. Hasil ini tidak memenuhi sendiri acceptance loss/baseline final.
+- `pytest -q`: **61 passed**; smoke LoRA CPU enam langkah dan adapter reload berhasil; tokenizer produksi lolos pada seluruh train/valid. Hasil ini tidak memenuhi sendiri acceptance loss/baseline final. Sumber Colab memakai upload ZIP karena repo private.
 - Model Qwen 3B memakai Qwen Research License, bukan MIT; penggunaan riset nonkomersial dan distribusi mengikuti ketentuan model.
 
 ## Keputusan

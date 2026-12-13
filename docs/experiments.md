@@ -31,6 +31,6 @@ Catat setiap eksperimen. Jangan mengandalkan ingatan atau chat.
 - Model produksi dipin ke revisi `aa8e72537993ba99e69dfaafa59ed015b17504d1`.
 - Baseline/model memakai prompt system+user zero-shot dan generasi greedy. `few_shot.json` tidak dipakai karena memuat contoh OOD.
 - Pemilihan checkpoint memakai valid loss; test in-domain/OOD tidak dipakai pada T-004.
-- Verifikasi kode: **60 passed**. Seluruh contoh train/valid lolos tokenizer produksi dengan panjang maksimum 267 token, tanpa memotong target.
+- Verifikasi kode: **61 passed**, termasuk regresi checksum JSON LF saat publikasi Git. Seluruh contoh train/valid lolos tokenizer produksi dengan panjang maksimum 267 token, tanpa memotong target.
 - Model smoke adalah `trl-internal-testing/tiny-Qwen2ForCausalLM` revisi `dd5ab240989845a18dc176c6116b02bd74c19a5a`; loss smoke dan prediksi acaknya tidak menjadi bukti kualitas Qwen 3B atau kelulusan G1.
 

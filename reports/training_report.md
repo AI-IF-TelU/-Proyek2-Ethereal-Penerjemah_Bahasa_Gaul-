@@ -65,7 +65,7 @@ Artefak lokal smoke berada di `.venv/t004-smoke/` (ignored, tidak dipublikasikan
 
 ## Pemeriksaan yang dijalankan
 
-- `.venv\Scripts\python.exe -m pytest -q`: **60 passed**. Regresi meliputi masking asisten/EOS, padding saat pad=EOS, batas token, penolakan split test, dan greedy yang tidak mengonsumsi RNG meskipun checkpoint memiliki default sampling.
+- `.venv\Scripts\python.exe -m pytest -q`: **61 passed**. Regresi meliputi masking asisten/EOS, padding saat pad=EOS, batas token, penolakan split test, greedy yang tidak mengonsumsi RNG meskipun checkpoint memiliki default sampling, dan checksum artefak yang tetap cocok setelah normalisasi LF saat publikasi Git.
 - `src/train_qlora.py --config configs/qlora_qwen3b.yaml --dry-run`: 1.727 train/190 valid dan hash input/prompt sesuai; tidak memuat model atau mengklaim runtime GPU siap.
 - Smoke CLI base, training, adapter save/reload/inference dengan model kecil di atas.
 - Notebook: schema nbformat valid; 11 sel kode dapat diparse sebagai Python, tanpa output/hasil eksekusi tersimpan. Notebook belum dieksekusi di Colab.
@@ -73,7 +73,7 @@ Artefak lokal smoke berada di `.venv/t004-smoke/` (ignored, tidak dipublikasikan
 
 ## Menjalankan tahap final di Colab
 
-Buka `notebooks/01_colab_finetune_and_export.ipynb` dari branch `feat/T-004-training`, aktifkan GPU, lalu jalankan sel berurutan. Notebook meminta persetujuan mount Google Drive, menginstal dependensi training terkunci, membuat YAML runtime dengan output ke Drive, menjalankan preflight dan kedua baseline, lalu training. Tidak ada kata sandi/token di notebook.
+Unggah `notebooks/01_colab_finetune_and_export.ipynb` dari checkout `feat/T-004-training` ke Colab, aktifkan GPU, lalu jalankan sel berurutan. Repo dikonfirmasi private melalui GitHub API; notebook memakai `SOURCE_MODE = "upload"` agar tidak bergantung pada clone anonim atau token GitHub. Buat `reports/t004-colab-source.zip` menurut petunjuk `notebooks/README.md` dan unggah saat diminta. Notebook meminta persetujuan mount Drive, menginstal dependensi terkunci, membuat YAML runtime, menjalankan kedua baseline, lalu training.
 
 Konfigurasi produksi: NF4 4-bit + double quantization; dtype bf16 jika GPU mendukung atau fp16 pada T4; LoRA r=16/alpha=32/dropout=0,05; learning rate 2e-4; 3 epoch; batch=1; gradient accumulation=8; seed=42; max sequence length=512. Checkpoint/log disimpan setiap 50 langkah dan checkpoint terbaik dipilih menurut valid loss. Resume memakai direktori `checkpoint-*`, bukan adapter final.
 

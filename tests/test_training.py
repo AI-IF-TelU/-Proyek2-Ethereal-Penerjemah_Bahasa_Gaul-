@@ -196,3 +196,33 @@ def test_greedy_generation_does_not_inherit_sampling_or_consume_rng(tokenizer):
         assert model.config.use_cache is False
         predictions.append(rows[0]["prediction"])
     assert predictions[0] == predictions[1]
+
+
+def test_baseline_artifact_hashes_match_lf_published_files(tmp_path):
+    import hashlib
+    pytest.importorskip("sacrebleu")
+    from src.run_baselines import run_method
+
+    train_path = tmp_path / "train.jsonl"
+    valid_path = tmp_path / "valid.jsonl"
+    lexicon_path = tmp_path / "lexicon.json"
+    prompt_path = tmp_path / "system.txt"
+    row = {"id": "valid-1", "input": "gw gak ngerti", "output": "saya tidak ngerti", "split": "valid"}
+    _write_rows(train_path, [_row()])
+    _write_rows(valid_path, [row])
+    lexicon_path.write_text(json.dumps({"gw": "saya", "gak": "tidak"}), encoding="utf-8")
+    prompt_path.write_text("Ubah menjadi bahasa baku.", encoding="utf-8")
+    config = {
+        "dataset_version": "local-test", "model_name_or_path": "dictionary-only",
+        "data": {"train_file": str(train_path), "valid_file": str(valid_path), "lexicon_file": str(lexicon_path)},
+        "prompts": {"system_file": str(prompt_path)}, "training": {"seed": 42},
+        "runtime": {"device": "cpu"}, "output": {"baseline_dir": str(tmp_path / "baseline")},
+    }
+    config_path = tmp_path / "config.json"
+    config_path.write_text(json.dumps(config), encoding="utf-8")
+    metrics = run_method(config, config_path, "dictionary", [row])
+    assert metrics["exact_match"] == 1.0
+    manifest = json.loads((tmp_path / "baseline/dictionary/manifest.json").read_text(encoding="utf-8"))
+    for artifact in manifest["artifacts"].values():
+        published_bytes = Path(artifact["path"]).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(published_bytes).hexdigest() == artifact["sha256"]

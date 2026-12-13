@@ -65,7 +65,7 @@ Detail ada di [`data/SOURCES.md`](data/SOURCES.md) dan [`data/DATASET_CARD.md`](
 
 ### Menjalankan T-004
 
-Buka [`notebooks/01_colab_finetune_and_export.ipynb`](notebooks/01_colab_finetune_and_export.ipynb) pada Google Colab, aktifkan GPU, lalu jalankan sel berurutan. Notebook mengambil branch `feat/T-004-training`, meminta izin mount Drive, dan memanggil CLI proyek; checkpoint, adapter, prediksi, serta laporan disimpan di Drive. Notebook T-004 tidak menjalankan evaluasi test, merge, atau ekspor GGUF.
+Buka [`notebooks/01_colab_finetune_and_export.ipynb`](notebooks/01_colab_finetune_and_export.ipynb) pada Google Colab, aktifkan GPU, lalu jalankan sel berurutan. Karena repo private, notebook memakai upload ZIP sumber dari checkout `feat/T-004-training`, bukan clone anonim atau token tertanam. Petunjuk ZIP ada di [`notebooks/README.md`](notebooks/README.md). Notebook meminta izin mount Drive dan memanggil CLI proyek; checkpoint, adapter, prediksi, serta laporan disimpan di Drive. Notebook T-004 tidak menjalankan evaluasi test, merge, atau ekspor GGUF.
 
 Untuk baseline kamus tanpa GPU:
 
