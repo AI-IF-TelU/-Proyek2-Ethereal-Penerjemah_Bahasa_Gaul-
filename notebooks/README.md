@@ -1,16 +1,19 @@
 # Notebooks
 
-Gunakan satu notebook ringkas berikut untuk alur Google Colab:
+Notebook T-004 yang tersedia untuk Google Colab:
 
 ```text
 01_colab_finetune_and_export.ipynb
 ```
 
-Fungsi notebook:
+Fungsi notebook saat ini:
 
-- Training QLoRA (T4 gratis / L4–A100 Colab Pro) dengan `configs/qlora_qwen3b.yaml` dan `prompts/system_id.txt`.
-- Evaluasi otomatis dasar & merge adapter ke `models/merged/`.
-- Ekspor model ke GGUF `Q4_K_M` via Unsloth dan simpan ke Google Drive bersama.
+- Memeriksa GPU, memasang stack training terkunci, dan menyiapkan output Google Drive.
+- Menjalankan baseline kamus dan Qwen base pada valid dengan prompt frozen zero-shot.
+- Menjalankan QLoRA v1, menyimpan checkpoint/adapter, dan menampilkan metrik serta kurva aktual.
+- Melanjutkan run dari checkpoint Trainer yang tersimpan di Drive.
+
+Nama file mengikuti rencana awal proyek, tetapi evaluasi test, merge, dan ekspor GGUF belum menjadi bagian notebook T-004 ini. Langkah tersebut berada pada task berikutnya. Seluruh hasil final tetap memerlukan runtime Colab terautentikasi; hasil smoke lokal tidak menggantikan training Qwen 3B.
 
 Aturan:
 

@@ -2,7 +2,7 @@ project: bakuin
 workflow: waterfall
 dataset_version: v1.1-mit-clean
 current_gate: G1
-gate_status: ready
+gate_status: in_progress
 owner: A2
 next_task: T-004
 frozen_paths:
@@ -16,7 +16,7 @@ audit_only_paths:
   - docs/prompt_logs/
 commands:
   prepare: python src/prepare_data.py
-  baseline: python src/baseline_dictionary.py
+  baseline: python src/run_baselines.py --config configs/qlora_qwen3b.yaml --method all
   train: python src/train_qlora.py --config configs/qlora_qwen3b.yaml
   eval: python src/evaluate.py
   app: streamlit run src/app.py
@@ -26,5 +26,7 @@ notes: >
   Gate G0 PASS; revisi dataset yang disetujui v1.1-mit-clean (2026-12-13, 2.359 pasang, 100% MIT,
   0 kode resi, 0 mismatch angka, 0 PII alamat/kontak, 0 leakage) telah menindaklanjuti 3 temuan audit A2.
   data/processed/ berstatus frozen dan estafet aktif berada di A2 (Marthin) untuk T-004.
+  Implementasi dan baseline kamus T-004 sudah dijalankan lokal; baseline base Qwen 3B dan training final
+  menunggu runtime Google Colab terautentikasi. Smoke model kecil tidak menjadi dasar kelulusan G1.
   AI tidak perlu membaca audit_only_paths (docs/prompt_logs/) saat melanjutkan progress.
   Status detail ada di docs/PROGRESS.md.

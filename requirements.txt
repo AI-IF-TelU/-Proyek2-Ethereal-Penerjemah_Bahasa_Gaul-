@@ -1,10 +1,5 @@
-torch
-transformers
+-r configs/requirements-training.txt
 datasets
-accelerate
-peft
-trl
-bitsandbytes
 sentencepiece
 protobuf
 scikit-learn
@@ -12,9 +7,6 @@ pandas
 streamlit
 requests
 evaluate
-sacrebleu
 bert-score
-pyyaml
-matplotlib
 jsonschema
 pytest

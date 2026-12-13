@@ -4,7 +4,7 @@
 
 BAKUIN adalah proyek fine-tuning Local LLM oleh **Kelompok Ethereal** untuk mengubah kalimat bahasa Indonesia informal/slang menjadi bahasa Indonesia baku yang tetap mempertahankan makna. Model utama yang direncanakan adalah **Qwen2.5-3B-Instruct** dengan **QLoRA** (dilatih di **Google Colab** melalui `notebooks/01_colab_finetune_and_export.ipynb`), lalu diekspor ke **GGUF** dan dijalankan **100% lokal** melalui **Ollama** + **Streamlit**.
 
-> Status: **scaffold**. Model, dataset, dan hasil evaluasi belum diisi. Lihat [`docs/PROGRESS.md`](docs/PROGRESS.md) untuk status terbaru.
+> Status: dataset frozen **`v1.1-mit-clean`** tersedia. Implementasi dan notebook **T-004** telah diverifikasi lokal; baseline kamus sudah dijalankan, sedangkan baseline Qwen 3B dan training final menunggu runtime Colab terautentikasi. Lihat [`docs/PROGRESS.md`](docs/PROGRESS.md) dan [`reports/training_report.md`](reports/training_report.md).
 
 ## Quickstart
 
@@ -26,7 +26,7 @@ Jika memakai Windows tanpa `make`, gunakan `scripts/run.ps1` atau perintah Pytho
 
 ```bash
 make data       # raw -> interim -> processed
-make baseline   # baseline kamus
+make baseline   # baseline kamus + model base pada valid (GPU untuk Qwen 3B)
 make train      # QLoRA
 make eval       # evaluasi base vs tuned vs dictionary
 make app        # Streamlit UI
@@ -62,6 +62,19 @@ Rencana sumber data:
 - [NLP Bahasa Resources](https://github.com/louisowen6/NLP_bahasa_resources) — MIT, combined slang words.
 
 Detail ada di [`data/SOURCES.md`](data/SOURCES.md) dan [`data/DATASET_CARD.md`](data/DATASET_CARD.md). Jangan commit data mentah yang lisensinya tidak jelas.
+
+### Menjalankan T-004
+
+Buka [`notebooks/01_colab_finetune_and_export.ipynb`](notebooks/01_colab_finetune_and_export.ipynb) pada Google Colab, aktifkan GPU, lalu jalankan sel berurutan. Notebook mengambil branch `feat/T-004-training`, meminta izin mount Drive, dan memanggil CLI proyek; checkpoint, adapter, prediksi, serta laporan disimpan di Drive. Notebook T-004 tidak menjalankan evaluasi test, merge, atau ekspor GGUF.
+
+Untuk baseline kamus tanpa GPU:
+
+```bash
+python src/run_baselines.py --config configs/qlora_qwen3b.yaml --method dictionary
+```
+
+Dependensi training terkunci berada di `configs/requirements-training.txt` dan direferensikan oleh `requirements.txt`. Dataset MIT tidak mengubah lisensi Qwen 3B: model memakai [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/aa8e72537993ba99e69dfaafa59ed015b17504d1/LICENSE) untuk riset/evaluasi nonkomersial.
+
 
 ## Tim — Kelompok Ethereal
 
