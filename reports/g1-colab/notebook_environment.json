@@ -1,0 +1,17 @@
+{
+  "source_mode": "upload",
+  "source_ref": null,
+  "source_commit": null,
+  "source_sha256": {
+    "src/train_qlora.py": "e2ce055547a9edb420313fe2f975eaa158d179a47b71624bd6f8abd111923eda",
+    "src/run_baselines.py": "70c28f45517ae8687cee97f415f7fb0e1bcd761fa4caeb258c1f9e5d0ef789f9",
+    "src/baseline_dictionary.py": "183caec1e0210f8269db782e85cdb33baae6247c905a9864b5dddb9f315f7d29",
+    "configs/qlora_qwen3b.yaml": "5179e990a13dc566c2e25d9e7af7fb5be5ef9e0324290a7de24e45d2a0685b7c",
+    "configs/requirements-training.txt": "8a85d0466e60bc3110d6692f453d60c788cfa9633892bd8068494406d0d745e5"
+  },
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA L4",
+  "runtime_config": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/qlora_runtime.yaml"
+}

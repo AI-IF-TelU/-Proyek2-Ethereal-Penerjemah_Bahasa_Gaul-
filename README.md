@@ -4,7 +4,7 @@
 
 BAKUIN adalah proyek fine-tuning Local LLM oleh **Kelompok Ethereal** untuk mengubah kalimat bahasa Indonesia informal/slang menjadi bahasa Indonesia baku yang tetap mempertahankan makna. Model utama yang direncanakan adalah **Qwen2.5-3B-Instruct** dengan **QLoRA** (dilatih di **Google Colab** melalui `notebooks/01_colab_finetune_and_export.ipynb`), lalu diekspor ke **GGUF** dan dijalankan **100% lokal** melalui **Ollama** + **Streamlit**.
 
-> Status: dataset frozen **`v1.1-mit-clean`** tersedia. Implementasi dan notebook **T-004** telah diverifikasi lokal; baseline kamus sudah dijalankan, sedangkan baseline Qwen 3B dan training final menunggu runtime Colab terautentikasi. Lihat [`docs/PROGRESS.md`](docs/PROGRESS.md) dan [`reports/training_report.md`](reports/training_report.md).
+> Status: dataset frozen **`v1.1-mit-clean`**; **G1 PASS diterima pengguna** setelah training Colab Qwen 3B dan review checkpoint terbaik. Pekerjaan aktif A2 adalah **T-005**: evaluasi, error analysis, kandidat v2, dan merge. Lihat [`docs/PROGRESS.md`](docs/PROGRESS.md) serta [`reports/training_report.md`](reports/training_report.md).
 
 ## Quickstart
 
@@ -74,6 +74,13 @@ python src/run_baselines.py --config configs/qlora_qwen3b.yaml --method dictiona
 ```
 
 Dependensi training terkunci berada di `configs/requirements-training.txt` dan direferensikan oleh `requirements.txt`. Dataset MIT tidak mengubah lisensi Qwen 3B: model memakai [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/aa8e72537993ba99e69dfaafa59ed015b17504d1/LICENSE) untuk riset/evaluasi nonkomersial.
+
+### Menjalankan T-005 setelah G1 PASS
+
+Gunakan [`notebooks/02_colab_evaluate_and_merge.ipynb`](notebooks/02_colab_evaluate_and_merge.ipynb), bukan menjalankan ulang training v1. Repo private memakai ZIP sumber T-005; petunjuk packaging dan fase ada di [`notebooks/README.md`](notebooks/README.md).
+
+Jalankan setup dan **Fase 1 (valid-v1)** terlebih dahulu, kemudian tinjau `error_analysis.csv` berdasarkan [taksonomi E1-E8](docs/evaluation.md). Notebook meminta review serta rationale manusia sebelum v2, memilih model hanya dari valid, mengunci selection sebelum test, lalu merge/reload model penuh. Jangan Run all atau memakai test untuk tuning. Bobot tetap di Drive; model merged baru diserahkan ke A3 setelah G2 diterima.
+
 
 
 ## Tim — Kelompok Ethereal

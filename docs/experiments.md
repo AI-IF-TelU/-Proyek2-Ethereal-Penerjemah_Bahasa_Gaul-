@@ -23,7 +23,9 @@ Catat setiap eksperimen. Jangan mengandalkan ingatan atau chat.
 |---|---|---|---|---|---|
 | EXP-001 | 2026-12-13 | `configs/qlora_qwen3b.yaml` | Baseline kamus pada 190 valid | Prediksi/metrik/manifest tersimpan di `reports/baselines/t004/dictionary/` | DIJALANKAN |
 | EXP-002 | 2026-12-13 | Salinan config smoke lokal di `.venv/t004-smoke/` | Tiny Qwen, LoRA CPU, 4 train + 2 valid, 6 langkah | Adapter berubah, tersimpan, dimuat kembali, dan inferensi berhasil; bukan hasil final | DIJALANKAN |
-| EXP-003 | 2026-12-13 | `configs/qlora_qwen3b.yaml` | Baseline Qwen 3B dan QLoRA v1 Colab | Belum dijalankan; Colab terautentikasi/GPU belum tersedia | BLOCKED |
+| EXP-003 | 2026-12-13 | `configs/qlora_qwen3b.yaml` | Baseline Qwen 3B dan QLoRA v1 Colab | 648 langkah, checkpoint-200, valid loss 0,487892; G1 diterima pengguna | SELESAI |
+| EXP-004 | T-005, sesudah G1 diterima | Config smoke terpisah di `.venv/t005-smoke/` | Tiny Qwen, BERT lokal kecil, v2 tiga langkah, seleksi valid, test, merge/reload | V1 terpilih; generasi reload cocok; selisih logit maksimum 2,7939677e-08; bukan skor final | DIJALANKAN |
+| EXP-005 | Belum dijalankan | `configs/qlora_qwen3b.yaml` melalui notebook T-005 | Evaluasi valid Qwen 3B, review E1-E8, kandidat v2, test terkunci, merge | Menunggu runtime Colab dan review manusia | BELUM |
 
 ### Protokol T-004
 
@@ -33,4 +35,13 @@ Catat setiap eksperimen. Jangan mengandalkan ingatan atau chat.
 - Pemilihan checkpoint memakai valid loss; test in-domain/OOD tidak dipakai pada T-004.
 - Verifikasi kode: **61 passed**, termasuk regresi checksum JSON LF saat publikasi Git. Seluruh contoh train/valid lolos tokenizer produksi dengan panjang maksimum 267 token, tanpa memotong target.
 - Model smoke adalah `trl-internal-testing/tiny-Qwen2ForCausalLM` revisi `dd5ab240989845a18dc176c6116b02bd74c19a5a`; loss smoke dan prediksi acaknya tidak menjadi bukti kualitas Qwen 3B atau kelulusan G1.
+
+
+### Protokol T-005
+
+- Implementasi dan hasil verifikasi terpisah dari hasil model final; lihat `reports/evaluation_report.md`.
+- Suite regresi kini 124 passed. Smoke menggunakan encoder BERT acak kecil untuk menjalankan BERTScore nyata, bukan untuk menilai kualitas semantik.
+- Evaluasi awal hanya valid. Review manusia lengkap dan rationale mendahului v2; v2 mulai dari base, tidak melanjutkan checkpoint v1.
+- Seleksi menurut chrF++, lalu BLEU, lalu v1 saat seri, hanya pada valid dengan provenance setara. Kedua test split dibuka setelah selection dikunci.
+- Notebook menyimpan log/kurva training v2 dan CSV/laporan test gabungan dalam ZIP review, tanpa bobot. G2 tidak dinyatakan PASS oleh smoke lokal.
 

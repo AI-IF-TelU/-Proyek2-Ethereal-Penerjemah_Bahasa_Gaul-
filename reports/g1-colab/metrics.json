@@ -1,0 +1,25 @@
+{
+  "initial": {
+    "initial_loss": 1.7123386859893799,
+    "initial_model_preparation_time": 0.0068,
+    "initial_runtime": 39.7644,
+    "initial_samples_per_second": 4.778,
+    "initial_steps_per_second": 4.778
+  },
+  "train": {
+    "train_runtime": 4755.2432,
+    "train_samples_per_second": 1.09,
+    "train_steps_per_second": 0.136,
+    "total_flos": 1.7680914261614592e+16,
+    "train_loss": 0.3810176204568074,
+    "epoch": 3.0
+  },
+  "validation": {
+    "eval_loss": 0.4878922402858734,
+    "eval_model_preparation_time": 0.0068,
+    "eval_runtime": 38.492,
+    "eval_samples_per_second": 4.936,
+    "eval_steps_per_second": 4.936,
+    "epoch": 3.0
+  }
+}

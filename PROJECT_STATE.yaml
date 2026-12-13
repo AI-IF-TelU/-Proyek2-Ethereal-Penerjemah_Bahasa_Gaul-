@@ -1,10 +1,10 @@
 project: bakuin
 workflow: waterfall
 dataset_version: v1.1-mit-clean
-current_gate: G1
+current_gate: G2
 gate_status: in_progress
 owner: A2
-next_task: T-004
+next_task: T-005
 frozen_paths:
   - data/processed/
   - data/processed/train.jsonl
@@ -25,8 +25,12 @@ notes: >
   Metode kerja Waterfall berurutan (A1 -> A2 -> A3 -> A4).
   Gate G0 PASS; revisi dataset yang disetujui v1.1-mit-clean (2026-12-13, 2.359 pasang, 100% MIT,
   0 kode resi, 0 mismatch angka, 0 PII alamat/kontak, 0 leakage) telah menindaklanjuti 3 temuan audit A2.
-  data/processed/ berstatus frozen dan estafet aktif berada di A2 (Marthin) untuk T-004.
-  Implementasi dan baseline kamus T-004 sudah dijalankan lokal; baseline base Qwen 3B dan training final
-  menunggu runtime Google Colab terautentikasi. Smoke model kecil tidak menjadi dasar kelulusan G1.
+  data/processed/ tetap frozen. G1 PASS diterima eksplisit oleh pengguna setelah run Colab Qwen 3B:
+  648 langkah, best checkpoint-200, validation loss 0.4878922403. Adapter final pada arsip Drive
+  identik bytewise dengan checkpoint terbaik; bukti metadata ada di reports/g1-colab/.
+  Estafet tetap A2 (Marthin), kini T-005: evaluasi, error analysis valid, v2, dan merge.
+  Implementasi T-005 siap; regresi 124 passed dan smoke model kecil berhasil sampai merge/reload.
+  Berikutnya setup dan Fase 1 notebook T-005 pada Colab pengguna, lalu review nyata 190 valid.
+  Skor/model final T-005 belum tersedia; G2 belum PASS dan T-006 belum boleh dimulai.
   AI tidak perlu membaca audit_only_paths (docs/prompt_logs/) saat melanjutkan progress.
   Status detail ada di docs/PROGRESS.md.

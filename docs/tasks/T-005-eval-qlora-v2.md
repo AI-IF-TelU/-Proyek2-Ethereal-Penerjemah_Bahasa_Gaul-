@@ -2,7 +2,7 @@
 
 - Gate: G2
 - Owner: A2 — Marthin M. Tambunan (`103012580055`)
-- Status: BELUM
+- Status: SEDANG
 - Dependency: T-004
 
 ## Tujuan
@@ -19,6 +19,17 @@ Mengevaluasi model v1 terhadap baseline kamus dan model base pada `test_indomain
 - `reports/evaluation_report.md`
 - `reports/eval_predictions.csv`
 - `docs/tasks/T-005-eval-qlora-v2.md`
+- `src/finalize_model.py`, `tests/test_evaluation.py`, `tests/test_finalize_model.py`
+- `notebooks/02_colab_evaluate_and_merge.ipynb`, `configs/requirements-training.txt`, dan lisensi model
+- Metadata progres/handoff, dokumentasi evaluasi, dan entrypoint Makefile/PowerShell terkait
+
+## Rencana pelaksanaan
+
+1. Arsipkan metadata run Colab G1 dan persetujuan pengguna; jangan mengubah dataset/prompt frozen.
+2. Evaluasi v1 pada valid dengan BLEU, chrF++, BERTScore, dan worksheet E1-E8. Kategori semantik diisi penilai manusia, bukan ditebak dari skor.
+3. Catat hasil review valid dan alasan perubahan sebelum melatih kandidat v2 dari base yang sama. Pemilihan v1/v2 hanya menurut valid dengan provenance yang cocok.
+4. Kunci pilihan model sebelum evaluasi kedua test split; hasil test tidak dipakai untuk tuning v2.
+5. Merge adapter terpilih pada base tanpa kuantisasi, simpan model lengkap, muat ulang dan verifikasi, lalu siapkan handoff G2. Tidak menjalankan T-006/GGUF.
 
 ## File read-only
 
@@ -28,7 +39,7 @@ Mengevaluasi model v1 terhadap baseline kamus dan model base pada `test_indomain
 
 ## Input
 
-- Adapter QLoRA v1 di `models/adapter/`
+- Adapter QLoRA v1 diterima dari Drive T-004; path aktual diatur dalam notebook. Salinan lokal verifikasi berada di `models/t005-imported-v1/` (tidak di-commit).
 - `data/processed/valid.jsonl`
 - `data/processed/test_indomain.jsonl`
 - `data/processed/test_ood.jsonl`
@@ -45,7 +56,7 @@ Mengevaluasi model v1 terhadap baseline kamus dan model base pada `test_indomain
 - [ ] Evaluasi mencakup `chrF++`, `BLEU`, `BERTScore`, in-domain, dan OOD.
 - [ ] *Error analysis* (E1–E8) terdokumentasi dan menjadi dasar perbaikan v2.
 - [ ] Model merged (`models/merged/`) valid dan siap dikonversi ke GGUF oleh A3.
-- [ ] `make check` lulus.
+- [x] Suite pytest yang menjadi target `make check` lulus: 124 passed; command ekuivalen dijalankan pada virtualenv Windows.
 
 ## Perintah
 
@@ -60,7 +71,7 @@ make check
 
 ## Handoff
 
-- Apa yang berubah:
-- Yang belum selesai:
-- Perintah yang sudah dijalankan:
-- Blocker:
+- Apa yang berubah: evaluator nyata, selektor valid-only, merger dengan reload, notebook Colab bertahap, lisensi model, dan arsip bukti G1. Lihat `reports/evaluation_report.md`.
+- Yang belum selesai: hasil final Qwen 3B T-005, review manusia E1-E8, training v2, test final, dan merged model untuk A3. Acceptance kualitas/model final belum dicentang.
+- Perintah yang sudah dijalankan: suite pytest 124 passed; dry-run tiga split dengan adapter G1 asli; smoke nyata evaluasi/training v2/seleksi/test/merge/reload model kecil; collector notebook pada empat prediksi smoke.
+- Blocker: runtime Colab/Drive pengguna belum dapat dikendalikan dari sesi ini dan review manusia belum dilakukan. Notebook siap untuk setup + Fase 1; panduan pada `notebooks/README.md`.

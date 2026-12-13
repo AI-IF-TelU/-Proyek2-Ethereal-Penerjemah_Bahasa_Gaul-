@@ -9,3 +9,4 @@ safetensors==0.7.0
 PyYAML==6.0.3
 sacrebleu==2.5.1
 matplotlib==3.10.7
+bert-score==0.3.13
