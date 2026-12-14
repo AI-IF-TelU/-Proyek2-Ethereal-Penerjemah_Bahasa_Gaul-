@@ -6,6 +6,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti Keep a Changelog.
 
 ### Changed
 
+- T-005, run Colab `20261214T101316Z`: mengarsipkan enam berkas Fase 1 valid v1 tanpa ZIP/bobot, memverifikasi checksum dan keselarasan 190 prediksi dengan data frozen, serta menyelaraskan status/laporan dan petunjuk review A1. Worksheet yang tersedia masih 0/190 berlabel; v2, test final, dan merge belum dinyatakan selesai.
 - G1/T-004: mencatat penerimaan eksplisit pengguna atas run Colab Qwen 3B (648 langkah, best checkpoint-200), mengarsipkan metadata dan membuktikan adapter final identik dengan checkpoint terbaik. Status aktif beralih ke G2/T-005; data/prompt frozen tidak diubah.
 - T-005: evaluator kamus/base/tuned dengan BLEU/chrF++/BERTScore nyata, worksheet E1-E8 manual, seleksi valid-only yang mengikat provenance/hash adapter, serta merge tanpa kuantisasi dengan reload model penuh. Lisensi Qwen disertakan.
 - Notebook T-005 memakai fase review terpisah, kandidat v2 baru, selection lock sebelum test, CSV/laporan gabungan dan ZIP metadata tanpa bobot. Suite 124 passed; smoke kecil nyata berhasil sampai merge/reload. Hasil final Qwen 3B dan G2 masih menunggu Colab/review manusia.

@@ -30,7 +30,9 @@ notes: >
   identik bytewise dengan checkpoint terbaik; bukti metadata ada di reports/g1-colab/.
   Estafet tetap A2 (Marthin), kini T-005: evaluasi, error analysis valid, v2, dan merge.
   Implementasi T-005 siap; regresi 124 passed dan smoke model kecil berhasil sampai merge/reload.
-  Berikutnya setup dan Fase 1 notebook T-005 pada Colab pengguna, lalu review nyata 190 valid.
-  Skor/model final T-005 belum tersedia; G2 belum PASS dan T-006 belum boleh dimulai.
+  Fase 1 Colab selesai: run 20261214T101316Z, 190 valid dengan metrik/prediksi nyata
+  di reports/t005-valid-v1-review/. Worksheet yang tersedia masih 0/190 berlabel review.
+  Berikutnya review manusia dan rationale sebelum v2; A1 dapat membantu review, owner T-005 tetap A2.
+  Skor test/model final T-005 belum tersedia; G2 belum PASS dan T-006 belum boleh dimulai.
   AI tidak perlu membaca audit_only_paths (docs/prompt_logs/) saat melanjutkan progress.
   Status detail ada di docs/PROGRESS.md.

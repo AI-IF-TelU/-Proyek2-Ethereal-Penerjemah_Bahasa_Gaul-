@@ -53,7 +53,7 @@ bakuin/
 
 ## Dataset
 
-Rencana sumber data:
+Sumber yang pernah ditinjau (tidak semuanya digunakan pada dataset final `v1.1-mit-clean`):
 
 - [STIF-Indonesia](https://github.com/haryoa/stif-indonesia) — MIT, parallel informal-formal domain customer service.
 - [IndoCollex](https://github.com/haryoa/indo-collex) — MIT, lexicon dan pasangan transformasi.
@@ -80,6 +80,8 @@ Dependensi training terkunci berada di `configs/requirements-training.txt` dan d
 Gunakan [`notebooks/02_colab_evaluate_and_merge.ipynb`](notebooks/02_colab_evaluate_and_merge.ipynb), bukan menjalankan ulang training v1. Repo private memakai ZIP sumber T-005; petunjuk packaging dan fase ada di [`notebooks/README.md`](notebooks/README.md).
 
 Jalankan setup dan **Fase 1 (valid-v1)** terlebih dahulu, kemudian tinjau `error_analysis.csv` berdasarkan [taksonomi E1-E8](docs/evaluation.md). Notebook meminta review serta rationale manusia sebelum v2, memilih model hanya dari valid, mengunci selection sebelum test, lalu merge/reload model penuh. Jangan Run all atau memakai test untuk tuning. Bobot tetap di Drive; model merged baru diserahkan ke A3 setelah G2 diterima.
+
+Hasil Fase 1 sudah tersedia: [`reports/t005-valid-v1-review/`](reports/t005-valid-v1-review/), run Colab `20261214T101316Z`. Worksheet lokal masih **0/190 berlabel review**. Langkah berikutnya review dan rationale Fase 2A, bukan mengulang v1; petunjuk estafet A1 ada di [handoff G2](docs/handoffs/G2-model-to-deploy.md). Ini belum G2 PASS.
 
 
 

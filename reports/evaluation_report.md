@@ -4,7 +4,7 @@
 
 **Implementasi siap; T-005 SEDANG dan G2 belum PASS.** G1 telah diterima eksplisit oleh pengguna. Metadata run Qwen 3B dan verifikasi adapter checkpoint-200 tersimpan di `reports/g1-colab/`; hasil training ada di `reports/training_report.md`.
 
-Belum ada skor final T-005 Qwen 3B, review semantik manusia, training v2 Qwen 3B, atau merged model final. Angka smoke tidak boleh dipakai sebagai hasil kualitas model dalam laporan penelitian.
+Fase 1 evaluasi valid Qwen 3B sudah tersedia dari run Colab `20261214T101316Z`. Belum ada bukti review semantik lengkap, training v2 Qwen 3B, skor test final, atau merged model final. Angka smoke tetap bukan hasil kualitas model penelitian.
 
 ## Implementasi
 
@@ -13,6 +13,35 @@ Belum ada skor final T-005 Qwen 3B, review semantik manusia, training v2 Qwen 3B
 - `notebooks/02_colab_evaluate_and_merge.ipynb`: fase terpisah untuk valid v1, review nyata, kandidat v2, seleksi terkunci, test, dan merge. Jangan memakai Run all.
 - Kandidat v2: satu epoch dan LR `1e-4`, dimulai dari base yang sama. Perlu rationale berdasarkan review valid. Tidak wajib menang; v1 tetap dipilih jika skornya lebih baik.
 - Lisensi model Qwen ikut disalin ke model merged. Lisensi dataset MIT tidak menjadikan bobot Qwen berlisensi MIT.
+
+## Hasil valid v1 aktual
+
+Sumber asli: `t005-valid-v1-review/reports/valid-v1/metrics.json`, 190 contoh valid domain customer-service. Ini bukan hasil test in-domain/OOD.
+
+| Metode | BLEU | chrF++ | BERTScore F1 | Exact match |
+|---|---:|---:|---:|---:|
+| Kamus | 34.282946 | 65.353719 | 0.838280 | 0.000000 |
+| Base | 10.780524 | 42.934285 | 0.787421 | 0.000000 |
+| Tuned v1 | 53.418941 | 75.848789 | 0.919552 | 0.089474 |
+
+Tuned v1 lebih tinggi pada metrik valid tersebut, tetapi bukan jaminan semua kalimat benar atau bukti generalisasi OOD. BERTScore F1 bukan persentase akurasi. Skor base di sini berasal dari run evaluasi T-005; jangan menggantinya dengan baseline T-004 dari run berbeda.
+
+## Audit kelengkapan sebelum push
+
+| Artefak | Temuan |
+|---|---|
+| Prediksi dan metrik valid v1 | Tersedia; 190 ID unik cocok dengan input/reference/domain/split frozen |
+| Manifest dan environment | Tersedia; hash prediksi/metrik/worksheet cocok, data/prompt/lexicon sesuai repo, hash adapter sama dengan bukti G1 |
+| Arsip Fase 1 | Keenam berkas ekstraksi identik bytewise dengan ZIP asal; ZIP tidak di-commit |
+| Review manusia | Worksheet yang tersedia masih 0/190 berlabel; belum ada reviewer/rationale |
+| Training v2 dan valid-v2 | Belum ada artefak lokal yang membuktikan pelaksanaan |
+| Selection dan lock | Belum tersedia |
+| Kedua test final dan CSV gabungan | Belum tersedia; jangan memakai valid sebagai pengganti |
+| Merged model dan bukti reload Qwen 3B | Belum tersedia; bobot memang tidak boleh masuk Git |
+
+Enam berkas bukti Fase 1 di-commit pada `reports/t005-valid-v1-review/` agar rekan tim dapat mengaudit tanpa ZIP. Tautan artefak final Drive/Hugging Face dan bukti tahap lanjutan masih diperlukan untuk G2; kekurangan ini bukan alasan mengarang hasil atau menandai task selesai.
+
+Verifikasi publikasi: suite `pytest -q` dijalankan ulang dan **124 passed**. BLEU dan chrF++ ketiga metode dihitung ulang dari CSV asli dan cocok dengan `metrics.json`; BERTScore dipertahankan dari hasil Colab, tidak dihitung ulang lokal. Pemeriksaan pola pada keenam berkas tidak menemukan token GitHub, private key, atau alamat email; ini bukan jaminan keamanan menyeluruh.
 
 ## Verifikasi yang benar-benar dijalankan
 
@@ -27,11 +56,11 @@ Percobaan verifikasi paralel sempat kehabisan memori CPU; training smoke yang ga
 
 ## Langkah berikutnya
 
-1. Buka notebook T-005 di Colab, aktifkan GPU, unggah ZIP sumber sesuai `notebooks/README.md`, jalankan setup dan **Fase 1 saja**.
-2. Kirim `t005-valid-v1-review.zip`. Worksheet berisi 190 prediksi valid yang perlu ditinjau nyata; belum ada label semantik yang diisi otomatis.
-3. Selesaikan review E1-E8/OK, reviewer dan rationale sebelum Fase 2. Jangan mengubah data/prompt frozen.
+1. A1 mengambil branch `feat/T-005-evaluation` dan membaca [handoff G2](../docs/handoffs/G2-model-to-deploy.md). Publikasi progres ini tidak otomatis masuk main atau memindahkan owner T-005 dari A2.
+2. Buat salinan worksheet `t005-valid-v1-review/reports/valid-v1/error_analysis.csv`, tinjau 190 baris, lalu isi hanya `error_codes` dan `notes`. Jangan menimpa artefak asli. Label tidak diisi otomatis.
+3. Setelah review lengkap, lanjutkan Fase 2A dengan nama reviewer/rationale pada RUN Drive `/content/drive/MyDrive/BAKUIN/T-005/20261214T101316Z`. Jangan mengulang Fase 1 jika runtime/konteks yang sama masih tersedia. Runtime baru harus memulihkan konteks sebelum melanjutkan.
 4. Setelah seleksi valid dikunci, Fase 3 menghasilkan skor test final, `reports/eval_predictions.csv` gabungan 442 baris, dan `reports/evaluation_report.md` pada folder RUN Drive. Ini artefak runtime yang berbeda dari laporan status repositori ini.
 5. Fase 4 menghasilkan model penuh dan bukti reload. Model/bobot tetap di Drive; ZIP review hanya metadata, prediksi, review, serta log/kurva training v2.
 6. Tautkan run final dan model pada handoff G2 sebelum A3/T-006. G2 tidak dinyatakan PASS otomatis.
 
-Runtime Colab pengguna belum dapat dikendalikan dari sesi ini: browser relay tersedia tetapi ekstensi belum terhubung. Folder Drive pengguna juga bukan filesystem lokal. Tidak ada training GPU, review manusia, atau hasil final yang dipalsukan untuk melewati prasyarat tersebut.
+Arsip yang diserahkan pengguna membuktikan Fase 1 dijalankan di Colab. Sesi ini mengaudit artefak unduhan, bukan menjalankan ulang inferensi GPU atau mengakses keadaan Drive saat ini. Jika review/v2/tahap lanjutan sudah dikerjakan di Drive, unduh bukti terbaru sebelum memperbarui status.

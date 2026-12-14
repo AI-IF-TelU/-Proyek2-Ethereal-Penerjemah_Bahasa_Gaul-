@@ -72,6 +72,7 @@ make check
 ## Handoff
 
 - Apa yang berubah: evaluator nyata, selektor valid-only, merger dengan reload, notebook Colab bertahap, lisensi model, dan arsip bukti G1. Lihat `reports/evaluation_report.md`.
-- Yang belum selesai: hasil final Qwen 3B T-005, review manusia E1-E8, training v2, test final, dan merged model untuk A3. Acceptance kualitas/model final belum dicentang.
-- Perintah yang sudah dijalankan: suite pytest 124 passed; dry-run tiga split dengan adapter G1 asli; smoke nyata evaluasi/training v2/seleksi/test/merge/reload model kecil; collector notebook pada empat prediksi smoke.
-- Blocker: runtime Colab/Drive pengguna belum dapat dikendalikan dari sesi ini dan review manusia belum dilakukan. Notebook siap untuk setup + Fase 1; panduan pada `notebooks/README.md`.
+- Yang sudah tersedia: Fase 1 Colab run `20261214T101316Z`, 190 prediksi valid dan metrik asli di `reports/t005-valid-v1-review/`. Ini belum hasil test final.
+- Yang belum selesai menurut artefak lokal: review manusia (0/190 berlabel), rationale, training v2, seleksi, kedua test final, dan merged model untuk A3.
+- Perintah/verifikasi: suite historis T-005 124 passed; dry-run tiga split dengan adapter G1; smoke kecil hingga merge/reload. Audit publikasi memverifikasi hash ZIP/artefak, keselarasan 190 ID/teks valid, prompt/lexicon, dan provenance adapter.
+- Next action: A1 dapat membantu review sesuai handoff G2; owner tetap A2. Lanjutkan Fase 2A pada RUN Drive yang sama dengan worksheet lengkap, nama reviewer, dan rationale. Jangan mengisi review atau membuat bukti v2/test/merge secara otomatis.

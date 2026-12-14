@@ -25,7 +25,8 @@ Catat setiap eksperimen. Jangan mengandalkan ingatan atau chat.
 | EXP-002 | 2026-12-13 | Salinan config smoke lokal di `.venv/t004-smoke/` | Tiny Qwen, LoRA CPU, 4 train + 2 valid, 6 langkah | Adapter berubah, tersimpan, dimuat kembali, dan inferensi berhasil; bukan hasil final | DIJALANKAN |
 | EXP-003 | 2026-12-13 | `configs/qlora_qwen3b.yaml` | Baseline Qwen 3B dan QLoRA v1 Colab | 648 langkah, checkpoint-200, valid loss 0,487892; G1 diterima pengguna | SELESAI |
 | EXP-004 | T-005, sesudah G1 diterima | Config smoke terpisah di `.venv/t005-smoke/` | Tiny Qwen, BERT lokal kecil, v2 tiga langkah, seleksi valid, test, merge/reload | V1 terpilih; generasi reload cocok; selisih logit maksimum 2,7939677e-08; bukan skor final | DIJALANKAN |
-| EXP-005 | Belum dijalankan | `configs/qlora_qwen3b.yaml` melalui notebook T-005 | Evaluasi valid Qwen 3B, review E1-E8, kandidat v2, test terkunci, merge | Menunggu runtime Colab dan review manusia | BELUM |
+| EXP-005 | 2026-12-14 | `configs/qlora_qwen3b.yaml` melalui notebook T-005 | Evaluasi valid Qwen 3B v1, run `20261214T101316Z` | 190 prediksi dan metrik nyata tersimpan; worksheet masih 0/190 berlabel | FASE 1 SELESAI |
+| EXP-006 | Belum dijalankan menurut artefak yang tersedia | Kandidat v2: 1 epoch, LR `1e-4` | Review valid, rationale, v2, seleksi, test terkunci, merge | Menunggu review dan bukti runtime lanjutan; bukan G2 PASS | BELUM |
 
 ### Protokol T-004
 
