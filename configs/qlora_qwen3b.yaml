@@ -1,9 +1,15 @@
+dataset_version: v1.1-mit-clean
 model_name_or_path: Qwen/Qwen2.5-3B-Instruct
+model_revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+
+runtime:
+  device: auto
 
 quantization:
   load_in_4bit: true
   bnb_4bit_quant_type: nf4
   bnb_4bit_compute_dtype: auto   # bfloat16 (Ampere+: RTX 30xx/40xx/L4/A100) atau float16 (Turing/Colab T4)
+  bnb_4bit_use_double_quant: true
 
 lora:
   r: 16
@@ -19,9 +25,11 @@ lora:
     - down_proj
 
 training:
+  seed: 42
   learning_rate: 2.0e-4
   num_train_epochs: 3
   per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
   gradient_accumulation_steps: 8
   max_seq_length: 512            # bisa 256 untuk kalimat pendek
   gradient_checkpointing: true
@@ -32,14 +40,42 @@ training:
   eval_steps: 50
   save_strategy: steps
   save_steps: 50
+  save_total_limit: 2
+  load_best_model_at_end: true
+  max_steps: -1
+  optim: adamw_torch
 
 data:
   train_file: data/processed/train.jsonl
   valid_file: data/processed/valid.jsonl
   test_indomain_file: data/processed/test_indomain.jsonl
   test_ood_file: data/processed/test_ood.jsonl
+  lexicon_file: data/lexicon/combined_slang.json
+  sha256:
+    train: 262d4d5758682d6fc2ee2756449d5222be7211fe83a0419eefcf0bbccc5386ec
+    valid: 222c5052ab68910c06b4ba754908a3a98d784d724d86eee8b51ad06a09f3faca
+
+prompts:
+  system_file: prompts/system_id.txt
+
+generation:
+  max_new_tokens: 128
 
 output:
   adapter_dir: models/adapter
+  run_dir: models/t004
+  baseline_dir: reports/baselines/t004
+  training_report: reports/training_report.md
   merged_dir: models/merged
   gguf_dir: models/gguf
+
+evaluation:
+  bertscore_model: bert-base-multilingual-cased
+  bertscore_num_layers: 9
+  bertscore_batch_size: 8
+  bertscore_device: cpu
+  model_license_file: configs/QWEN_RESEARCH_LICENSE.txt
+  sha256:
+    valid: 222c5052ab68910c06b4ba754908a3a98d784d724d86eee8b51ad06a09f3faca
+    test_indomain: 856761a0506a129a401947abe1e9599c654fece9bf469cf3bd0a90ed17cbb294
+    test_ood: d015e765869a0ded2216da8d2ff8e5eebe8308d9af0843457dff444f8ffdb65a

@@ -1,0 +1,22 @@
+{
+  "split": "valid",
+  "num_examples": 190,
+  "bleu": 10.068384269508366,
+  "chrf_pp": 42.653254986792085,
+  "exact_match": 0.0,
+  "exact_match_count": 0,
+  "metric_definitions": {
+    "bleu": {
+      "scale": "0-100",
+      "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.5.1"
+    },
+    "chrf_pp": {
+      "scale": "0-100",
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1"
+    },
+    "exact_match": {
+      "scale": "0-1",
+      "normalization": "none; case-sensitive literal string equality"
+    }
+  }
+}

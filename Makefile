@@ -5,7 +5,7 @@ PYTHON ?= python
 help:
 	@echo "Targets:"
 	@echo "  make data      - prepare dataset"
-	@echo "  make baseline  - run dictionary baseline"
+	@echo "  make baseline  - run dictionary and base-model validation baselines"
 	@echo "  make train     - run QLoRA training"
 	@echo "  make eval      - run evaluation"
 	@echo "  make app       - run Streamlit UI"
@@ -16,7 +16,7 @@ data:
 	$(PYTHON) src/prepare_data.py
 
 baseline:
-	$(PYTHON) src/baseline_dictionary.py
+	$(PYTHON) src/run_baselines.py --config configs/qlora_qwen3b.yaml --method all
 
 train:
 	$(PYTHON) src/train_qlora.py --config configs/qlora_qwen3b.yaml

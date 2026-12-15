@@ -1,0 +1,158 @@
+{
+  "dataset_version": "v1.1-mit-clean",
+  "files": {
+    "train": {
+      "path": "data/processed/train.jsonl",
+      "sha256": "262d4d5758682d6fc2ee2756449d5222be7211fe83a0419eefcf0bbccc5386ec"
+    },
+    "valid": {
+      "path": "data/processed/valid.jsonl",
+      "sha256": "222c5052ab68910c06b4ba754908a3a98d784d724d86eee8b51ad06a09f3faca"
+    }
+  },
+  "system_prompt": {
+    "path": "prompts\\system_id.txt",
+    "sha256": "9f69045755a98f0c3e51bafef858bcaf705a3a521e182ac5cec59c7136c447c2"
+  },
+  "seed": 42,
+  "model_name_or_path": "Qwen/Qwen2.5-3B-Instruct",
+  "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "packages": {
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.3",
+    "peft": "0.18.0",
+    "accelerate": "1.12.0",
+    "bitsandbytes": null,
+    "tokenizers": "0.22.1",
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.7"
+  },
+  "runtime": {
+    "python": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "requested_device": "auto"
+  },
+  "task": "T-004",
+  "method": "dictionary",
+  "split": "valid",
+  "num_examples": 190,
+  "started_at_utc": "2026-12-13T12:50:32.236841+00:00",
+  "finished_at_utc": "2026-12-13T12:50:38.756073+00:00",
+  "elapsed_seconds": 6.519899999999325,
+  "source_revision": "0fee94576a1e8db54fe0c5780e47fa80384dcb7a",
+  "source_sha256": {
+    "run_baselines.py": "70c28f45517ae8687cee97f415f7fb0e1bcd761fa4caeb258c1f9e5d0ef789f9",
+    "train_qlora.py": "e2ce055547a9edb420313fe2f975eaa158d179a47b71624bd6f8abd111923eda",
+    "baseline_dictionary.py": "183caec1e0210f8269db782e85cdb33baae6247c905a9864b5dddb9f315f7d29"
+  },
+  "config_file": {
+    "path": "configs\\qlora_qwen3b.yaml",
+    "sha256": "5179e990a13dc566c2e25d9e7af7fb5be5ef9e0324290a7de24e45d2a0685b7c"
+  },
+  "config": {
+    "dataset_version": "v1.1-mit-clean",
+    "model_name_or_path": "Qwen/Qwen2.5-3B-Instruct",
+    "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "runtime": {
+      "device": "auto"
+    },
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_compute_dtype": "auto",
+      "bnb_4bit_use_double_quant": true
+    },
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "training": {
+      "seed": 42,
+      "learning_rate": 0.0002,
+      "num_train_epochs": 3,
+      "per_device_train_batch_size": 1,
+      "per_device_eval_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "max_seq_length": 512,
+      "gradient_checkpointing": true,
+      "warmup_ratio": 0.03,
+      "lr_scheduler_type": "cosine",
+      "logging_steps": 10,
+      "eval_strategy": "steps",
+      "eval_steps": 50,
+      "save_strategy": "steps",
+      "save_steps": 50,
+      "save_total_limit": 2,
+      "load_best_model_at_end": true,
+      "max_steps": -1,
+      "optim": "adamw_torch"
+    },
+    "data": {
+      "train_file": "data/processed/train.jsonl",
+      "valid_file": "data/processed/valid.jsonl",
+      "test_indomain_file": "data/processed/test_indomain.jsonl",
+      "test_ood_file": "data/processed/test_ood.jsonl",
+      "lexicon_file": "data/lexicon/combined_slang.json",
+      "sha256": {
+        "train": "262d4d5758682d6fc2ee2756449d5222be7211fe83a0419eefcf0bbccc5386ec",
+        "valid": "222c5052ab68910c06b4ba754908a3a98d784d724d86eee8b51ad06a09f3faca"
+      }
+    },
+    "prompts": {
+      "system_file": "prompts/system_id.txt"
+    },
+    "generation": {
+      "max_new_tokens": 128
+    },
+    "output": {
+      "adapter_dir": "models/adapter",
+      "run_dir": "models/t004",
+      "baseline_dir": "reports/baselines/t004",
+      "training_report": "reports/training_report.md",
+      "merged_dir": "models/merged",
+      "gguf_dir": "models/gguf"
+    }
+  },
+  "python": "3.11.14 (main, Feb 12 2026, 00:37:49) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "package_versions": {
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.3",
+    "tokenizers": "0.22.1",
+    "peft": "0.18.0",
+    "accelerate": "1.12.0",
+    "bitsandbytes": null,
+    "safetensors": "0.7.0",
+    "PyYAML": "6.0.3",
+    "sacrebleu": "2.5.1"
+  },
+  "method_details": {
+    "lexicon": {
+      "path": "data\\lexicon\\combined_slang.json",
+      "sha256": "4b4cc8643321446f56bb6f83e9672e78b3ab636e1b183230fef2c4f9830a5105",
+      "entries": 3506
+    },
+    "normalizer": "baseline_dictionary.normalize_text",
+    "model_loaded": false
+  },
+  "artifacts": {
+    "predictions": {
+      "path": "reports\\baselines\\t004\\dictionary\\predictions.jsonl",
+      "sha256": "20ae2a4ab8cbf17a801695a0f5260b643270fac19cf31ba7797e324500b4f323"
+    },
+    "metrics": {
+      "path": "reports\\baselines\\t004\\dictionary\\metrics.json",
+      "sha256": "7c51374d59b4a5008c4aad4c1d8b05fbb95d4bdbe7d5d52a3e24567818b20554"
+    }
+  }
+}

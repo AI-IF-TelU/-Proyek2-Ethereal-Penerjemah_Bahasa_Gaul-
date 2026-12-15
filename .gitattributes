@@ -15,3 +15,6 @@
 *.json text
 *.yaml text
 *.yml text
+
+# Preserve exact CRLF bytes so SHA-256 matches v2-rationale.json and valid-v1-reviewed/manifest.json
+reports/t005-final/review/valid-v1-annotations.csv -text -eol

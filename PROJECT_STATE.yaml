@@ -1,10 +1,10 @@
 project: bakuin
 workflow: waterfall
 dataset_version: v1.1-mit-clean
-current_gate: G1
-gate_status: ready
-owner: A2
-next_task: T-004
+current_gate: G2
+gate_status: review
+owner: A3
+next_task: T-006
 frozen_paths:
   - data/processed/
   - data/processed/train.jsonl
@@ -16,15 +16,21 @@ audit_only_paths:
   - docs/prompt_logs/
 commands:
   prepare: python src/prepare_data.py
-  baseline: python src/baseline_dictionary.py
+  baseline: python src/run_baselines.py --config configs/qlora_qwen3b.yaml --method all
   train: python src/train_qlora.py --config configs/qlora_qwen3b.yaml
   eval: python src/evaluate.py
   app: streamlit run src/app.py
   check: pytest -q
 notes: >
   Metode kerja Waterfall berurutan (A1 -> A2 -> A3 -> A4).
-  Gate G0 PASS; revisi dataset yang disetujui v1.1-mit-clean (2026-12-13, 2.359 pasang, 100% MIT,
-  0 kode resi, 0 mismatch angka, 0 PII alamat/kontak, 0 leakage) telah menindaklanjuti 3 temuan audit A2.
-  data/processed/ berstatus frozen dan estafet aktif berada di A2 (Marthin) untuk T-004.
+  Gate G0 PASS (v1.1-mit-clean, 2.359 pasang, 100% MIT, data/processed/ tetap frozen).
+  Gate G1 PASS diterima eksplisit (Qwen 3B v1, checkpoint-200, valid loss 0.487892).
+  T-005 SELESAI pada run Colab 20261214T101316Z (Fase 1-4): review valid 190/190 oleh Samuel Aaron
+  (OK=50, E5=79, E7=73, E1=55, E2=32, E4=8, E8=3, E6=2, E3=0), kandidat v2 (1 epoch, LR 1e-4)
+  valid chrF++ 75.38 vs v1 75.85 -> v1 terpilih & dikunci.
+  Evaluasi test final terkunci (442 baris di reports/eval_predictions.csv): test_indomain chrF++ 73.39
+  (vs base 40.86, kamus 64.46); test_ood chrF++ 44.25 (vs base 40.63, kamus 39.45).
+  Model merged penuh (bfloat16) terverifikasi reload di Google Drive (tautan di docs/handoffs/G2-model-to-deploy.md;
+  bukti lengkap di reports/t005-final/). Gate G2 berstatus review dan siap disetujui untuk estafet A3 (T-006).
   AI tidak perlu membaca audit_only_paths (docs/prompt_logs/) saat melanjutkan progress.
   Status detail ada di docs/PROGRESS.md.

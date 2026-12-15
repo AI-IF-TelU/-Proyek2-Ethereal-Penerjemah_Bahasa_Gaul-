@@ -1,0 +1,3 @@
+Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved.
+Built with Qwen. BAKUIN modified the model weights by fine-tuning a PEFT adapter and merging it into the base model.
+Modified artifacts: model*.safetensors, config.json, generation_config.json.

@@ -1,0 +1,9 @@
+{
+  "source_archive": "qwen3b-v1-20261213T130628Z-20261213T145135Z-1-001.zip",
+  "final_adapter_member": "qwen3b-v1-20261213T130628Z/models/adapter/adapter_model.safetensors",
+  "best_checkpoint_member": "qwen3b-v1-20261213T130628Z/models/t004/checkpoint-200/adapter_model.safetensors",
+  "sha256": "86f6c744e249905b80d433fe29acee37103a55598d0a357b8a01bdb50f7be4b5",
+  "byte_identical": true,
+  "weights_committed": false,
+  "g1_acceptance": "User explicitly approved G1 PASS in this conversation"
+}
