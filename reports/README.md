@@ -5,20 +5,10 @@
 | Lokasi | Isi dan status |
 |---|---|
 | `training_report.md`, `g1-colab/` | Hasil training v1 yang diterima sebagai G1 PASS dan bukti checkpoint/adapter |
-| `evaluation_report.md` | Ringkasan audit T-005, hasil valid aktual, kekurangan dan langkah berikutnya; bukan laporan test final |
-| `t005-valid-v1-review/` | Enam berkas asli hasil Fase 1 Colab `20261214T101316Z`; 190 prediksi valid, metrik, manifest, worksheet, laporan otomatis dan environment |
+| `evaluation_report.md` | **Laporan final kanonik T-005**: error analysis 190/190, perbandingan valid v1 vs v2, skor test in-domain & OOD (442 baris), contoh before/after, catatan provenance GPU/dtype, serta bukti merge/reload |
+| `eval_predictions.csv` | Gabungan 442 prediksi test final (`342 test_indomain` + `100 test_ood`) dari model terpilih `v1` untuk analisis lanjutan & input human evaluation A4 (T-008) |
+| `t005-valid-v1-review/` | Enam berkas asli arsip Fase 1 Colab `20261214T101316Z` (dipertahankan utuh tanpa ditimpa) |
+| `t005-final/` | Arsip lengkap 43 berkas bukti T-005 (Fase 1–4): `notebook_environment.json`, `valid-v1`, `valid-v1-reviewed`, `valid-v2`, `test_indomain-v1`, `test_ood-v1`, `selection.json`, `selection.lock.json`, `review/v2-rationale.json`, `review/valid-v1-annotations.csv`, log & kurva `v2/training/loss.png`, serta `merged/merge_manifest.json`, `LICENSE`, dan `NOTICE`. Seluruh berkas di `t005-final/reports/*` (termasuk `t005-final/reports/evaluation_report.md`) adalah output mentah Colab yang *immutable*; gunakan `reports/evaluation_report.md` di tingkat atas sebagai laporan kanonik |
 | `baselines/t004/dictionary/` | Baseline kamus valid pada T-004 |
 
-`t005-valid-v1-review/reports/valid-v1/error_analysis.csv` adalah worksheet asli yang belum berlabel (0/190), bukan bukti review selesai. Buat salinan untuk review manusia; jangan menimpa arsip asli yang terikat checksum manifest.
-
-## Artefak yang belum tersedia untuk G2
-
-- CSV review manusia lengkap, reviewer dan rationale.
-- Log/kurva/manifest training kandidat v2 dan evaluasi valid-v2.
-- `selection.json` dan lock pemilihan berdasarkan valid.
-- Prediksi/skor test in-domain dan OOD final, serta `eval_predictions.csv` gabungan.
-- Model merged di Drive beserta `merge_manifest.json`, verifikasi reload, LICENSE dan NOTICE.
-
-Model/bobot tetap di luar Git. ZIP unduhan dan ZIP sumber lokal tidak di-commit; arsip metadata/prediksi kecil yang dipilih eksplisit boleh di-commit untuk audit. `human_eval.csv` untuk QA A4 bukan pengganti review valid T-005.
-
-Langkah estafet A1: baca [handoff G2](../docs/handoffs/G2-model-to-deploy.md). Dataset/prompt tetap frozen dan owner T-005 tetap A2.
+Model/bobot tetap di luar Git (tersimpan di Google Drive; tautan dicatat di [handoff G2](../docs/handoffs/G2-model-to-deploy.md)). ZIP unduhan dan ZIP sumber lokal tidak di-commit. `human_eval.csv` untuk QA dua penilai A4 (T-008) tetap terpisah dari review E1–E8 valid T-005.

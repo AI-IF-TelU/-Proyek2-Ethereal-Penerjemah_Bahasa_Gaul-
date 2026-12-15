@@ -1,0 +1,46 @@
+{
+  "model_name_or_path": "Qwen/Qwen2.5-3B-Instruct",
+  "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "dataset_version": "v1.1-mit-clean",
+  "adapter_dir": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/models/adapter",
+  "adapter_hashes": {
+    "adapter_config.json": "89d92cf480291511ca996784f4eeea7086bf9f0e21979645652558151d990b83",
+    "adapter_model.safetensors": "86f6c744e249905b80d433fe29acee37103a55598d0a357b8a01bdb50f7be4b5"
+  },
+  "quantization": false,
+  "dtype": "torch.bfloat16",
+  "safe_merge": true,
+  "verification": {
+    "split": "valid",
+    "id": "slang-001728",
+    "evaluation_sha256": "222c5052ab68910c06b4ba754908a3a98d784d724d86eee8b51ad06a09f3faca",
+    "system_prompt_sha256": "9f69045755a98f0c3e51bafef858bcaf705a3a521e182ac5cec59c7136c447c2",
+    "atol": 0.25,
+    "rtol": 0.05,
+    "max_abs_logit_difference": 0.203125,
+    "reloaded_full_model": true,
+    "generation_matches": true,
+    "sample": {
+      "id": "slang-001728",
+      "input": "kalian juga tdk banyak membantu terkait dengan jaringan kalian yang terbukti tdk berkualitas",
+      "reference": "Kalian juga tidak banyak membantu terkait dengan jaringan kalian yang terbukti tidak berkualitas.",
+      "prediction": "Kalian juga tidak banyak membantu terkait dengan jaringan kalian yang terbukti tidak berkualitas."
+    }
+  },
+  "files": {
+    "LICENSE": "ef52482bb785733093dc9a2e8edd8e764c77d12d8e9d8f10a80c9b547d32d0f9",
+    "NOTICE": "9827c1058797863348bb066b4564e960ad734149245b524c15af5e40278c0680",
+    "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+    "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "config.json": "bbd8accc870d479056211d1fa1d12e5edce2c412ffd6b918e11b133209f506d8",
+    "generation_config.json": "0dabe6e3cfae3295dc99ad5a098e89d4ac3ae86d54997cfb831bbe78e616897a",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model-00001-of-00002.safetensors": "7be285c5bf9f00915e5406283f413ce535cad3d8de6da37f332d4ec30cec09eb",
+    "model-00002-of-00002.safetensors": "7f0bfc5ae1cafeda354369bdffe21ed5f1caa399f5f1f37dbbb3c658611be444",
+    "model.safetensors.index.json": "446488e522e2869be7ae879c735637a46375f0cc8aadc4e9fe01bbb88f5c87ff",
+    "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+    "tokenizer.json": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+    "tokenizer_config.json": "0a04a9d7d4a62b28482bdfe726c122756de85714fb64166ace92ae75b8f57614",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+}

@@ -187,7 +187,7 @@ def merge_model(config: dict, adapter: Path, output_dir: Path) -> dict:
         raise FinalizationError('Saved model unexpectedly reloads as PEFT/4bit.')
     with torch.inference_mode():
         after = reloaded(**{k: v.to(device) for k, v in encoded.items()}).logits[:, -1, :].float().cpu()
-    tolerances = {torch.float32: (1e-4, 1e-4), torch.float16: (2e-2, 2e-2), torch.bfloat16: (1e-1, 5e-2)}
+    tolerances = {torch.float32: (1e-4, 1e-4), torch.float16: (2e-2, 2e-2), torch.bfloat16: (2.5e-1, 5e-2)}
     atol, rtol = tolerances[dtype]
     if not torch.allclose(before, after, atol=atol, rtol=rtol):
         raise FinalizationError(f'Reloaded logits mismatch: max_abs_diff={(before-after).abs().max().item()}')

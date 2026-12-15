@@ -1,0 +1,114 @@
+{
+  "dataset_version": "v1.1-mit-clean",
+  "split": "test_indomain",
+  "count": 342,
+  "evaluation_file": {
+    "path": "data/processed/test_indomain.jsonl",
+    "sha256": "856761a0506a129a401947abe1e9599c654fece9bf469cf3bd0a90ed17cbb294"
+  },
+  "system_prompt": {
+    "path": "prompts/system_id.txt",
+    "sha256": "9f69045755a98f0c3e51bafef858bcaf705a3a521e182ac5cec59c7136c447c2"
+  },
+  "lexicon": {
+    "path": "data/lexicon/combined_slang.json",
+    "sha256": "4b4cc8643321446f56bb6f83e9672e78b3ab636e1b183230fef2c4f9830a5105"
+  },
+  "model_name_or_path": "Qwen/Qwen2.5-3B-Instruct",
+  "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "model_execution": {
+    "resolved_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+  },
+  "adapter_dir": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/models/adapter",
+  "adapter": {
+    "configuration": {
+      "path": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/models/adapter/adapter_config.json",
+      "sha256": "89d92cf480291511ca996784f4eeea7086bf9f0e21979645652558151d990b83"
+    },
+    "weights": [
+      {
+        "path": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/models/adapter/adapter_model.safetensors",
+        "sha256": "86f6c744e249905b80d433fe29acee37103a55598d0a357b8a01bdb50f7be4b5"
+      }
+    ],
+    "base_model_name_or_path": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": null
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 128,
+    "prompt_mode": "zero-shot",
+    "seed": 42
+  },
+  "runtime": {
+    "device": "auto"
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_compute_dtype": "auto",
+    "bnb_4bit_use_double_quant": true
+  },
+  "prediction_origin": "generated",
+  "imported_predictions": null,
+  "annotations": null,
+  "human_review": {
+    "reviewed": 0,
+    "pending": 342,
+    "taxonomy_counts": {
+      "E1": 0,
+      "E2": 0,
+      "E3": 0,
+      "E4": 0,
+      "E5": 0,
+      "E6": 0,
+      "E7": 0,
+      "E8": 0,
+      "OK": 0
+    }
+  },
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.3",
+    "peft": "0.18.0",
+    "sacrebleu": "2.5.1",
+    "bert-score": "0.3.13",
+    "tokenizers": "0.22.1",
+    "PyYAML": "6.0.3"
+  },
+  "metric_definitions": {
+    "bleu": "sacrebleu corpus BLEU, tokenize=13a, case-sensitive, smooth_method=exp, effective_order=False; 0–100",
+    "chrf_pp": "sacrebleu corpus CHRF, char_order=6, word_order=2, beta=2, whitespace=False; 0–100",
+    "exact_match": "case-sensitive literal prediction == reference, fraction",
+    "bertscore": {
+      "model_name_or_path": "bert-base-multilingual-cased",
+      "num_layers": 9,
+      "batch_size": 8,
+      "device": "cpu",
+      "lang": "id",
+      "idf": false,
+      "rescale_with_baseline": false,
+      "hash": "bert-base-multilingual-cased_L9_no-idf_version=0.3.12(hug_trans=4.57.3)",
+      "resolved_revision": "3f076fdb1ab68d5b2880cb87a0886f315b8146f8"
+    }
+  },
+  "adapter_hashes": {
+    "adapter_config.json": "89d92cf480291511ca996784f4eeea7086bf9f0e21979645652558151d990b83",
+    "adapter_model.safetensors": "86f6c744e249905b80d433fe29acee37103a55598d0a357b8a01bdb50f7be4b5"
+  },
+  "artifacts": {
+    "predictions.csv": {
+      "path": "/content/drive/MyDrive/BAKUIN/T-005/20261214T101316Z/reports/test_indomain-v1/predictions.csv",
+      "sha256": "70ce11c0f5e7c034b9362aa7108672cb41297fc94b6ea652946f80027542db67"
+    },
+    "metrics.json": {
+      "path": "/content/drive/MyDrive/BAKUIN/T-005/20261214T101316Z/reports/test_indomain-v1/metrics.json",
+      "sha256": "23b8e56139d2c3980e6eae902c94756ef977d072ccd03a382dce5095c11f4174"
+    },
+    "error_analysis.csv": {
+      "path": "/content/drive/MyDrive/BAKUIN/T-005/20261214T101316Z/reports/test_indomain-v1/error_analysis.csv",
+      "sha256": "283922610eac387d5a265f34c4fcd156e1a71a61bd1bea12b1535d91b60f65ea"
+    }
+  }
+}
