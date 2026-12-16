@@ -46,6 +46,14 @@ Berbeda dari ZIP T-004, ZIP T-005 menyertakan kedua test split karena dipakai un
 
 Setiap fase meminta konfirmasi eksplisit. Review manusia bukan output otomatis notebook. G2 baru dapat diterima setelah hasil nyata, review kesalahan, dan model merged terverifikasi tersedia. T-006/GGUF tetap pekerjaan berikutnya.
 
+## T-006 setelah G2 PASS
+
+Gunakan `03_colab_export_gguf.ipynb` di **Google Colab (CPU cukup, tidak perlu GPU)** untuk mengonversi model `merged/` hasil Gate G2 (format standar HuggingFace 2-shard `bfloat16` `safetensors`) serta base model `Qwen/Qwen2.5-3B-Instruct` (`rev aa8e72537993ba99e69dfaafa59ed015b17504d1`) ke GGUF `Q4_K_M` memakai **`llama.cpp`**.
+
+1. Unggah `notebooks/03_colab_export_gguf.ipynb` ke Google Colab (runtime CPU).
+2. Jalankan sel secara berurutan: notebook otomatis mengunduh `merged/`, memverifikasi 14 hash SHA-256 terhadap `merge_manifest.json`, mengonversi & mengkuantisasi `bakuin-tuned-q4_k_m.gguf` dan `bakuin-base-q4_k_m.gguf`, lalu menyalin hasil + `LICENSE`, `NOTICE`, dan `gguf_manifest.json` ke Google Drive.
+3. Unduh kedua berkas `.gguf` ke `models/gguf/` lokal (jangan di-commit ke Git) lalu verifikasi lokal dengan `python src/export_gguf.py --inspect-gguf`.
+
 
 
 Aturan:

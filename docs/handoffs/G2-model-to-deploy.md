@@ -4,7 +4,7 @@
 - Run final: `20261214T101316Z` (Fase 1–4 lengkap)
 - Owner: A2 — Marthin M. Tambunan *(penyelesaian review valid 190/190 & eksekusi Colab Fase 2A–4 dibantu A1 — Samuel Aaron)*
 - Reviewer: A3 — Hafiz Fajar Ramadhan
-- Status: READY_FOR_REVIEW (semua artefak T-005 lengkap; menunggu konfirmasi terima G2 oleh A3 untuk memulai T-006)
+- Status: PASS (diverifikasi & diterima oleh A3 pada 2026-12-16; Gate G3 / T-006 dibuka)
 - Gate: G2
 
 ## Artefak
@@ -76,7 +76,7 @@
 
 ## Keputusan
 
-**Menunggu review & sign-off A3 (`READY_FOR_REVIEW`).** Seluruh artefak T-005 telah lengkap dan terverifikasi. Setelah A3 meninjau artefak di atas, ubah `Status` menjadi `PASS`, perbarui bagian ini, serta jalankan Langkah 0 untuk membuka Gate G3 (`T-006`).
+**PASS (2026-12-16).** Ditinjau dan diterima oleh A3 — Hafiz Fajar Ramadhan (`103012430027`). Seluruh artefak T-005 (`reports/evaluation_report.md`, `reports/eval_predictions.csv`, `reports/t005-final/merged/merge_manifest.json`, dan tautan Drive model `merged/`) lengkap dan memenuhi kriteria G2. Gate G3 (`T-006`) resmi dibuka pada branch `feat/T-006-export-gguf`.
 
 ## Next owner
 
