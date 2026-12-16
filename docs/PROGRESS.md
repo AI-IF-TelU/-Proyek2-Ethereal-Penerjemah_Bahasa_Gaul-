@@ -1,6 +1,6 @@
 # Progress Proyek BAKUIN — Kelompok Ethereal
 
-Terakhir diperbarui: 2026-12-16 (Gate G3 PASS ditandatangani A4; Gate G4 / T-008 dibuka pada branch `feat/T-008-tutorial-qa`)
+Terakhir diperbarui: 2026-12-16 (Tahap 4A pra-presentasi 17 Des selesai: tutorial + PDF, aset visual, template human eval, & slide presentasi siap; Gate G4 berstatus `REVIEW`)
 Metode: Waterfall 4 Tahap Berurutan (A1 → A2 → A3 → A4)
 Tenggat resmi: Presentasi 17 Desember 2026 · Commit final 24 Desember 2026
 Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`) · A3 Hafiz Fajar Ramadhan (`103012430027`) · A4 Muhammad Rafiq Abdurrasyid (`103012400240`)
@@ -13,7 +13,7 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 | G1 Training v1 | A2 | SELESAI (PASS) | `reports/g1-colab/`, `reports/training_report.md`, handoff G1 | Pengguna: G1 PASS diterima eksplisit | 2026-12-13 |
 | G2 Model final | A2 | SELESAI (PASS) | `reports/evaluation_report.md`, `reports/eval_predictions.csv`, `reports/t005-final/`, `docs/handoffs/G2-model-to-deploy.md` (tautan Drive `merged/`) | A3 (Hafiz) | 2026-12-16 |
 | G3 Deployment | A3 | SELESAI (PASS) | `src/export_gguf.py`, `notebooks/03_colab_export_gguf.ipynb`, `demo/Modelfile.*`, `src/app.py`, `docs/deployment.md`, `docs/images/ui_demo_side_by_side.png`, `docs/handoffs/G3-deploy-to-qa.md` | A4 (Rafiq) | 2026-12-16 |
-| G4 QA & docs | A4 | SEDANG | `docs/tasks/T-008-tutorial-qa.md`, `docs/tasks/T-009-video-slide.md`, `docs/handoffs/G4-final-signoff.md` | - | 2026-12-16 |
+| G4 QA & docs | A4 | REVIEW (Tahap 4A siap) | `docs/tutorial.md`, `docs/tutorial.pdf`, `docs/images/`, `reports/human_eval.csv`, `video/slides.pdf`, `video/link.md`, `docs/handoffs/G4-final-signoff.md` | Tim (`A1`–`A3`, menunggu sign-off final) | 2026-12-16 |
 
 ## Task
 
@@ -26,8 +26,8 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 | T-005 | Evaluasi dan QLoRA v2 | A2 | G2 | SELESAI | `reports/evaluation_report.md`, `reports/eval_predictions.csv`, `reports/t005-final/`, model `merged/` di Drive | - | 2026-12-15 |
 | T-006 | Export GGUF | A3 | G3 | SELESAI | `src/export_gguf.py`, `notebooks/03_colab_export_gguf.ipynb`, `docs/deployment.md`, `models/gguf/` (lokal) | - | 2026-12-16 |
 | T-007 | Ollama dan UI | A3 | G3 | SELESAI | `src/app.py`, `demo/Modelfile.*`, `docs/images/ui_demo_side_by_side.png`, `docs/handoffs/G3-deploy-to-qa.md` | - | 2026-12-16 |
-| T-008 | Tutorial dan QA | A4 | G4 | SEDANG | `docs/tutorial.md` | - | 2026-12-16 |
-| T-009 | Video/slide | A4 | G4 | BELUM | `video/link.md` | - | - |
+| T-008 | Tutorial dan QA | A4 | G4 | SEDANG | `docs/tutorial.md`, `docs/tutorial.pdf`, `reports/human_eval.csv`, `docs/images/` | Skor 2 penilai `human_eval.csv` & screenshot Ollama CLI | 2026-12-16 |
+| T-009 | Video/slide | A4 | G4 | SEDANG | `video/slides.md`, `video/slides.pdf`, `video/link.md` | URL rekaman video demo 5–8 menit (`18–24 Des`) | 2026-12-16 |
 
 ## Kontribusi & Revisi Dataset G0 (`v1.1-mit-clean`)
 
@@ -61,6 +61,16 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
   - `demo/Modelfile.base` & `demo/Modelfile.tuned` diperbaiki (path `../models/gguf/`, newline ChatML `<|im_end|>\n<|im_start|>`, `num_predict 128`, `SYSTEM` sinkron dengan `prompts/system_id.txt`) dan diimpor ke Ollama lokal (`bakuin-base:latest` & `bakuin-tuned:latest`).
   - Uji CLI `ollama run bakuin-tuned` dan benchmark warm pada RTX 3050 6GB mencatat latensi **0,27–0,66 detik** (~71–73 tok/s) untuk `bakuin-tuned`.
   - UI Streamlit (`src/app.py`) dilengkapi perbandingan *side-by-side*, contoh cepat, metrik latensi/tok/s, *word-level diff* HTML-escaped, dan normalisasi `OLLAMA_HOST`; screenshot tersimpan di `docs/images/ui_demo_side_by_side.png` dan handoff G3 siap ditinjau A4 di `docs/handoffs/G3-deploy-to-qa.md`.
+
+## Pelaksanaan T-008 & T-009 (Tahap 4A — Gate G4)
+
+- **T-008 (Tutorial, PDF, QA & Template Human Eval):**
+  - Menyusun tutorial lengkap 14 bagian di `docs/tutorial.md` (dengan output CLI terverifikasi, diagram alur, tabel *before/after*, benchmark latensi, troubleshooting, dan keterbatasan) serta mengekspor `docs/tutorial.pdf` (12 halaman).
+  - Menambahkan aset visual ke `docs/images/`: `dataset_stats.png`, `loss_v1.png`, dan `loss_v2.png` melengkapi `ui_demo_side_by_side.png` dari A3.
+  - Menyiapkan lembar *human evaluation* 40 sampel *stratified* (seed `42`: 20 `test_indomain`, 10 `test_ood/kampus`, 10 `test_ood/gaming`) di `reports/human_eval.csv` dan protokol skala 1–5 untuk 2 penilai di `docs/evaluation.md`.
+- **T-009 (Slide Presentasi 17 Des & Rundown Video):**
+  - Menyusun slide presentasi 10 halaman dengan pembagian bicara 4 anggota (`A1`–`A4`) dan alur demo live lokal pada `video/slides.md` serta versi PDF 16:9 `video/slides.pdf`, plus rundown bab video 5–8 menit di `video/link.md`.
+  - **Sisa item Tahap 4B (18–24 Desember) sebelum Gate G4 diubah menjadi `PASS`:** pengisian & rekap skor 2 penilai di `reports/human_eval.csv`, screenshot Ollama CLI di `docs/images/`, unggah tautan video demo di `video/link.md`, dan review anggota tim lain.
 
 ## Status
 

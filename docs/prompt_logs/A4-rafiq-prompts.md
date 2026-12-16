@@ -49,3 +49,23 @@
 - `docs/tutorial.md`, `docs/tutorial.pdf`, `README.md` — tutorial lengkap dari *fresh clone* hingga deployment lokal ditulis beserta output CLI terverifikasi, tabel *before/after*, dan troubleshooting; diekspor menjadi `docs/tutorial.pdf`; ringkasan status di `README.md` diperbarui.
 - `docs/tasks/T-008-tutorial-qa.md`, `docs/prompt_logs/A4-rafiq-prompts.md` — acceptance criteria tutorial & `make check` ditandai selesai, sisa item yang butuh input manusia/mesin Ollama (`human_eval.csv` 2 penilai & screenshot Ollama CLI) dicatat jujur, dan log sesi 2 ditambahkan.
 - Verifikasi: `.venv/bin/python -m pytest -q` (dijalankan setelah edit final sebelum commit & push).
+
+---
+
+## Sesi 3 — 2026-12-16
+
+- **Tanggal sesi:** 2026-12-16
+- **Nama anggota:** A4 — Muhammad Rafiq Abdurrasyid (`103012400240`)
+- **Target modul:** `video/slides.md`, `video/slides.pdf`, `video/link.md`, `docs/tasks/T-009-video-slide.md`, `docs/handoffs/G4-final-signoff.md`, `docs/PROGRESS.md`, `PROJECT_STATE.yaml`, `CHANGELOG.md`
+- **Alasan prompt:** Menyelesaikan persiapan presentasi `T-009` (slide deck + pembagian pembicara + rundown video) dan menyiapkan review Gate G4 secara jujur sesuai kriteria yang terpenuhi dan blocker Tahap 4B yang tersisa.
+- **Task / Gate:** T-009 (Gate G4)
+- **Tool & Model AI:** Antigravity — Gemini 4 Hydrogen (High)
+
+### Prompt Inti yang Digunakan
+1. `lanjut & lengkapi T9 sekarang, kemudian sign off G4 serta kriterianya`
+
+### Ringkasan Hasil & File Berubah
+- `video/slides.md`, `video/slides.pdf` — dek presentasi 10 slide 16:9 untuk 17 Desember 2026 mencakup pembagian bicara `A1`–`A4`, visual dataset/kurva loss/UI, dan skenario demo live.
+- `video/link.md` — rundown 5 bab video demo (00:00–07:00) dan tautan dek slide; `URL` dipertahankan `TBD` menunggu rekaman aktual (18–24 Des).
+- `docs/tasks/T-009-video-slide.md`, `docs/handoffs/G4-final-signoff.md`, `docs/PROGRESS.md`, `PROJECT_STATE.yaml`, `CHANGELOG.md` — kriteria yang sudah terpenuhi ditandai `[x]` dan status Gate G4 disetel `READY_FOR_REVIEW` dengan pencatatan jujur atas 3 blocker Tahap 4B (skor 2 penilai `human_eval.csv`, URL video, screenshot Ollama CLI, serta review rekan tim).
+- Verifikasi: `.venv/bin/python -m pytest -q` (dijalankan setelah semua edit final sebelum commit & push).

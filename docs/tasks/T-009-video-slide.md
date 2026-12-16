@@ -2,7 +2,7 @@
 
 - Gate: G4
 - Owner: A4 — Muhammad Rafiq Abdurrasyid (`103012400240`)
-- Status: BELUM
+- Status: SEDANG (slide presentasi 17 Des selesai; menunggu rekaman/URL video 5–8 menit & finalisasi rubrik sebelum 24 Des)
 - Dependency: T-007
 
 ## Tujuan
@@ -36,10 +36,10 @@ Menyiapkan slide presentasi untuk **17 Desember 2026**, merekam video tutorial/d
 
 ## Acceptance criteria
 
-- [ ] Slide presentasi mencakup pembagian bicara 4 anggota dan demo live lokal.
-- [ ] Video demo 5–8 menit dapat diakses dan tautannya tercatat di `video/link.md`.
-- [ ] Seluruh checklist rubrik pada `docs/RENCANA_PROYEK.md` terpenuhi sebelum 24 Desember.
-- [ ] `make check` lulus.
+- [x] Slide presentasi mencakup pembagian bicara 4 anggota dan demo live lokal (`video/slides.md` & `video/slides.pdf`).
+- [ ] Video demo 5–8 menit dapat diakses dan tautannya tercatat di `video/link.md`. *(Rundown 5 bab & pembagian pembicara 4 anggota sudah ditulis di `video/link.md`; URL masih `TBD` menunggu proses rekaman & unggahan pada jendela 18–24 Des).*
+- [ ] Seluruh checklist rubrik pada `docs/RENCANA_PROYEK.md` terpenuhi sebelum 24 Desember. *(Menunggu skor 2 penilai di `reports/human_eval.csv`, screenshot Ollama CLI di `docs/images/`, URL video demo, serta review final tim).*
+- [x] `make check` lulus (`.venv/bin/python -m pytest -q`: `97 passed, 35 skipped`).
 
 ## Perintah
 
@@ -54,6 +54,14 @@ make check
 ## Handoff
 
 - Apa yang berubah:
+  - Menyusun deck presentasi 10 slide (`video/slides.md`) lengkap dengan pembagian bicara untuk seluruh 4 anggota (`A1`–`A4`), bukti metrik & *before/after*, kurva loss, dan alur demo live lokal untuk presentasi 17 Desember 2026.
+  - Mengekspor versi PDF siap tampil 16:9 di `video/slides.pdf`.
+  - Melengkapi `video/link.md` dengan rundown bab video demo (00:00–07:00) dan pembagian pembicara, serta menyiapkan status pra-presentasi pada `docs/handoffs/G4-final-signoff.md`, `docs/PROGRESS.md`, `PROJECT_STATE.yaml`, `CHANGELOG.md`, dan `docs/prompt_logs/A4-rafiq-prompts.md`.
 - Yang belum selesai:
+  - Merekam & mengunggah video demo 5–8 menit lalu mengganti `URL: TBD` di `video/link.md` (18–24 Des).
+  - Menutup sisa item `T-008` (isian 2 penilai `reports/human_eval.csv` dan screenshot Ollama CLI di `docs/images/`) serta review akhir Gate G4 oleh anggota tim lain.
 - Perintah yang sudah dijalankan:
+  - Export `video/slides.pdf` via Chrome headless (`--print-to-pdf`, 10 slide 16:9).
+  - `.venv/bin/python -m pytest -q`.
 - Blocker:
+  - Rekaman video belum dilakukan sehingga tautan video di `video/link.md` masih `TBD`; item `reports/human_eval.csv` dan screenshot Ollama CLI pada `T-008` juga masih menunggu aksi manual/mesin Ollama.
