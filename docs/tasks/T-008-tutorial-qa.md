@@ -2,7 +2,7 @@
 
 - Gate: G4
 - Owner: A4 — Muhammad Rafiq Abdurrasyid (`103012400240`)
-- Status: BELUM
+- Status: SEDANG
 - Dependency: T-007
 
 ## Tujuan
@@ -41,7 +41,7 @@ Melaksanakan *human evaluation* (30–50 sampel MVP), pengujian QA fungsional UI
 - [ ] Human evaluation minimal 30–50 sampel oleh 2 penilai selesai dan ter-rekap di `reports/human_eval.csv`.
 - [ ] Tutorial di `docs/tutorial.md` dapat diikuti dari *fresh clone* dengan perintah & *expected output* nyata.
 - [ ] Seluruh screenshot wajib (dataset, kurva loss, Ollama CLI, UI side-by-side) terpasang di `docs/images/`.
-- [ ] `make check` lulus.
+- [x] `make check` lulus (`.venv/bin/python -m pytest -q`: `97 passed, 35 skipped`).
 
 ## Perintah
 
@@ -55,7 +55,7 @@ make check
 
 ## Handoff
 
-- Apa yang berubah:
-- Yang belum selesai:
-- Perintah yang sudah dijalankan:
-- Blocker:
+- Apa yang berubah: Sign-off Gate G3 (`PASS`) di `docs/handoffs/G3-deploy-to-qa.md` dan pembukaan Gate G4 pada branch `feat/T-008-tutorial-qa`; pembaruan `PROJECT_STATE.yaml`, `docs/PROGRESS.md`, `docs/handoffs/G4-final-signoff.md`, dan `CHANGELOG.md`; penyiapan `.venv` lokal (`pytest`, `PyYAML`, `jsonschema`, `requests`, `streamlit`, `pandas`); pembuatan lembar *human evaluation* 40 sampel *stratified* (seed `42`: 20 `test_indomain`, 10 `test_ood/kampus`, 10 `test_ood/gaming`) di `reports/human_eval.csv` (di-whitelist pada `.gitignore`); penambahan protokol human evaluation 2 penilai skala 1–5 di `docs/evaluation.md`; serta pencatatan log sesi di `docs/prompt_logs/A4-rafiq-prompts.md`.
+- Yang belum selesai: Pengisian dan rekap skor 2 penilai pada `reports/human_eval.csv` (rata-rata & *inter-annotator agreement*), penulisan lengkap `docs/tutorial.md` + ekspor PDF, kelengkapan screenshot wajib di `docs/images/` (dataset, kurva loss, Ollama CLI), pembaruan `README.md`, serta uji fungsional Ollama + Streamlit lokal dengan artefak `.gguf`.
+- Perintah yang sudah dijalankan: `git checkout -b feat/T-008-tutorial-qa`, `python3 -m venv .venv`, `.venv/bin/pip install pytest PyYAML==6.0.3 jsonschema requests streamlit pandas`, sampling *stratified* `reports/human_eval.csv` dari `reports/eval_predictions.csv`, `.venv/bin/python -m pytest -q` (`97 passed, 35 skipped in 4.62s`).
+- Blocker: Mesin lokal ini belum memiliki `ollama` maupun berkas `.gguf` di `models/gguf/`; pengisian `reports/human_eval.csv` menunggu penilaian 2 orang penilai.

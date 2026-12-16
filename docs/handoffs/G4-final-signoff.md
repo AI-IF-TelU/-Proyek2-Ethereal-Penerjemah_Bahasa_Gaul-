@@ -1,9 +1,9 @@
 # Handoff G4 — Final Sign-off
 
-- Tanggal:
-- Owner: A4
+- Tanggal: 2026-12-16
+- Owner: A4 — Muhammad Rafiq Abdurrasyid (`103012400240`)
 - Reviewer:
-- Status: NOT_STARTED
+- Status: IN_PROGRESS (Gate G3 PASS; `T-008` & `T-009` berjalan pada branch `feat/T-008-tutorial-qa`)
 - Gate: G4
 
 ## Artefak

@@ -3,7 +3,7 @@
 - Tanggal: 2026-12-16
 - Owner: A3 — Hafiz Fajar Ramadhan (`103012430027`)
 - Reviewer: A4 — Muhammad Rafiq Abdurrasyid (`103012400240`)
-- Status: READY_FOR_REVIEW (seluruh artefak T-006 & T-007 lengkap; menunggu review/sign-off G3 oleh A4 untuk memulai T-008 & T-009)
+- Status: PASS (diverifikasi & diterima oleh A4 pada 2026-12-16; Gate G4 / T-008 & T-009 dibuka)
 - Gate: G3
 
 ## Artefak
@@ -38,7 +38,7 @@
 
 ## Keputusan
 
-**Menunggu review & sign-off A4 (`READY_FOR_REVIEW`).** Setelah A4 meninjau artefak deployment dan screenshot di atas, ubah `Status` menjadi `PASS` dan buka Gate G4 (`T-008` & `T-009`).
+**PASS (2026-12-16).** Ditinjau dan diterima oleh A4 — Muhammad Rafiq Abdurrasyid (`103012400240`). Seluruh artefak `T-006` & `T-007` (`src/export_gguf.py`, `notebooks/03_colab_export_gguf.ipynb`, `demo/Modelfile.{base,tuned}`, `src/app.py`, `docs/deployment.md`, benchmark RTX 3050 6GB, dan screenshot `docs/images/ui_demo_side_by_side.png`) lengkap dan memenuhi kriteria G3. Gate G4 (`T-008` & `T-009`) resmi dibuka pada branch `feat/T-008-tutorial-qa`.
 
 ## Next owner
 

@@ -1,6 +1,6 @@
 # Progress Proyek BAKUIN — Kelompok Ethereal
 
-Terakhir diperbarui: 2026-12-16 (T-006 & T-007 selesai oleh A3; Gate G3 siap review A4)
+Terakhir diperbarui: 2026-12-16 (Gate G3 PASS ditandatangani A4; Gate G4 / T-008 dibuka pada branch `feat/T-008-tutorial-qa`)
 Metode: Waterfall 4 Tahap Berurutan (A1 → A2 → A3 → A4)
 Tenggat resmi: Presentasi 17 Desember 2026 · Commit final 24 Desember 2026
 Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`) · A3 Hafiz Fajar Ramadhan (`103012430027`) · A4 Muhammad Rafiq Abdurrasyid (`103012400240`)
@@ -12,8 +12,8 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 | G0 Dataset | A1 | SELESAI (`v1.1-mit-clean`) | `data/processed/` (2.359 pasang, 100% MIT) & `docs/handoffs/G0-data-to-ml.md` | A2 (Marthin) | 2026-12-13 |
 | G1 Training v1 | A2 | SELESAI (PASS) | `reports/g1-colab/`, `reports/training_report.md`, handoff G1 | Pengguna: G1 PASS diterima eksplisit | 2026-12-13 |
 | G2 Model final | A2 | SELESAI (PASS) | `reports/evaluation_report.md`, `reports/eval_predictions.csv`, `reports/t005-final/`, `docs/handoffs/G2-model-to-deploy.md` (tautan Drive `merged/`) | A3 (Hafiz) | 2026-12-16 |
-| G3 Deployment | A3 | REVIEW (siap PASS) | `src/export_gguf.py`, `notebooks/03_colab_export_gguf.ipynb`, `demo/Modelfile.*`, `src/app.py`, `docs/deployment.md`, `docs/images/ui_demo_side_by_side.png`, `docs/handoffs/G3-deploy-to-qa.md` | A4 (Rafiq) | 2026-12-16 |
-| G4 QA & docs | A4 | BELUM | - | - | - |
+| G3 Deployment | A3 | SELESAI (PASS) | `src/export_gguf.py`, `notebooks/03_colab_export_gguf.ipynb`, `demo/Modelfile.*`, `src/app.py`, `docs/deployment.md`, `docs/images/ui_demo_side_by_side.png`, `docs/handoffs/G3-deploy-to-qa.md` | A4 (Rafiq) | 2026-12-16 |
+| G4 QA & docs | A4 | SEDANG | `docs/tasks/T-008-tutorial-qa.md`, `docs/tasks/T-009-video-slide.md`, `docs/handoffs/G4-final-signoff.md` | - | 2026-12-16 |
 
 ## Task
 
@@ -26,7 +26,7 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 | T-005 | Evaluasi dan QLoRA v2 | A2 | G2 | SELESAI | `reports/evaluation_report.md`, `reports/eval_predictions.csv`, `reports/t005-final/`, model `merged/` di Drive | - | 2026-12-15 |
 | T-006 | Export GGUF | A3 | G3 | SELESAI | `src/export_gguf.py`, `notebooks/03_colab_export_gguf.ipynb`, `docs/deployment.md`, `models/gguf/` (lokal) | - | 2026-12-16 |
 | T-007 | Ollama dan UI | A3 | G3 | SELESAI | `src/app.py`, `demo/Modelfile.*`, `docs/images/ui_demo_side_by_side.png`, `docs/handoffs/G3-deploy-to-qa.md` | - | 2026-12-16 |
-| T-008 | Tutorial dan QA | A4 | G4 | BELUM | `docs/tutorial.md` | - | - |
+| T-008 | Tutorial dan QA | A4 | G4 | SEDANG | `docs/tutorial.md` | - | 2026-12-16 |
 | T-009 | Video/slide | A4 | G4 | BELUM | `video/link.md` | - | - |
 
 ## Kontribusi & Revisi Dataset G0 (`v1.1-mit-clean`)

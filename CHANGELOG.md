@@ -6,6 +6,9 @@ Semua perubahan penting dicatat di sini. Format mengikuti Keep a Changelog.
 
 ### Changed
 
+- **Gate G3 (`PASS`) ditandatangani A4 & Gate G4 (`T-008`–`T-009`) dibuka (2026-12-16):**
+  - Menandatangani Gate G3 (`PASS`) di `docs/handoffs/G3-deploy-to-qa.md` setelah meninjau artefak `T-006` & `T-007` (`src/export_gguf.py`, `demo/Modelfile.*`, `src/app.py`, `docs/deployment.md`, dan `docs/images/ui_demo_side_by_side.png`).
+  - Memperbarui `PROJECT_STATE.yaml`, `docs/PROGRESS.md`, `docs/tasks/T-008-tutorial-qa.md`, dan `docs/handoffs/G4-final-signoff.md` untuk memulai tahap A4 (`T-008` & `T-009`) pada branch `feat/T-008-tutorial-qa`.
 - **Gate G3 (`T-006` & `T-007`) selesai oleh A3 (2026-12-16):**
   - Menandatangani Gate G2 (`PASS`) di `docs/handoffs/G2-model-to-deploy.md`.
   - Mengimplementasikan `src/export_gguf.py` (verifikasi SHA-256 `merge_manifest.json`, perintah `llama.cpp` `convert_hf_to_gguf.py` + `llama-quantize`, inspeksi ukuran & checksum GGUF), `notebooks/03_colab_export_gguf.ipynb`, dan `tests/test_export_gguf.py`.
