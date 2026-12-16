@@ -91,3 +91,20 @@ Jumlah nol pada tabel error sebelum review berarti belum ada label yang diisi, b
 Gunakan `notebooks/02_colab_evaluate_and_merge.ipynb` per fase, bukan Run all. Repo private memakai upload ZIP source. Evaluasi valid-v1 menghasilkan worksheet terlebih dahulu; review/rationale manusia mendahului v2. Setelah seleksi, test dan merge dijalankan tanpa mengganti pilihan berdasarkan test. Bobot tetap di Drive; ZIP review tidak berisi bobot/checkpoint.
 
 Human evaluation formal dua penilai dan adequacy/fluency/formality 1-5 tetap mengikuti tahap QA A4. Review E1-E8 pada T-005 tidak boleh diklaim sebagai penilaian dua orang jika baru dikerjakan satu penilai.
+
+## Protokol Human Evaluation (T-008 — A4)
+
+Lembar penilaian tersedia di `reports/human_eval.csv` dengan **40 sampel stratified** (seed `42`) dari `reports/eval_predictions.csv`:
+- `20` sampel `test_indomain` (`customer-service`)
+- `10` sampel `test_ood` (`kampus`)
+- `10` sampel `test_ood` (`gaming`)
+
+Setiap baris dinilai independen oleh **2 penilai manusia** (`r1_*` dan `r2_*`) pada skala **1–5** untuk `base_output` dan `tuned_output`:
+
+| Dimensi | Skor 1 | Skor 3 | Skor 5 |
+|---|---|---|---|
+| **Adequacy** (kesesuaian makna) | Makna hilang / berubah total / halusinasi | Sebagian makna tersampaikan, ada detail hilang/bergeser | Makna asli & entitas/angka tersampaikan utuh |
+| **Fluency** (kelancaran & tata bahasa) | Tidak gramatikal / berulang / sulit dipahami | Cukup jelas, masih ada frasa canggung | Kalimat lancar, natural, dan gramatikal |
+| **Formality** (kebakuan) | Masih dominan slang/singkatan | Campuran baku dan kata cakapan | Bahasa Indonesia baku yang natural (tidak kaku) |
+
+Kolom `r1_winner` / `r2_winner` diisi `tuned`, `base`, atau `tie`. Jangan mengubah kolom `id` hingga `tuned_output`. Setelah kedua penilai selesai, rekap nilai rata-rata per model/split serta *inter-annotator agreement* (persentase kesepakatan dan Cohen's kappa pada `winner`).

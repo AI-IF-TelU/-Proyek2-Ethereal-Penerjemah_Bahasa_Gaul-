@@ -1,10 +1,10 @@
 project: bakuin
 workflow: waterfall
 dataset_version: v1.1-mit-clean
-current_gate: G3
+current_gate: G4
 gate_status: review
 owner: A4
-next_task: T-008
+next_task: T-009
 frozen_paths:
   - data/processed/
   - data/processed/train.jsonl
@@ -34,6 +34,10 @@ notes: >
   bukti lengkap di reports/t005-final/). Gate G2 PASS (ditandatangani A3 pada 2026-12-16).
   T-006 & T-007 SELESAI oleh A3 (2026-12-16): GGUF Q4_K_M base & tuned (1,797 GiB) terverifikasi SHA-256,
   Ollama lokal (bakuin-base & bakuin-tuned) + UI Streamlit (src/app.py) + benchmark RTX 3050 6GB (0,27-0,66s, ~72 tok/s)
-  dan screenshot docs/images/ui_demo_side_by_side.png siap ditinjau A4. Gate G3 berstatus review untuk estafet A4 (T-008 & T-009).
+  dan screenshot docs/images/ui_demo_side_by_side.png telah ditinjau A4. Gate G3 PASS (ditandatangani A4 pada 2026-12-16).
+  Tahap 4A (T-008 tutorial/PDF/aset visual/template human eval & T-009 slide presentasi 17 Des) selesai oleh A4
+  pada branch feat/T-008-tutorial-qa. Gate G4 berstatus review (pra-presentasi 17 Des); final PASS menunggu
+  pengisian skor 2 penilai di reports/human_eval.csv, tautan video demo di video/link.md, screenshot Ollama CLI,
+  dan review rekan tim sebelum 24 Desember 2026.
   AI tidak perlu membaca audit_only_paths (docs/prompt_logs/) saat melanjutkan progress.
   Status detail ada di docs/PROGRESS.md.

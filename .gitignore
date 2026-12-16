@@ -47,6 +47,7 @@ reports/*.json
 reports/*.log
 !reports/README.md
 !reports/eval_predictions.csv
+!reports/human_eval.csv
 
 # Secrets
 *.pem

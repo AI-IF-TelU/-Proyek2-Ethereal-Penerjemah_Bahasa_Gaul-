@@ -6,6 +6,13 @@ Semua perubahan penting dicatat di sini. Format mengikuti Keep a Changelog.
 
 ### Changed
 
+- **Tahap 4A (`T-008` & `T-009`) siap presentasi 17 Des & Gate G4 `READY_FOR_REVIEW` (2026-12-16):**
+  - Melengkapi `docs/tutorial.md` beserta ekspor `docs/tutorial.pdf` (12 halaman), memperbarui `README.md`, menambahkan `docs/images/{dataset_stats,loss_v1,loss_v2}.png`, menyiapkan template 40 sampel `reports/human_eval.csv` (whitelist `.gitignore`), serta mendokumentasikan protokol 2 penilai di `docs/evaluation.md`.
+  - Menyusun slide presentasi 10 slide dengan pembagian bicara 4 anggota (`video/slides.md` & `video/slides.pdf` 16:9) serta rundown video demo 5–8 menit di `video/link.md`.
+  - Memperbarui `docs/tasks/T-008-tutorial-qa.md`, `docs/tasks/T-009-video-slide.md`, `docs/handoffs/G4-final-signoff.md` (`READY_FOR_REVIEW` dengan 3 item terbuka untuk jendela 18–24 Des), `docs/PROGRESS.md`, dan `PROJECT_STATE.yaml`.
+- **Gate G3 (`PASS`) ditandatangani A4 & Gate G4 (`T-008`–`T-009`) dibuka (2026-12-16):**
+  - Menandatangani Gate G3 (`PASS`) di `docs/handoffs/G3-deploy-to-qa.md` setelah meninjau artefak `T-006` & `T-007` (`src/export_gguf.py`, `demo/Modelfile.*`, `src/app.py`, `docs/deployment.md`, dan `docs/images/ui_demo_side_by_side.png`).
+  - Memperbarui `PROJECT_STATE.yaml`, `docs/PROGRESS.md`, `docs/tasks/T-008-tutorial-qa.md`, dan `docs/handoffs/G4-final-signoff.md` untuk memulai tahap A4 (`T-008` & `T-009`) pada branch `feat/T-008-tutorial-qa`.
 - **Gate G3 (`T-006` & `T-007`) selesai oleh A3 (2026-12-16):**
   - Menandatangani Gate G2 (`PASS`) di `docs/handoffs/G2-model-to-deploy.md`.
   - Mengimplementasikan `src/export_gguf.py` (verifikasi SHA-256 `merge_manifest.json`, perintah `llama.cpp` `convert_hf_to_gguf.py` + `llama-quantize`, inspeksi ukuran & checksum GGUF), `notebooks/03_colab_export_gguf.ipynb`, dan `tests/test_export_gguf.py`.
