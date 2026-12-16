@@ -1,6 +1,6 @@
 # Progress Proyek BAKUIN — Kelompok Ethereal
 
-Terakhir diperbarui: 2026-12-15 (berdasarkan penyelesaian run Colab `20261214T101316Z` Fase 1–4)
+Terakhir diperbarui: 2026-12-16 (T-006 & T-007 selesai oleh A3; Gate G3 siap review A4)
 Metode: Waterfall 4 Tahap Berurutan (A1 → A2 → A3 → A4)
 Tenggat resmi: Presentasi 17 Desember 2026 · Commit final 24 Desember 2026
 Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`) · A3 Hafiz Fajar Ramadhan (`103012430027`) · A4 Muhammad Rafiq Abdurrasyid (`103012400240`)
@@ -11,8 +11,8 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 |---|---|---|---|---|---|
 | G0 Dataset | A1 | SELESAI (`v1.1-mit-clean`) | `data/processed/` (2.359 pasang, 100% MIT) & `docs/handoffs/G0-data-to-ml.md` | A2 (Marthin) | 2026-12-13 |
 | G1 Training v1 | A2 | SELESAI (PASS) | `reports/g1-colab/`, `reports/training_report.md`, handoff G1 | Pengguna: G1 PASS diterima eksplisit | 2026-12-13 |
-| G2 Model final | A2 | REVIEW (siap PASS) | `reports/evaluation_report.md`, `reports/eval_predictions.csv`, `reports/t005-final/`, `docs/handoffs/G2-model-to-deploy.md` (tautan Drive `merged/`) | A3 (Hafiz) | 2026-12-15 |
-| G3 Deployment | A3 | BELUM | - | - | - |
+| G2 Model final | A2 | SELESAI (PASS) | `reports/evaluation_report.md`, `reports/eval_predictions.csv`, `reports/t005-final/`, `docs/handoffs/G2-model-to-deploy.md` (tautan Drive `merged/`) | A3 (Hafiz) | 2026-12-16 |
+| G3 Deployment | A3 | REVIEW (siap PASS) | `src/export_gguf.py`, `notebooks/03_colab_export_gguf.ipynb`, `demo/Modelfile.*`, `src/app.py`, `docs/deployment.md`, `docs/images/ui_demo_side_by_side.png`, `docs/handoffs/G3-deploy-to-qa.md` | A4 (Rafiq) | 2026-12-16 |
 | G4 QA & docs | A4 | BELUM | - | - | - |
 
 ## Task
@@ -24,8 +24,8 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 | T-003 | Anotasi dan split | A1 | G0 | SELESAI | `data/processed/` (`v1.1-mit-clean`), `data/DATASET_CARD.md`, `docs/handoffs/G0-data-to-ml.md` | - | 2026-12-13 |
 | T-004 | Baseline dan QLoRA v1 | A2 | G1 | SELESAI | Metadata Colab di `reports/g1-colab/`, adapter final di Drive | - | 2026-12-13 |
 | T-005 | Evaluasi dan QLoRA v2 | A2 | G2 | SELESAI | `reports/evaluation_report.md`, `reports/eval_predictions.csv`, `reports/t005-final/`, model `merged/` di Drive | - | 2026-12-15 |
-| T-006 | Export GGUF | A3 | G3 | BELUM | `models/gguf/` | Menunggu review/sign-off G2 | - |
-| T-007 | Ollama dan UI | A3 | G3 | BELUM | `src/app.py` | - | - |
+| T-006 | Export GGUF | A3 | G3 | SELESAI | `src/export_gguf.py`, `notebooks/03_colab_export_gguf.ipynb`, `docs/deployment.md`, `models/gguf/` (lokal) | - | 2026-12-16 |
+| T-007 | Ollama dan UI | A3 | G3 | SELESAI | `src/app.py`, `demo/Modelfile.*`, `docs/images/ui_demo_side_by_side.png`, `docs/handoffs/G3-deploy-to-qa.md` | - | 2026-12-16 |
 | T-008 | Tutorial dan QA | A4 | G4 | BELUM | `docs/tutorial.md` | - | - |
 | T-009 | Video/slide | A4 | G4 | BELUM | `video/link.md` | - | - |
 
@@ -50,7 +50,17 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 - **Fase 3 (Test final terkunci, 442 kalimat di `reports/eval_predictions.csv`):**
   - `test_indomain` (n=342): Tuned v1 `chrF++ 73,39` / `BLEU 51,29` / `BERTScore F1 0,9041` (vs Base `40,86` / `9,41` / `0,7788`; Kamus `64,46` / `34,94` / `0,8354`).
   - `test_ood` (n=100): Tuned v1 `chrF++ 44,25` / `BLEU 19,89` / `BERTScore F1 0,8225` (vs Base `40,63` / `16,00` / `0,7996`; Kamus `39,45` / `14,68` / `0,7578`).
-- **Fase 4 (Merge & reload):** model penuh `bfloat16` tersimpan di Google Drive (tautan pada [handoff G2](handoffs/G2-model-to-deploy.md)), lulus reload nyata (`reloaded_full_model=true`, `generation_matches=true`, `max_abs_logit_difference=0.203125` dengan kalibrasi `atol=0.25` di `src/finalize_model.py`), lengkap dengan `LICENSE` & `NOTICE` Qwen. Arsip bukti tersimpan di `reports/t005-final/` dan laporan final di [evaluation_report.md](../reports/evaluation_report.md). Siap review G2 dan serah terima ke A3 untuk `T-006`.
+- **Fase 4 (Merge & reload):** model penuh `bfloat16` tersimpan di Google Drive (tautan pada [handoff G2](handoffs/G2-model-to-deploy.md)), lulus reload nyata (`reloaded_full_model=true`, `generation_matches=true`, `max_abs_logit_difference=0.203125` dengan kalibrasi `atol=0.25` di `src/finalize_model.py`), lengkap dengan `LICENSE` & `NOTICE` Qwen. Arsip bukti tersimpan di `reports/t005-final/` dan laporan final di [evaluation_report.md](../reports/evaluation_report.md). Gate G2 telah ditinjau & disetujui (`PASS`) oleh A3 pada 2026-12-16.
+
+## Pelaksanaan T-006 & T-007 (Gate G3)
+
+- **T-006 (Konversi & Kuantisasi GGUF `Q4_K_M` via `llama.cpp`):**
+  - Verifikasi 14/14 SHA-256 model `merged/` terhadap `merge_manifest.json` lulus di Google Colab (`notebooks/03_colab_export_gguf.ipynb`, `llama.cpp` commit `08c00f2becc85024ef5cb4d705e402bf9a65b0a0`, intermediate `bf16`).
+  - Kedua berkas GGUF terverifikasi lokal byte-for-byte via `src/export_gguf.py --inspect-gguf`: `bakuin-tuned-q4_k_m.gguf` (`1,797 GiB`, SHA-256 `e96ef223...`) dan `bakuin-base-q4_k_m.gguf` (`1,797 GiB`, SHA-256 `c02a1645...`), lengkap dengan `LICENSE` & `NOTICE` Qwen.
+- **T-007 (Ollama, UI Streamlit & Benchmark):**
+  - `demo/Modelfile.base` & `demo/Modelfile.tuned` diperbaiki (path `../models/gguf/`, newline ChatML `<|im_end|>\n<|im_start|>`, `num_predict 128`, `SYSTEM` sinkron dengan `prompts/system_id.txt`) dan diimpor ke Ollama lokal (`bakuin-base:latest` & `bakuin-tuned:latest`).
+  - Uji CLI `ollama run bakuin-tuned` dan benchmark warm pada RTX 3050 6GB mencatat latensi **0,27–0,66 detik** (~71–73 tok/s) untuk `bakuin-tuned`.
+  - UI Streamlit (`src/app.py`) dilengkapi perbandingan *side-by-side*, contoh cepat, metrik latensi/tok/s, *word-level diff* HTML-escaped, dan normalisasi `OLLAMA_HOST`; screenshot tersimpan di `docs/images/ui_demo_side_by_side.png` dan handoff G3 siap ditinjau A4 di `docs/handoffs/G3-deploy-to-qa.md`.
 
 ## Status
 

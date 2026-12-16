@@ -6,6 +6,12 @@ Semua perubahan penting dicatat di sini. Format mengikuti Keep a Changelog.
 
 ### Changed
 
+- **Gate G3 (`T-006` & `T-007`) selesai oleh A3 (2026-12-16):**
+  - Menandatangani Gate G2 (`PASS`) di `docs/handoffs/G2-model-to-deploy.md`.
+  - Mengimplementasikan `src/export_gguf.py` (verifikasi SHA-256 `merge_manifest.json`, perintah `llama.cpp` `convert_hf_to_gguf.py` + `llama-quantize`, inspeksi ukuran & checksum GGUF), `notebooks/03_colab_export_gguf.ipynb`, dan `tests/test_export_gguf.py`.
+  - Mengekspor dan memverifikasi byte-for-byte `bakuin-tuned-q4_k_m.gguf` (`1,797 GiB`, SHA-256 `e96ef223...`) dan `bakuin-base-q4_k_m.gguf` (`1,797 GiB`, SHA-256 `c02a1645...`) via `llama.cpp` (`08c00f2becc85024ef5cb4d705e402bf9a65b0a0`).
+  - Memperbaiki `demo/Modelfile.base` & `demo/Modelfile.tuned` (path relatif `../models/gguf/`, newline ChatML `<|im_end|>\n<|im_start|>`, `num_predict 128`) serta mengimpor `bakuin-base` & `bakuin-tuned` ke Ollama lokal (`v0.40.22`).
+  - Menyempurnakan `src/app.py` (contoh cepat, perbandingan side-by-side, latensi & tok/s, *word-level diff* HTML-escaped, dan normalisasi `OLLAMA_HOST`), menambahkan `tests/test_app.py`, mencatat benchmark RTX 3050 6GB di `docs/deployment.md`, menyimpan screenshot ke `docs/images/ui_demo_side_by_side.png`, serta menyiapkan `docs/handoffs/G3-deploy-to-qa.md` untuk review A4.
 - **T-005 selesai (run Colab `20261214T101316Z`, Fase 1–4, 2026-12-15):**
   - Menyelesaikan review manusia valid v1 **190/190** (`Samuel Aaron`, rubrik E5 ketat: `OK=50`, `E5=79`, `E7=73`, `E1=55`, `E2=32`, `E4=8`, `E8=3`, `E6=2`, `E3=0`), melatih kandidat QLoRA v2 (`1 epoch`, `LR 1e-4` pada NVIDIA L4 `bfloat16`), serta mengunci seleksi valid pada **`v1`** (`chrF++ 75,85` vs v2 `75,38`; `val_loss 0,4879` vs `0,5150`).
   - Menjalankan evaluasi test final terkunci (442 baris pada `reports/eval_predictions.csv`): `test_indomain` (n=342) Tuned v1 `chrF++ 73,39` / `BLEU 51,29` / `BERTScore F1 0,9041` (vs Base `40,86` / `9,41` / `0,7788`; Kamus `64,46` / `34,94` / `0,8354`) dan `test_ood` (n=100) Tuned v1 `chrF++ 44,25` / `BLEU 19,89` / `BERTScore F1 0,8225` (vs Base `40,63` / `16,00` / `0,7996`; Kamus `39,45` / `14,68` / `0,7578`).
