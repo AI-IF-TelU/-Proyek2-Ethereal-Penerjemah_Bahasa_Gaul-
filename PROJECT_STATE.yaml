@@ -1,10 +1,10 @@
 project: bakuin
 workflow: waterfall
 dataset_version: v1.1-mit-clean
-current_gate: G2
+current_gate: G3
 gate_status: review
-owner: A3
-next_task: T-006
+owner: A4
+next_task: T-008
 frozen_paths:
   - data/processed/
   - data/processed/train.jsonl
@@ -31,6 +31,9 @@ notes: >
   Evaluasi test final terkunci (442 baris di reports/eval_predictions.csv): test_indomain chrF++ 73.39
   (vs base 40.86, kamus 64.46); test_ood chrF++ 44.25 (vs base 40.63, kamus 39.45).
   Model merged penuh (bfloat16) terverifikasi reload di Google Drive (tautan di docs/handoffs/G2-model-to-deploy.md;
-  bukti lengkap di reports/t005-final/). Gate G2 berstatus review dan siap disetujui untuk estafet A3 (T-006).
+  bukti lengkap di reports/t005-final/). Gate G2 PASS (ditandatangani A3 pada 2026-12-16).
+  T-006 & T-007 SELESAI oleh A3 (2026-12-16): GGUF Q4_K_M base & tuned (1,797 GiB) terverifikasi SHA-256,
+  Ollama lokal (bakuin-base & bakuin-tuned) + UI Streamlit (src/app.py) + benchmark RTX 3050 6GB (0,27-0,66s, ~72 tok/s)
+  dan screenshot docs/images/ui_demo_side_by_side.png siap ditinjau A4. Gate G3 berstatus review untuk estafet A4 (T-008 & T-009).
   AI tidak perlu membaca audit_only_paths (docs/prompt_logs/) saat melanjutkan progress.
   Status detail ada di docs/PROGRESS.md.
