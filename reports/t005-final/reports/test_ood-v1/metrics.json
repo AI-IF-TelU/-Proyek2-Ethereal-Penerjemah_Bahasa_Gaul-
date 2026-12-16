@@ -1,0 +1,90 @@
+{
+  "split": "test_ood",
+  "count": 100,
+  "methods": {
+    "dictionary": {
+      "bleu": 14.683044420725125,
+      "chrf_pp": 39.4531798213753,
+      "exact_match": 0.0,
+      "bertscore_precision": 0.7611321806907654,
+      "bertscore_recall": 0.7547017931938171,
+      "bertscore_f1": 0.757789134979248
+    },
+    "base": {
+      "bleu": 15.998889451628765,
+      "chrf_pp": 40.62670395434655,
+      "exact_match": 0.0,
+      "bertscore_precision": 0.8017474412918091,
+      "bertscore_recall": 0.7982004284858704,
+      "bertscore_f1": 0.7995560169219971
+    },
+    "tuned": {
+      "bleu": 19.89211690814793,
+      "chrf_pp": 44.254527408177125,
+      "exact_match": 0.0,
+      "bertscore_precision": 0.8311651349067688,
+      "bertscore_recall": 0.8142758011817932,
+      "bertscore_f1": 0.8224718570709229
+    }
+  },
+  "domains": {
+    "gaming": {
+      "count": 50,
+      "methods": {
+        "dictionary": {
+          "bleu": 8.584231244238046,
+          "chrf_pp": 28.88062720313353,
+          "exact_match": 0.0,
+          "bertscore_precision": 0.7204937934875488,
+          "bertscore_recall": 0.7135584354400635,
+          "bertscore_f1": 0.7168806195259094
+        },
+        "base": {
+          "bleu": 12.264784916416735,
+          "chrf_pp": 32.77069546515386,
+          "exact_match": 0.0,
+          "bertscore_precision": 0.7746491432189941,
+          "bertscore_recall": 0.7642373442649841,
+          "bertscore_f1": 0.7692065238952637
+        },
+        "tuned": {
+          "bleu": 11.622884410210148,
+          "chrf_pp": 33.76275604716146,
+          "exact_match": 0.0,
+          "bertscore_precision": 0.796216607093811,
+          "bertscore_recall": 0.7733669281005859,
+          "bertscore_f1": 0.7844297289848328
+        }
+      }
+    },
+    "kampus": {
+      "count": 50,
+      "methods": {
+        "dictionary": {
+          "bleu": 20.689616230839622,
+          "chrf_pp": 49.95376911503345,
+          "exact_match": 0.0,
+          "bertscore_precision": 0.8017706871032715,
+          "bertscore_recall": 0.795845091342926,
+          "bertscore_f1": 0.7986975312232971
+        },
+        "base": {
+          "bleu": 19.08074618491799,
+          "chrf_pp": 48.24838765105731,
+          "exact_match": 0.0,
+          "bertscore_precision": 0.8288456797599792,
+          "bertscore_recall": 0.832163393497467,
+          "bertscore_f1": 0.8299055695533752
+        },
+        "tuned": {
+          "bleu": 27.731168390176116,
+          "chrf_pp": 54.70771508002176,
+          "exact_match": 0.0,
+          "bertscore_precision": 0.8661137223243713,
+          "bertscore_recall": 0.8551846146583557,
+          "bertscore_f1": 0.8605140447616577
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "reviewer": "Samuel Aaron",
+  "rationale": "Hasil review manusia pada 190 sampel valid v1 menunjukkan 50 OK dan kategori error terbanyak E5 (79), E7 (73), E1 (55), E2 (32), E4 (8), E8 (3, termasuk pengulangan pada slang-001814), dan E6 (2). Tingginya E5 (rubrik ketat untuk istilah asing CS seperti dm/login/cashback) sebagian besar berasal dari distribusi data latih STIF yang frozen sehingga tidak ditargetkan hilang lewat tuning hyperparameter. Namun pada kurva training v1 (3 epoch, LR 2e-4), validation loss terbaik dicapai di step 200/648 (epoch 0.93, eval_loss 0.4879) lalu meningkat/overfit hingga 0.5699 di epoch 3. Oleh karena itu kandidat v2 diuji dengan 1 epoch dan LR lebih rendah (1e-4) untuk menjaga generalisasi serta menekan kesalahan E2/E7/E8 tanpa overfit; seleksi tetap mengacu pada chrF++ valid sehingga v1 tetap dapat menang bila lebih unggul.",
+  "annotations_sha256": "36208938cb64051a9da99f241d968409d5e7ebe16f737ea2715d4621934def6e",
+  "candidate": {
+    "num_train_epochs": 1,
+    "learning_rate": 0.0001
+  }
+}

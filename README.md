@@ -2,9 +2,9 @@
 
 **Penerjemah Bahasa Gaul ke Bahasa Indonesia Baku — oleh Kelompok Ethereal**
 
-BAKUIN adalah proyek fine-tuning Local LLM oleh **Kelompok Ethereal** untuk mengubah kalimat bahasa Indonesia informal/slang menjadi bahasa Indonesia baku yang tetap mempertahankan makna. Model utama yang direncanakan adalah **Qwen2.5-3B-Instruct** dengan **QLoRA** (dilatih di **Google Colab** melalui `notebooks/01_colab_finetune_and_export.ipynb`), lalu diekspor ke **GGUF** dan dijalankan **100% lokal** melalui **Ollama** + **Streamlit**.
+BAKUIN adalah proyek fine-tuning Local LLM oleh **Kelompok Ethereal** untuk mengubah kalimat bahasa Indonesia informal/slang menjadi bahasa Indonesia baku yang tetap mempertahankan makna. Model utama adalah **Qwen2.5-3B-Instruct** dengan **QLoRA** (dilatih dan dievaluasi di **Google Colab** melalui `notebooks/01_colab_finetune_and_export.ipynb` dan `notebooks/02_colab_evaluate_and_merge.ipynb`), lalu diekspor ke **GGUF** dan dijalankan **100% lokal** melalui **Ollama** + **Streamlit**.
 
-> Status: dataset frozen **`v1.1-mit-clean`** tersedia. Implementasi dan notebook **T-004** telah diverifikasi lokal; baseline kamus sudah dijalankan, sedangkan baseline Qwen 3B dan training final menunggu runtime Colab terautentikasi. Lihat [`docs/PROGRESS.md`](docs/PROGRESS.md) dan [`reports/training_report.md`](reports/training_report.md).
+> Status: dataset frozen **`v1.1-mit-clean`**; **G1 PASS** dan **T-005 SELESAI** pada run Colab `20261214T101316Z` (Fase 1–4: review valid 190/190, `v1` terpilih & dikunci, evaluasi test in-domain/OOD 442 baris, serta merge/reload `bfloat16` terverifikasi di Google Drive). **Gate G2 berstatus `REVIEW` (siap PASS)** menunggu konfirmasi terima A3 untuk memulai **T-006 (Export GGUF)**. Lihat [`PROJECT_STATE.yaml`](PROJECT_STATE.yaml), [`docs/PROGRESS.md`](docs/PROGRESS.md), [`reports/evaluation_report.md`](reports/evaluation_report.md), serta [`docs/handoffs/G2-model-to-deploy.md`](docs/handoffs/G2-model-to-deploy.md).
 
 ## Quickstart
 
@@ -53,7 +53,7 @@ bakuin/
 
 ## Dataset
 
-Rencana sumber data:
+Sumber yang pernah ditinjau (tidak semuanya digunakan pada dataset final `v1.1-mit-clean`):
 
 - [STIF-Indonesia](https://github.com/haryoa/stif-indonesia) — MIT, parallel informal-formal domain customer service.
 - [IndoCollex](https://github.com/haryoa/indo-collex) — MIT, lexicon dan pasangan transformasi.
@@ -75,6 +75,13 @@ python src/run_baselines.py --config configs/qlora_qwen3b.yaml --method dictiona
 
 Dependensi training terkunci berada di `configs/requirements-training.txt` dan direferensikan oleh `requirements.txt`. Dataset MIT tidak mengubah lisensi Qwen 3B: model memakai [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/aa8e72537993ba99e69dfaafa59ed015b17504d1/LICENSE) untuk riset/evaluasi nonkomersial.
 
+### Menjalankan T-005 setelah G1 PASS
+
+Gunakan [`notebooks/02_colab_evaluate_and_merge.ipynb`](notebooks/02_colab_evaluate_and_merge.ipynb), bukan menjalankan ulang training v1. Repo private memakai ZIP sumber T-005; petunjuk packaging dan fase ada di [`notebooks/README.md`](notebooks/README.md).
+
+Jalankan setup dan **Fase 1 (valid-v1)** terlebih dahulu, kemudian tinjau `error_analysis.csv` berdasarkan [taksonomi E1-E8](docs/evaluation.md). Notebook meminta review serta rationale manusia sebelum v2, memilih model hanya dari valid, mengunci selection sebelum test, lalu merge/reload model penuh. Jangan Run all atau memakai test untuk tuning. Bobot tetap di Drive; model merged baru diserahkan ke A3 setelah G2 diterima.
+
+Seluruh **Fase 1–4 T-005 telah selesai** pada run Colab `20261214T101316Z`: arsip Fase 1 asli dipertahankan utuh di [`reports/t005-valid-v1-review/`](reports/t005-valid-v1-review/), arsip lengkap 43 berkas audit Fase 1–4 tersedia di [`reports/t005-final/`](reports/t005-final/), prediksi test gabungan 442 baris di [`reports/eval_predictions.csv`](reports/eval_predictions.csv), dan laporan kanonik di [`reports/evaluation_report.md`](reports/evaluation_report.md). Model terpilih `v1` telah di-merge (`bfloat16`) dan lulus verifikasi reload di Google Drive. **Gate G2 saat ini berstatus `REVIEW` (menunggu sign-off A3 sebelum `T-006`)**; panduan estafet lengkap untuk A3 ada di [handoff G2](docs/handoffs/G2-model-to-deploy.md).
 
 ## Tim — Kelompok Ethereal
 

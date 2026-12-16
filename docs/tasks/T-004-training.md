@@ -2,7 +2,7 @@
 
 - Gate: G1
 - Owner: A2 — Marthin M. Tambunan (`103012580055`)
-- Status: BLOCKED (sesi Colab terautentikasi/GPU untuk run final belum tersedia)
+- Status: SELESAI (G1 PASS diterima pengguna)
 - Dependency: T-003
 
 ## Tujuan
@@ -50,9 +50,9 @@ Melatih model QLoRA v1 di Google Colab (`notebooks/01_colab_finetune_and_export.
 
 ## Acceptance criteria
 
-- [ ] Loss menurun logis.
+- [x] Loss menurun logis.
 - [x] Config dan hyperparameter tercatat.
-- [ ] Baseline base dan kamus tersedia.
+- [x] Baseline base dan kamus tersedia.
 - [x] Pemeriksaan proyek ekuivalen `make check`: `.venv/Scripts/python.exe -m pytest -q` menghasilkan **61 passed**.
 
 ## Perintah
@@ -65,9 +65,9 @@ make check
 ## Handoff
 
 - Apa yang berubah: training scaffold diganti causal SFT QLoRA nyata dengan masking jawaban asisten, dynamic padding, penyimpanan adapter/tokenizer, checkpoint terbaik menurut valid loss, log/kurva/manifest/laporan, serta resume. Baseline kamus/model base memakai valid, prompt zero-shot identik, dan greedy tanpa mewarisi sampling checkpoint. Notebook Colab menyimpan artefak di Drive; entrypoint Makefile/PowerShell diselaraskan.
-- Yang belum selesai: baseline Qwen 3B dan training final QLoRA di Colab, peninjauan trajectory loss serta hasil baseline, dan persetujuan G1. Tidak ada adapter final atau metrik Qwen 3B yang diklaim. T-005 tidak dieksekusi.
-- Perintah yang sudah dijalankan: production `--dry-run` (1.727 train/190 valid, SHA-256 sesuai), baseline `--method dictionary` (190 valid), preflight tokenizer produksi seluruh train/valid, smoke enam langkah LoRA CPU pada model kecil nyata beserta adapter reload/inference, dan `pytest -q` (**61 passed**). Notebook: nbformat valid, 11 sel kode terparse; belum dieksekusi di Colab. Regresi checksum publikasi mereproduksi kegagalan CRLF sebelum perbaikan dan lulus dengan JSON LF eksplisit. Rincian/metrik aktual ada di `reports/training_report.md`.
-- Blocker: sesi Google Colab yang dapat diakses belum login dan relay browser pengguna tidak tersedia. Aktifkan runtime GPU, unggah notebook dan ZIP sumber dari checkout `feat/T-004-training` sesuai `notebooks/README.md`, berikan izin mount Drive, lalu jalankan sel berurutan. Default upload dipilih karena repo private. GPU laptop terdeteksi 4 GB; tidak menggantikan run final Colab.
+- Yang belum selesai: pekerjaan berikutnya adalah T-005, bukan pengulangan T-004. Pengguna menerima G1 PASS setelah meninjau hasil training dan penjelasan loss.
+- Perintah/hasil yang sudah dijalankan: run Colab memakai Qwen 3B revisi pinned, L4 CUDA/bfloat16, NF4, 3 epoch/648 langkah; valid loss 1,712338686 menjadi 0,4878922403 pada checkpoint-200. Kedua baseline mempunyai 190 prediksi valid. Metadata diimpor ke `reports/g1-colab/`; hash train/valid/prompt sesuai. SHA-256 adapter final sama dengan bobot checkpoint-200 di ZIP Drive. Verifikasi kode T-004 sebelumnya: **61 passed**.
+- Blocker: tidak ada untuk kelulusan G1. Adapter/model tetap di Drive/arsip lokal dan tidak di-commit. Runtime Colab tetap diperlukan untuk tahap GPU T-005.
 
 ## Catatan lingkungan Google Colab
 

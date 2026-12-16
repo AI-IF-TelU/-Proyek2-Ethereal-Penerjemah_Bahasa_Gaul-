@@ -1,0 +1,15 @@
+{
+  "source_archive_sha256": "1c56e0f7445f55a2c70bc6498ebb9abec3408c5939066796ce407949db25226f",
+  "source_files": {
+    "src/evaluate.py": "20eac1e5f74b4d2c923d349cb10827e0ec5753d51343014f6c4c1e9b44f6c9a3",
+    "src/finalize_model.py": "7244d66a827d83cd511ccbfb84cf32792a002e3ae7823dd800aac7bf3e7b90e0",
+    "src/train_qlora.py": "e2ce055547a9edb420313fe2f975eaa158d179a47b71624bd6f8abd111923eda",
+    "src/baseline_dictionary.py": "183caec1e0210f8269db782e85cdb33baae6247c905a9864b5dddb9f315f7d29",
+    "configs/qlora_qwen3b.yaml": "d8f6e17fcee3a3b0f6a411a8f5182c7e5268a959960a03fc48fda59af8fa0b49",
+    "configs/requirements-training.txt": "de6817a3d13d0958814bb328ebbf04c1f4fef0077285edcf7a531df25928e7d4"
+  },
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4"
+}

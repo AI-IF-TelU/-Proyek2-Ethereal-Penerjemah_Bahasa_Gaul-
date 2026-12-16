@@ -1,0 +1,163 @@
+{
+  "dataset_version": "v1.1-mit-clean",
+  "files": {
+    "train": {
+      "path": "data/processed/train.jsonl",
+      "sha256": "262d4d5758682d6fc2ee2756449d5222be7211fe83a0419eefcf0bbccc5386ec"
+    },
+    "valid": {
+      "path": "data/processed/valid.jsonl",
+      "sha256": "222c5052ab68910c06b4ba754908a3a98d784d724d86eee8b51ad06a09f3faca"
+    }
+  },
+  "system_prompt": {
+    "path": "prompts/system_id.txt",
+    "sha256": "9f69045755a98f0c3e51bafef858bcaf705a3a521e182ac5cec59c7136c447c2"
+  },
+  "seed": 42,
+  "model_name_or_path": "Qwen/Qwen2.5-3B-Instruct",
+  "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.3",
+    "peft": "0.18.0",
+    "accelerate": "1.12.0",
+    "bitsandbytes": "0.48.2",
+    "tokenizers": "0.22.1",
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.7"
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "requested_device": "auto"
+  },
+  "task": "T-004",
+  "method": "base",
+  "split": "valid",
+  "num_examples": 190,
+  "started_at_utc": "2026-12-13T13:06:33.236817+00:00",
+  "finished_at_utc": "2026-12-13T13:16:51.995900+00:00",
+  "elapsed_seconds": 618.7590935640001,
+  "source_revision": null,
+  "source_sha256": {
+    "run_baselines.py": "70c28f45517ae8687cee97f415f7fb0e1bcd761fa4caeb258c1f9e5d0ef789f9",
+    "train_qlora.py": "e2ce055547a9edb420313fe2f975eaa158d179a47b71624bd6f8abd111923eda",
+    "baseline_dictionary.py": "183caec1e0210f8269db782e85cdb33baae6247c905a9864b5dddb9f315f7d29"
+  },
+  "config_file": {
+    "path": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/qlora_runtime.yaml",
+    "sha256": "8c0fe3111970506d60766b14fc414dc1aeacdac35276eb8ba665652a2e70b649"
+  },
+  "config": {
+    "dataset_version": "v1.1-mit-clean",
+    "model_name_or_path": "Qwen/Qwen2.5-3B-Instruct",
+    "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "runtime": {
+      "device": "auto"
+    },
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_compute_dtype": "auto",
+      "bnb_4bit_use_double_quant": true
+    },
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "training": {
+      "seed": 42,
+      "learning_rate": 0.0002,
+      "num_train_epochs": 3,
+      "per_device_train_batch_size": 1,
+      "per_device_eval_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "max_seq_length": 512,
+      "gradient_checkpointing": true,
+      "warmup_ratio": 0.03,
+      "lr_scheduler_type": "cosine",
+      "logging_steps": 10,
+      "eval_strategy": "steps",
+      "eval_steps": 50,
+      "save_strategy": "steps",
+      "save_steps": 50,
+      "save_total_limit": 2,
+      "load_best_model_at_end": true,
+      "max_steps": -1,
+      "optim": "adamw_torch"
+    },
+    "data": {
+      "train_file": "data/processed/train.jsonl",
+      "valid_file": "data/processed/valid.jsonl",
+      "test_indomain_file": "data/processed/test_indomain.jsonl",
+      "test_ood_file": "data/processed/test_ood.jsonl",
+      "lexicon_file": "data/lexicon/combined_slang.json",
+      "sha256": {
+        "train": "262d4d5758682d6fc2ee2756449d5222be7211fe83a0419eefcf0bbccc5386ec",
+        "valid": "222c5052ab68910c06b4ba754908a3a98d784d724d86eee8b51ad06a09f3faca"
+      }
+    },
+    "prompts": {
+      "system_file": "prompts/system_id.txt"
+    },
+    "generation": {
+      "max_new_tokens": 128
+    },
+    "output": {
+      "adapter_dir": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/models/adapter",
+      "run_dir": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/models/t004",
+      "baseline_dir": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/reports/baselines/t004",
+      "training_report": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/reports/training_report.md",
+      "merged_dir": "models/merged",
+      "gguf_dir": "models/gguf"
+    }
+  },
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "package_versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.3",
+    "tokenizers": "0.22.1",
+    "peft": "0.18.0",
+    "accelerate": "1.12.0",
+    "bitsandbytes": "0.48.2",
+    "safetensors": "0.7.0",
+    "PyYAML": "6.0.3",
+    "sacrebleu": "2.5.1"
+  },
+  "method_details": {
+    "model_loaded": true,
+    "adapter_loaded": false,
+    "prompt_format": "system+user, zero-shot",
+    "generation": {
+      "max_new_tokens": 128,
+      "do_sample": false
+    },
+    "model_class": "Qwen2ForCausalLM",
+    "device": "cuda:0",
+    "dtype": "torch.bfloat16",
+    "model_resolved_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "tokenizer_resolved_revision": null
+  },
+  "artifacts": {
+    "predictions": {
+      "path": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/reports/baselines/t004/base/predictions.jsonl",
+      "sha256": "ec471dc9b27f12e88aea155826ab5cc8c43c4b3e3add0e1a244521c7f8dbcadf"
+    },
+    "metrics": {
+      "path": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/reports/baselines/t004/base/metrics.json",
+      "sha256": "5b84b2cf9c238b1c888e99d1235f377750d06165f44f19e222e3c6906419aee6"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "dataset_version": "v1.1-mit-clean",
+  "split": "valid",
+  "count": 190,
+  "evaluation_file": {
+    "path": "data/processed/valid.jsonl",
+    "sha256": "222c5052ab68910c06b4ba754908a3a98d784d724d86eee8b51ad06a09f3faca"
+  },
+  "system_prompt": {
+    "path": "prompts/system_id.txt",
+    "sha256": "9f69045755a98f0c3e51bafef858bcaf705a3a521e182ac5cec59c7136c447c2"
+  },
+  "lexicon": {
+    "path": "data/lexicon/combined_slang.json",
+    "sha256": "4b4cc8643321446f56bb6f83e9672e78b3ab636e1b183230fef2c4f9830a5105"
+  },
+  "model_name_or_path": "Qwen/Qwen2.5-3B-Instruct",
+  "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "model_execution": {
+    "resolved_revision": null
+  },
+  "adapter_dir": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/models/adapter",
+  "adapter": {
+    "configuration": {
+      "path": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/models/adapter/adapter_config.json",
+      "sha256": "89d92cf480291511ca996784f4eeea7086bf9f0e21979645652558151d990b83"
+    },
+    "weights": [
+      {
+        "path": "/content/drive/MyDrive/BAKUIN/T-004/qwen3b-v1-20261213T130628Z/models/adapter/adapter_model.safetensors",
+        "sha256": "86f6c744e249905b80d433fe29acee37103a55598d0a357b8a01bdb50f7be4b5"
+      }
+    ],
+    "base_model_name_or_path": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": null
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 128,
+    "prompt_mode": "zero-shot",
+    "seed": 42
+  },
+  "runtime": {
+    "device": "auto"
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_compute_dtype": "auto",
+    "bnb_4bit_use_double_quant": true
+  },
+  "prediction_origin": "imported",
+  "imported_predictions": {
+    "path": "/content/drive/MyDrive/BAKUIN/T-005/20261214T101316Z/reports/valid-v1/predictions.csv",
+    "sha256": "8490f8d914d8cd5a1c8281f6a8ca85e5bd8f454c3ff53fc6f3184457b82f10bb"
+  },
+  "annotations": {
+    "path": "/content/drive/MyDrive/BAKUIN/T-005/20261214T101316Z/review/valid-v1-annotations.csv",
+    "sha256": "36208938cb64051a9da99f241d968409d5e7ebe16f737ea2715d4621934def6e"
+  },
+  "human_review": {
+    "reviewed": 190,
+    "pending": 0,
+    "taxonomy_counts": {
+      "E1": 55,
+      "E2": 32,
+      "E3": 0,
+      "E4": 8,
+      "E5": 79,
+      "E6": 2,
+      "E7": 73,
+      "E8": 3,
+      "OK": 50
+    }
+  },
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.3",
+    "peft": "0.18.0",
+    "sacrebleu": "2.5.1",
+    "bert-score": "0.3.13",
+    "tokenizers": "0.22.1",
+    "PyYAML": "6.0.3"
+  },
+  "metric_definitions": {
+    "bleu": "sacrebleu corpus BLEU, tokenize=13a, case-sensitive, smooth_method=exp, effective_order=False; 0–100",
+    "chrf_pp": "sacrebleu corpus CHRF, char_order=6, word_order=2, beta=2, whitespace=False; 0–100",
+    "exact_match": "case-sensitive literal prediction == reference, fraction",
+    "bertscore": {
+      "model_name_or_path": "bert-base-multilingual-cased",
+      "num_layers": 9,
+      "batch_size": 8,
+      "device": "cpu",
+      "lang": "id",
+      "idf": false,
+      "rescale_with_baseline": false,
+      "hash": "bert-base-multilingual-cased_L9_no-idf_version=0.3.12(hug_trans=4.57.3)",
+      "resolved_revision": "3f076fdb1ab68d5b2880cb87a0886f315b8146f8"
+    }
+  },
+  "adapter_hashes": {
+    "adapter_config.json": "89d92cf480291511ca996784f4eeea7086bf9f0e21979645652558151d990b83",
+    "adapter_model.safetensors": "86f6c744e249905b80d433fe29acee37103a55598d0a357b8a01bdb50f7be4b5"
+  },
+  "artifacts": {
+    "predictions.csv": {
+      "path": "/content/drive/MyDrive/BAKUIN/T-005/20261214T101316Z/reports/valid-v1-reviewed/predictions.csv",
+      "sha256": "5656a902411176e2cc3c81b08532bca05958e4d65fa85892f14de462d3919f5b"
+    },
+    "metrics.json": {
+      "path": "/content/drive/MyDrive/BAKUIN/T-005/20261214T101316Z/reports/valid-v1-reviewed/metrics.json",
+      "sha256": "d5192b6ba672604dcbc5a4092e8c69394ebc736e644667f6adbd671f04bec455"
+    },
+    "error_analysis.csv": {
+      "path": "/content/drive/MyDrive/BAKUIN/T-005/20261214T101316Z/reports/valid-v1-reviewed/error_analysis.csv",
+      "sha256": "f6a4f7525a07aaed9963a5f224ab0326765e1bde02492889cd16ab7e1e7af961"
+    }
+  }
+}

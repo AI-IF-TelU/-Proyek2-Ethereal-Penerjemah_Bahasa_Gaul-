@@ -68,3 +68,14 @@ output:
   training_report: reports/training_report.md
   merged_dir: models/merged
   gguf_dir: models/gguf
+
+evaluation:
+  bertscore_model: bert-base-multilingual-cased
+  bertscore_num_layers: 9
+  bertscore_batch_size: 8
+  bertscore_device: cpu
+  model_license_file: configs/QWEN_RESEARCH_LICENSE.txt
+  sha256:
+    valid: 222c5052ab68910c06b4ba754908a3a98d784d724d86eee8b51ad06a09f3faca
+    test_indomain: 856761a0506a129a401947abe1e9599c654fece9bf469cf3bd0a90ed17cbb294
+    test_ood: d015e765869a0ded2216da8d2ff8e5eebe8308d9af0843457dff444f8ffdb65a

@@ -1,0 +1,61 @@
+{
+  "split": "valid",
+  "count": 190,
+  "methods": {
+    "dictionary": {
+      "bleu": 34.28294648991474,
+      "chrf_pp": 65.3537192015574,
+      "exact_match": 0.0,
+      "bertscore_precision": 0.8383763432502747,
+      "bertscore_recall": 0.8384397029876709,
+      "bertscore_f1": 0.838279664516449
+    },
+    "base": {
+      "bleu": 10.78052379676373,
+      "chrf_pp": 42.9342848531953,
+      "exact_match": 0.0,
+      "bertscore_precision": 0.782237708568573,
+      "bertscore_recall": 0.7934181690216064,
+      "bertscore_f1": 0.7874208092689514
+    },
+    "tuned": {
+      "bleu": 53.418940535437024,
+      "chrf_pp": 75.84878935309835,
+      "exact_match": 0.08947368421052632,
+      "bertscore_precision": 0.9206469655036926,
+      "bertscore_recall": 0.9186823964118958,
+      "bertscore_f1": 0.9195519685745239
+    }
+  },
+  "domains": {
+    "customer-service": {
+      "count": 190,
+      "methods": {
+        "dictionary": {
+          "bleu": 34.28294648991474,
+          "chrf_pp": 65.3537192015574,
+          "exact_match": 0.0,
+          "bertscore_precision": 0.8383763432502747,
+          "bertscore_recall": 0.8384397029876709,
+          "bertscore_f1": 0.838279664516449
+        },
+        "base": {
+          "bleu": 10.78052379676373,
+          "chrf_pp": 42.9342848531953,
+          "exact_match": 0.0,
+          "bertscore_precision": 0.782237708568573,
+          "bertscore_recall": 0.7934181690216064,
+          "bertscore_f1": 0.7874208092689514
+        },
+        "tuned": {
+          "bleu": 53.418940535437024,
+          "chrf_pp": 75.84878935309835,
+          "exact_match": 0.08947368421052632,
+          "bertscore_precision": 0.9206469655036926,
+          "bertscore_recall": 0.9186823964118958,
+          "bertscore_f1": 0.9195519685745239
+        }
+      }
+    }
+  }
+}
