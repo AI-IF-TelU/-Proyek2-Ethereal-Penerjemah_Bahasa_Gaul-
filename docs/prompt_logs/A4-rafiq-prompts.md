@@ -28,3 +28,24 @@
 - `reports/human_eval.csv`, `docs/evaluation.md`, `.gitignore` — lembar *human evaluation* 40 sampel *stratified* (20 `test_indomain`, 10 `test_ood/kampus`, 10 `test_ood/gaming`, seed `42`) beserta rubrik skala 1–5 untuk 2 penilai disiapkan.
 - `docs/prompt_logs/A4-rafiq-prompts.md` — log sesi 1 dicatat.
 - Verifikasi: `.venv/bin/python -m pytest -q` → `97 passed, 35 skipped in 4.62s` (`35 skipped` adalah tes opsional yang memerlukan `torch`/`transformers`/`peft`/`tokenizers`/`sacrebleu`).
+
+---
+
+## Sesi 2 — 2026-12-16
+
+- **Tanggal sesi:** 2026-12-16
+- **Nama anggota:** A4 — Muhammad Rafiq Abdurrasyid (`103012400240`)
+- **Target modul:** `docs/tutorial.md`, `docs/tutorial.pdf`, `docs/images/`, `README.md`, `docs/tasks/T-008-tutorial-qa.md`
+- **Alasan prompt:** Melengkapi acceptance criteria dan isi dokumentasi `T-008` yang masih kosong sebelum berlanjut ke `T-009`, serta menjaga konsistensi pencatatan prompt log.
+- **Task / Gate:** T-008 (Gate G4)
+- **Tool & Model AI:** Antigravity — Gemini 4 Hydrogen (High)
+
+### Prompt Inti yang Digunakan
+1. `sebelum lanjut ke T9, isi dan lengkapi log task T8 docs/tasks/T-008-tutorial-qa.md , kemudian commit dan push progres.`
+2. `lengkapi acceptance criteria dan tugas yang masih kosong di task log T8 docs/tasks/T-008-tutorial-qa.md. biasakan selalu update prompt log di setiap langkah pengerjaan. docs/prompt_logs/A4-rafiq-prompts.md`
+
+### Ringkasan Hasil & File Berubah
+- `docs/images/loss_v1.png`, `docs/images/loss_v2.png`, `docs/images/dataset_stats.png` — salinan kurva loss v1/v2 dan grafik ringkasan dataset/evaluasi ditambahkan ke `docs/images/`.
+- `docs/tutorial.md`, `docs/tutorial.pdf`, `README.md` — tutorial lengkap dari *fresh clone* hingga deployment lokal ditulis beserta output CLI terverifikasi, tabel *before/after*, dan troubleshooting; diekspor menjadi `docs/tutorial.pdf`; ringkasan status di `README.md` diperbarui.
+- `docs/tasks/T-008-tutorial-qa.md`, `docs/prompt_logs/A4-rafiq-prompts.md` — acceptance criteria tutorial & `make check` ditandai selesai, sisa item yang butuh input manusia/mesin Ollama (`human_eval.csv` 2 penilai & screenshot Ollama CLI) dicatat jujur, dan log sesi 2 ditambahkan.
+- Verifikasi: `.venv/bin/python -m pytest -q` (dijalankan setelah edit final sebelum commit & push).

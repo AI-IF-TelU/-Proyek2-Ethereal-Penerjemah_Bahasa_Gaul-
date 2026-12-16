@@ -4,7 +4,7 @@
 
 BAKUIN adalah proyek fine-tuning Local LLM oleh **Kelompok Ethereal** untuk mengubah kalimat bahasa Indonesia informal/slang menjadi bahasa Indonesia baku yang tetap mempertahankan makna. Model utama adalah **Qwen2.5-3B-Instruct** dengan **QLoRA** (dilatih dan dievaluasi di **Google Colab** melalui `notebooks/01_colab_finetune_and_export.ipynb` dan `notebooks/02_colab_evaluate_and_merge.ipynb`), lalu diekspor ke **GGUF** dan dijalankan **100% lokal** melalui **Ollama** + **Streamlit**.
 
-> Status: dataset frozen **`v1.1-mit-clean`**; **G1 PASS** dan **T-005 SELESAI** pada run Colab `20261214T101316Z` (Fase 1–4: review valid 190/190, `v1` terpilih & dikunci, evaluasi test in-domain/OOD 442 baris, serta merge/reload `bfloat16` terverifikasi di Google Drive). **Gate G2 berstatus `REVIEW` (siap PASS)** menunggu konfirmasi terima A3 untuk memulai **T-006 (Export GGUF)**. Lihat [`PROJECT_STATE.yaml`](PROJECT_STATE.yaml), [`docs/PROGRESS.md`](docs/PROGRESS.md), [`reports/evaluation_report.md`](reports/evaluation_report.md), serta [`docs/handoffs/G2-model-to-deploy.md`](docs/handoffs/G2-model-to-deploy.md).
+> Status: dataset frozen **`v1.1-mit-clean`** (100% MIT, 2.359 pasang); **G0–G3 `PASS`** (`T-006` GGUF `Q4_K_M` + `T-007` Ollama & UI lokal selesai). Saat ini berada pada **Gate G4 (`T-008` & `T-009`)** oleh A4: tutorial lengkap tersedia di [`docs/tutorial.md`](docs/tutorial.md) ([PDF](docs/tutorial.pdf)) dan lembar *human evaluation* di [`reports/human_eval.csv`](reports/human_eval.csv). Lihat [`PROJECT_STATE.yaml`](PROJECT_STATE.yaml), [`docs/PROGRESS.md`](docs/PROGRESS.md), [`reports/evaluation_report.md`](reports/evaluation_report.md), serta [`docs/handoffs/G3-deploy-to-qa.md`](docs/handoffs/G3-deploy-to-qa.md).
 
 ## Quickstart
 
