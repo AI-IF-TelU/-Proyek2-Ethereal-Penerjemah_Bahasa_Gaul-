@@ -6,6 +6,11 @@ scikit-learn
 pandas
 streamlit
 requests
+fastapi
+uvicorn
+httpx
+huggingface_hub
+sacrebleu
 evaluate
 bert-score
 jsonschema

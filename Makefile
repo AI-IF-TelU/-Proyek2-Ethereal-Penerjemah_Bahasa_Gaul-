@@ -1,6 +1,6 @@
 PYTHON ?= python
 
-.PHONY: help data baseline train eval app check clean
+.PHONY: help data baseline train eval ablation app api check clean
 
 help:
 	@echo "Targets:"
@@ -8,7 +8,9 @@ help:
 	@echo "  make baseline  - run dictionary and base-model validation baselines"
 	@echo "  make train     - run QLoRA training"
 	@echo "  make eval      - run evaluation"
+	@echo "  make ablation  - run Neuro-Symbolic Hybrid Guardrail ablation"
 	@echo "  make app       - run Streamlit UI"
+	@echo "  make api       - run FastAPI REST API"
 	@echo "  make check     - run tests"
 	@echo "  make clean     - remove caches"
 
@@ -24,8 +26,14 @@ train:
 eval:
 	$(PYTHON) src/evaluate.py
 
+ablation:
+	$(PYTHON) src/eval_hybrid.py
+
 app:
 	streamlit run src/app.py
+
+api:
+	uvicorn src.api:app --host 0.0.0.0 --port 8000
 
 check:
 	$(PYTHON) -m pytest -q

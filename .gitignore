@@ -48,6 +48,7 @@ reports/*.log
 !reports/README.md
 !reports/eval_predictions.csv
 !reports/human_eval.csv
+!reports/hybrid_ablation_metrics.json
 
 # Secrets
 *.pem

@@ -1,12 +1,59 @@
-# Deployment
+# Deployment BAKUIN v2 (Publik & 100% Lokal)
 
-## 1. Prasyarat
+BAKUIN v2 mendukung **dua mode deployment** dengan satu kontrak prompt *frozen* (`prompts/system_id.txt`) dan lapisan **Neuro-Symbolic Hybrid Guardrail** (`src/hybrid_normalizer.py`):
+
+1. **Deployment Publik (Bisa Diakses Publik via Browser):** Hugging Face Spaces Docker SDK (`deploy/hf_space/`, 2 vCPU / **16 GB RAM gratis**) yang menjalankan **Streamlit 4-Tab UI** (`:7860`) sekaligus **FastAPI REST API** (`:8000`) dan memuat `bakuin-tuned-q4_k_m.gguf` melalui `llama-cpp-python` (dengan *fallback* transparan ke Mode Simbolik bila `HF_MODEL_REPO` belum diset).
+2. **Deployment 100% Lokal (Offline):** Ollama (`bakuin-base` & `bakuin-tuned`, GGUF `Q4_K_M` `1,797 GiB`) + Streamlit UI (`localhost:8501`) + FastAPI (`localhost:8000`), mencatat latensi warm **0,27–0,66 detik (~72 tok/s)** di RTX 3050 6GB.
+
+---
+
+## 0. Info Deployment Publik & Artefak Model
+
+| Layanan / Artefak | Akses / Lokasi | Keterangan |
+|---|---|---|
+| **Repositori Publik GitHub** | <https://github.com/AI-IF-TelU/-Proyek2-Ethereal-Penerjemah_Bahasa_Gaul-> | Kode penuh, dataset `v1.1-mit-clean`, laporan PDF, slide revisi, paket Docker HF Spaces |
+| **Bobot Model Merged (`bfloat16`, ~6,17 GB)** | <https://drive.google.com/drive/folders/1bBr56TzIDIuB3kTKmN2OwKFyq7B7cUBs?usp=sharing> | 14/14 file terverifikasi SHA-256 (`merge_manifest.json`) + `LICENSE`/`NOTICE` Qwen |
+| **Paket Deployment Publik (Hugging Face Spaces)** | [`deploy/hf_space/`](../deploy/hf_space/) & [`scripts/deploy_hf_space.py`](../scripts/deploy_hf_space.py) | Docker Python 3.11 + Streamlit `:7860` + FastAPI `:8000` + `llama-cpp-python` CPU wheel |
+| **Streamlit Community Cloud (Alternatif Cepat)** | Entrypoint `src/app.py` · dependensi `requirements-app.txt` | Deploy langsung dari GitHub dalam ~2 menit (Mode Simbolik + Batch + Benchmark Explorer 442 Test, atau sambungkan `BAKUIN_API_URL`) |
+
+### Cara Publish Live ke Hugging Face Spaces (1 Perintah)
+
+```bash
+# 1. Login akun Hugging Face (atau set environment variable HF_TOKEN)
+hf auth login
+
+# 2. Deploy aplikasi publik (UI 4-Tab + FastAPI) ke Space publik
+python scripts/deploy_hf_space.py --space-id <hf-username>/bakuin
+
+# 3. (Direkomendasikan) Unggah sekaligus file bakuin-tuned-q4_k_m.gguf agar LLM Qwen 3B jalan LIVE
+python scripts/deploy_hf_space.py --space-id <hf-username>/bakuin \
+  --model-repo <hf-username>/bakuin-qwen2.5-3b-gguf \
+  --gguf-path models/gguf/bakuin-tuned-q4_k_m.gguf
+```
+
+Setelah selesai, aplikasi dapat langsung dibuka publik di:
+`https://huggingface.co/spaces/<hf-username>/bakuin`
+
+### Variabel Lingkungan Multi-Backend (`src/llm_backend.py`)
+
+| Variabel | Default | Fungsi |
+|---|---|---|
+| `OLLAMA_HOST` | `http://127.0.0.1:11434` | Endpoint server Ollama lokal (prioritas 1 jika aktif) |
+| `MODEL_BASE` / `MODEL_TUNED` | `bakuin-base` / `bakuin-tuned` | Nama model pada Ollama |
+| `GGUF_MODEL_PATH` | `models/gguf/bakuin-tuned-q4_k_m.gguf` | Path lokal file `.gguf` untuk `llama-cpp-python` |
+| `HF_MODEL_REPO` / `HF_MODEL_FILE` | *(kosong)* / `bakuin-tuned-q4_k_m.gguf` | Auto-download GGUF dari Hugging Face Hub saat Space dijalankan |
+| `BAKUIN_API_URL` / `BAKUIN_API_KEY` | *(kosong)* | Opsional: endpoint LLM kompatibel OpenAI |
+| `BAKUIN_BACKEND` | *(auto)* | Opsional: paksa `ollama`, `llama_cpp`, `openai_compat`, atau `symbolic_hybrid` |
+
+---
+
+## 1. Prasyarat Deployment Lokal (Ollama)
 
 - Ollama terpasang (`ollama --version`).
 - Model GGUF `Q4_K_M` tersedia di `models/gguf/` (tidak di-commit ke Git):
   - `models/gguf/bakuin-tuned-q4_k_m.gguf`
   - `models/gguf/bakuin-base-q4_k_m.gguf`
-- Python dependencies lokal terpasang (`streamlit`, `requests`, `pytest`, `pyyaml`, `jsonschema`).
+- Dependensi web/API terpasang: `pip install -r requirements-app.txt`.
 
 ## 1.5 Reproduksi Konversi GGUF `Q4_K_M` (T-006 — `llama.cpp`)
 
@@ -37,7 +84,7 @@ python src/export_gguf.py --llama-cpp-dir /path/to/llama.cpp --run
 
 > Lisensi bobot model mengikuti **Qwen Research License Agreement** (`LICENSE` dan `NOTICE` turut disimpan di `models/gguf/` bersama artefak GGUF).
 
-## 2. Import model
+## 2. Import Model ke Ollama
 
 ```bash
 ollama create bakuin-base -f demo/Modelfile.base
@@ -45,39 +92,42 @@ ollama create bakuin-tuned -f demo/Modelfile.tuned
 ollama list
 ```
 
-## 3. Uji CLI
+## 3. Uji CLI Ollama
 
 ```bash
 ollama run bakuin-tuned "gw tadi gak sengaja liat story lo"
 ```
 
-## 4. Jalankan UI
+## 4. Jalankan UI Streamlit & FastAPI REST API
 
 ```bash
+# UI Web 4-Tab (Penerjemah + Batch CS + Benchmark Explorer + Info API)
 streamlit run src/app.py
+# Buka http://localhost:8501
+
+# FastAPI REST API (OpenAPI Swagger di http://127.0.0.1:8000/docs)
+uvicorn src.api:app --host 0.0.0.0 --port 8000
 ```
 
-Buka `http://localhost:8501`.
-
-## 5. Environment
+Contoh pemanggilan REST API:
 
 ```bash
-OLLAMA_HOST=http://127.0.0.1:11434
-MODEL_BASE=bakuin-base
-MODEL_TUNED=bakuin-tuned
+curl -X POST http://127.0.0.1:8000/v1/normalize \
+  -H "Content-Type: application/json" \
+  -d '{"text":"ayo mabar skrng, masih min 1 mau push rank nich","domain":"gaming","register":"cs_natural"}'
 ```
 
-## 6. Troubleshooting
+## 5. Troubleshooting
 
 | Gejala | Solusi |
 |---|---|
 | `model not found` | Jalankan `ollama list`; cek nama di Modelfile |
-| UI tidak connect | Pastikan `ollama serve` berjalan; `src/app.py` otomatis menormalkan `OLLAMA_HOST=0.0.0.0` ke `http://127.0.0.1:11434` |
-| Respons lambat | Cek VRAM/RAM; gunakan Q4_K_M |
-| Output kosong | Cek prompt dan log Ollama |
-| Port bentrok | Jalankan Streamlit dengan `--server.port` lain |
+| UI tidak connect Ollama | Pastikan `ollama serve` berjalan; `src/app.py` otomatis menormalkan `OLLAMA_HOST=0.0.0.0` ke `http://127.0.0.1:11434` dan menyediakan fallback Mode Simbolik transparan bila server offline |
+| Space HF berjalan di Mode Simbolik | Set variabel Space `HF_MODEL_REPO` ke repo model yang berisi `bakuin-tuned-q4_k_m.gguf` lalu restart Space |
+| Respons lambat | Cek VRAM/RAM; gunakan `Q4_K_M` |
+| Port bentrok | Jalankan Streamlit dengan `--server.port` lain atau Uvicorn `--port` lain |
 
-## 7. Benchmark Lokal & Screenshot UI
+## 6. Benchmark Lokal & Screenshot UI
 
 ### Spesifikasi Pengujian
 - **CPU:** Intel Core i5-13450HX (13th Gen)

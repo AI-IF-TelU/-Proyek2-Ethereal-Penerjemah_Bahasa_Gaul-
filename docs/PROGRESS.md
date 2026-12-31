@@ -1,6 +1,6 @@
 # Progress Proyek BAKUIN — Kelompok Ethereal
 
-Terakhir diperbarui: 2026-12-16 (Tahap 4A pra-presentasi 17 Des selesai: tutorial + PDF, aset visual, template human eval, & slide presentasi siap; Gate G4 berstatus `REVIEW`)
+Terakhir diperbarui: 2026-12-31 (Finalisasi 31 Des: Diversifikasi Neuro-Symbolic BAKUIN v2 + FastAPI REST API + Batch CS + Paket Deployment Publik HF Spaces + Laporan Proyek PDF + Slide Revisi 12 Slide; `pytest`: 107 passed, 34 skipped)
 Metode: Waterfall 4 Tahap Berurutan (A1 → A2 → A3 → A4)
 Tenggat resmi: Presentasi 17 Desember 2026 · Commit final 24 Desember 2026
 Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`) · A3 Hafiz Fajar Ramadhan (`103012430027`) · A4 Muhammad Rafiq Abdurrasyid (`103012400240`)
@@ -13,7 +13,7 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
 | G1 Training v1 | A2 | SELESAI (PASS) | `reports/g1-colab/`, `reports/training_report.md`, handoff G1 | Pengguna: G1 PASS diterima eksplisit | 2026-12-13 |
 | G2 Model final | A2 | SELESAI (PASS) | `reports/evaluation_report.md`, `reports/eval_predictions.csv`, `reports/t005-final/`, `docs/handoffs/G2-model-to-deploy.md` (tautan Drive `merged/`) | A3 (Hafiz) | 2026-12-16 |
 | G3 Deployment | A3 | SELESAI (PASS) | `src/export_gguf.py`, `notebooks/03_colab_export_gguf.ipynb`, `demo/Modelfile.*`, `src/app.py`, `docs/deployment.md`, `docs/images/ui_demo_side_by_side.png`, `docs/handoffs/G3-deploy-to-qa.md` | A4 (Rafiq) | 2026-12-16 |
-| G4 QA & docs | A4 | REVIEW (Tahap 4A siap) | `docs/tutorial.md`, `docs/tutorial.pdf`, `docs/images/`, `reports/human_eval.csv`, `video/slides.pdf`, `video/link.md`, `docs/handoffs/G4-final-signoff.md` | Tim (`A1`–`A3`, menunggu sign-off final) | 2026-12-16 |
+| G4 QA & docs | A4 + A2 | FINALISASI (31 Des) | `docs/laporan.pdf`, `docs/tutorial.pdf`, `video/slides_revisi.{pptx,pdf}`, `deploy/hf_space/`, `reports/hybrid_ablation.md`, `src/hybrid_normalizer.py`, `src/api.py` | Tim (`A1`–`A4`) | 2026-12-31 |
 
 ## Task
 
@@ -70,7 +70,11 @@ Tim: A1 Samuel Aaron (`103012580024`) · A2 Marthin M. Tambunan (`103012580055`)
   - Menyiapkan lembar *human evaluation* 40 sampel *stratified* (seed `42`: 20 `test_indomain`, 10 `test_ood/kampus`, 10 `test_ood/gaming`) di `reports/human_eval.csv` dan protokol skala 1–5 untuk 2 penilai di `docs/evaluation.md`.
 - **T-009 (Slide Presentasi 17 Des & Rundown Video):**
   - Menyusun slide presentasi 10 halaman dengan pembagian bicara 4 anggota (`A1`–`A4`) dan alur demo live lokal pada `video/slides.md` serta versi PDF 16:9 `video/slides.pdf`, plus rundown bab video 5–8 menit di `video/link.md`.
-  - **Sisa item Tahap 4B (18–24 Desember) sebelum Gate G4 diubah menjadi `PASS`:** pengisian & rekap skor 2 penilai di `reports/human_eval.csv`, screenshot Ollama CLI di `docs/images/`, unggah tautan video demo di `video/link.md`, dan review anggota tim lain.
+  - **Sisa item Tahap 4B & Finalisasi 31 Desember 2026 (Diversifikasi BAKUIN v2 oleh A2 — Admin Repo):**
+  - Menambahkan **Neuro-Symbolic Hybrid Guardrail** (`src/hybrid_normalizer.py`) + layer inferensi multi-backend (`src/llm_backend.py`) + ablasi terkunci (`src/eval_hybrid.py`, `reports/hybrid_ablation.md`, `docs/images/hybrid_ablation_comparison.png`): `test_ood` chrF++ naik **44,25 → 49,03 (+4,78)**, `gaming` BLEU **11,62 → 16,16**, `test_indomain` **73,39 → 73,56**, *Entity Pass* **100,0%**, dan *repetition loop* `slang-001814` teratasi.
+  - Membangun **FastAPI REST API** (`src/api.py`), meng-upgrade **UI Streamlit 4-Tab** (`src/app.py`: Real-Time Audit, Batch Normalizer CSV/TXT, Benchmark Explorer 442 Test, Info REST API), serta paket deployment publik **Hugging Face Spaces Docker SDK** (`deploy/hf_space/` + `scripts/deploy_hf_space.py`).
+  - Menyusun **Dokumen Laporan Proyek 2 formal** (`docs/laporan.md` & `docs/laporan.pdf`, 10 halaman) dan memperbarui **Slide Presentasi Revisi** (`video/slides_revisi.{md,pptx,pdf}`, 12 slide 16:9).
+  - Verifikasi penuh: `.venv\Scripts\python.exe -m pytest -q` lulus **`107 passed, 34 skipped`** (0 failed, 0 warnings); `data/processed/` dan `prompts/system_id.txt` tetap *frozen*.
 
 ## Status
 

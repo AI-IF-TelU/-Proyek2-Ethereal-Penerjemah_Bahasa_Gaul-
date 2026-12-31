@@ -1,105 +1,124 @@
-# Slide Presentasi BAKUIN (Revisi) — Kelompok Ethereal
+# Slide Presentasi BAKUIN v2 (Revisi Final + Diversifikasi) — Kelompok Ethereal
 
-> **Presentasi & Demo Live:** 17 Desember 2026 · **Mata Kuliah:** CAK4KBB3 2026-1  
-> **Metode:** Waterfall 4 Tahap Berurutan (`A1 → A2 → A3 → A4`)  
-> **File Presentasi:** [`video/slides_revisi.pptx`](slides_revisi.pptx) · **PDF Siap Tampil:** [`video/slides_revisi.pdf`](slides_revisi.pdf)
+> **Mata Kuliah:** CAK4KBB3 2026-1 · **S1 Informatika, Telkom University**  
+> **Metode:** Waterfall 4 Tahap Berurutan (`A1 → A2 → A3 → A4`) + Diversifikasi Neuro-Symbolic  
+> **File Presentasi:** [`video/slides_revisi.pptx`](slides_revisi.pptx) · **PDF Siap Tampil:** [`video/slides_revisi.pdf`](slides_revisi.pdf) · **Laporan Lengkap:** [`docs/laporan.pdf`](../docs/laporan.pdf)
 
 ---
 
 ## Slide 1 — Judul & Tim (`A4 · Muhammad Rafiq Abdurrasyid`)
-- **BAKUIN:** Penerjemah Bahasa Gaul ke Bahasa Indonesia Baku Berbasis **Local LLM** (`Qwen2.5-3B-Instruct + QLoRA`)
+- **BAKUIN v2:** Sistem Normalisasi & Audit Kebahasaan Indonesia Multi-Domain Berbasis **Neuro-Symbolic Local LLM** (`Qwen2.5-3B-Instruct + QLoRA + Hybrid Guardrail`)
 - **Kelompok Ethereal:**
   - **A1 · Data Engineer:** Samuel Aaron (`103012580024`)
-  - **A2 · ML / Fine-Tuning:** Marthin M. Tambunan (`103012580055`)
-  - **A3 · Deployment & UI:** Hafiz Fajar Ramadhan (`103012430027`)
-  - **A4 · Tech Writer & QA:** Muhammad Rafiq A. (`103012400240`)
+  - **A2 · ML / Fine-Tuning & Repo Admin:** Marthin M. Tambunan (`103012580055`)
+  - **A3 · Deployment & Integration:** Hafiz Fajar Ramadhan (`103012430027`)
+  - **A4 · Tech Writer & QA:** Muhammad Rafiq Abdurrasyid (`103012400240`)
 
 ---
 
-## Slide 2 — Masalah & Tujuan BAKUIN (`A4 · Muhammad Rafiq Abdurrasyid`)
+## Slide 2 — Masalah Bahasa Gaul & Tantangan Baseline (`A4 · Muhammad Rafiq Abdurrasyid`)
 - **Mengapa Kamus Kata & Base LLM Belum Cukup?**
-  1. **Ambiguitas Konteks:** kata `min` bisa berarti *admin* (CS) atau *kurang 1* (`min 1` di gaming); kamus kata tidak mengenal konteks.
-  2. **Singkatan & Reduplikasi Ekstrem:** `gw, gak, nyampe2, pdhl, sm org` sangat bervariasi.
-  3. **Code-Switching Bahasa Inggris:** istilah Inggris (`story, error, lag, ping`) bercampur di tengah kalimat informal Indonesia.
-  4. **Instruction Drift pada Base LLM:** tanpa fine-tuning, model umum sering membalas pesan user alih-alih menerjemahkannya.
-- **Tujuan BAKUIN:** Baku & Natural · Makna & Entitas Utuh · 100% Lokal & Cepat (`< 1` detik via Ollama `Q4_K_M` + Streamlit).
+  1. **Ambiguitas Lintas Domain:** `min` berarti *admin* di CS tetapi *kurang 1* (`min 1`) di gaming; `dl` berarti *dulu* vs *tenggat waktu* di kampus.
+  2. **Singkatan & Reduplikasi Ekstrem:** `gw, gak, nyampe2, pdhl, sm org`.
+  3. **Code-Switching Bahasa Inggris:** `dm, cashback, waiting list, lag, ping` bercampur dengan kalimat informal Indonesia.
+  4. **Instruction Drift pada Base LLM:** tanpa fine-tuning, `Qwen2.5-3B-Instruct` menjawab pesan sebagai chatbot (`BLEU 9,41`, `chrF++ 40,86` pada CS).
+- **Target BAKUIN v2:** Baku & Natural · Entitas 100% Utuh · Multi-Domain · Lokal (`< 1s`) + Publik (HF Spaces & REST API).
 
 ---
 
-## Slide 3 — Alur Kerja BAKUIN (`A1 · Samuel Aaron`)
-- **Alur Data Mentah → Aplikasi Lokal:**
-  1. `01 · A1 (G0)` **Data Prep** → `v1.1-mit-clean` (2.359 pasang)
-  2. `02 · A2 (G1)` **QLoRA Train** → Adapter v1 (`val_loss 0,4879`)
-  3. `03 · A2 (G2)` **Eval & Merge** → `merged/` `bfloat16` (~6,17 GB Drive)
-  4. `04 · A3 (G3)` **Export GGUF** → GGUF `Q4_K_M` (`1,797 GiB`)
-  5. `05 · A3 (G3)` **Ollama + UI** → `localhost:8501` (`0,27–0,66` dtk)
-- **Kontrak Satu Prompt (`prompts/system_id.txt`):** *frozen* di semua tahap (`temperature=0`).
-- **Alur Waterfall (`G0 → G4`):** tiap tahap dicek lewat `pytest`, checksum, dan handoff di `docs/handoffs/`.
+## Slide 3 — Diversifikasi BAKUIN v2 vs Proyek Sejenis (`A2 · Marthin M. Tambunan`)
+- **Mengapa BAKUIN v2 Berbeda dari Penerjemah Bahasa Gaul Konvensional?**
+  1. **Arsitektur Neuro-Symbolic Hybrid (`src/hybrid_normalizer.py`):** QLoRA LLM + Deterministic Guardrail berbasis temuan *error analysis* `E1`–`E8`.
+  2. **Domain-Aware Disambiguation:** Mode `auto / customer-service / kampus / gaming / umum` untuk mengatasi bias domain (`min 1 → kurang 1`, `dospem → dosen pembimbing`).
+  3. **Dual Register Control (`E5`):** Pilih `Baku Natural CS` vs `PUEBI / EYD V Ketat` (Indonesiakan istilah asing).
+  4. **Audit Integritas Entitas (`E4`) & Anti-Loop (`E8`):** Verifikasi angka/URL otomatis + pemotong *repetition loop*.
+  5. **Siap Produksi Helpdesk & Riset:** **Batch CSV/TXT Normalizer** + **FastAPI REST API (`/docs`)** + **Explorer 442 Test Terkunci**.
+  6. **Dual Deployment (Lokal + Publik):** Ollama RTX 3050 (`< 1s`) + Hugging Face Spaces Docker SDK (`16 GB RAM CPU`).
 
 ---
 
-## Slide 4 — Persiapan Dataset `v1.1-mit-clean` (`A1 · Samuel Aaron`)
-- **Ringkasan:** **2.359** Pasangan Data Bersih · **100% MIT** · **3.506** Entri Kamus Slang · **0** Kebocoran Lintas Split.
+## Slide 4 — Alur Kerja End-to-End & Tata Kelola Waterfall (`A1 · Samuel Aaron`)
+- **Pipeline End-to-End:**
+  1. `G0 · A1` **Data Prep (`v1.1-mit-clean`):** 2.359 pasang bersih, 100% MIT, 0 leakage.
+  2. `G1 · A2` **QLoRA Fine-Tuning:** `Qwen2.5-3B-Instruct` 4-bit NF4 (`ckpt-200`, `val_loss 0,4879`).
+  3. `G2 · A2` **Eval 442 Test & Merge `bf16`:** Terverifikasi reload nyata di Google Drive (~6,17 GB).
+  4. `G3 · A3` **Export GGUF `Q4_K_M` + Ollama:** 1,797 GiB, latensi warm `0,27–0,66s` (~72 tok/s).
+  5. `G4 · A4 + A2` **Diversifikasi Neuro-Symbolic, REST API, Publik HF Spaces & Laporan PDF**.
+- **Kontrak Satu Prompt (`prompts/system_id.txt`):** *frozen* di semua tahap (`temperature=0`, greedy).
+
+---
+
+## Slide 5 — Persiapan Dataset `v1.1-mit-clean` (`A1 · Samuel Aaron`)
+- **Ringkasan:** **2.359** Pasangan Bersih · **100% MIT** · **3.506** Entri Kamus Slang MIT · **0** Kebocoran Lintas Split.
 - **Distribusi 4 Split (`data/processed/`):** `train` 1.727 (`73,2%`), `test_indomain` 342 (`14,5%`), `valid` 190 (`8,1%`), `test_ood` 100 (`4,2%`: 50 Kampus + 50 Gaming).
-- **Audit Lisensi:** 410 baris `parallel-corpus` (non-MIT) dieksklusi penuh pasca-audit A2.
-- **Pembersihan Data (`prepare_data.py`):** 47 PII/kontak, 31 resi/invoice, 46 mismatch angka, 113 identik/Inggris, deduplikasi exact + Jaccard 3-gram $\ge 0{,}90$.
+- **Audit Lisensi & Sanitasi (`src/prepare_data.py`):** 410 baris `parallel-corpus` non-MIT dieksklusi penuh; 47 PII/kontak, 31 resi/invoice, 46 mismatch angka, dan 113 identik/Inggris disaring; dedup exact + Jaccard 3-gram ≥ 0,90.
+- **Visual:** `docs/images/dataset_stats.png`.
 
 ---
 
-## Slide 5 — Fine-Tuning QLoRA (`v1` vs `v2`) (`A2 · Marthin M. Tambunan`)
-- **Konfigurasi (Colab NVIDIA L4 · `bfloat16`):** `Qwen2.5-3B-Instruct`, 4-bit NF4 (double quant), LoRA `r=16, α=32, dropout 0,05`, *assistant-only loss masking*, batas 512 token (0 truncation).
-- **Seleksi Valid (`n = 190`):**
+## Slide 6 — Fine-Tuning QLoRA `v1` vs `v2` (`A2 · Marthin M. Tambunan`)
+- **Konfigurasi (Colab NVIDIA L4 · `bfloat16`):** `Qwen2.5-3B-Instruct`, 4-bit NF4, LoRA `r=16, α=32, dropout 0,05`, *assistant-only completion masking*, `max_seq_length=512` (0 truncation).
+- **Seleksi Valid Terkunci (`n = 190`):**
   - **QLoRA v1 (Terpilih — 3 epoch, LR `2e-4`, `ckpt-200`):** `val_loss 0,4879`, **`chrF++ 75,85`**, `BLEU 53,42`, **`BERTScore F1 0,9196`**.
   - **QLoRA v2 (1 epoch, LR `1e-4`):** `val_loss 0,5150`, `chrF++ 75,38`, `BLEU 53,78`, `BERTScore F1 0,9158`.
 - **Visual:** `docs/images/loss_v1.png` & `docs/images/loss_v2.png`.
 
 ---
 
-## Slide 6 — Hasil Test Final (`n = 442`) & Error Analysis (`A2 · Marthin M. Tambunan`)
-- **In-Domain CS (`n = 342`):** Tuned v1 **`73,39` chrF++** (`+32,52 vs Base`), BLEU `51,29`, BERTScore F1 `0,9041`.
-- **OOD Agregat (`n = 100`):** Tuned v1 **`44,25` chrF++** (`+3,63 vs Base`) — Kampus `54,71`, Gaming `33,76`.
-- **Error Analysis Valid (`190/190`):** `OK=50`, `E3 Over-Formal=0`, `E5=79` (campur kode CS bawaan STIF: `dm/login/cashback`), `E7=73` (tata bahasa), `E1=55` (slang tersisa), `E2=32` (makna bergeser), `E4/E8/E6=8/3/2`.
+## Slide 7 — Hasil Test Final (`n = 442`) & Error Analysis `E1–E8` (`A2 · Marthin M. Tambunan`)
+- **Error Analysis Valid `v1` (`190/190`):** `OK=50`, `E3 Over-Formal=0`, `E5=79` (campur kode CS), `E7=73` (EYD/imbuhan `di-`), `E1=55` (slang tersisa), `E2=32`, `E4=8`, `E8=3` (*repetition loop* 12×), `E6=2` (ambiguitas).
+- **Hasil Ablasi Neuro-Symbolic Hybrid (`src/eval_hybrid.py`):**
+  - **In-Domain CS (`n = 342`):** `chrF++` Base `40,86` → QLoRA v1 `73,39` → **Hybrid `73,56`** (`BLEU 52,11`, `BERTScore F1 0,9041`).
+  - **OOD Gabungan (`n = 100`):** `chrF++` Base `40,63` → QLoRA v1 `44,25` → **Hybrid `49,03` (+4,78 vs v1, +8,40 vs Base)**.
+  - **OOD Kampus (`n = 50`):** `chrF++` `54,71` → **`59,07` (+4,36)** · **OOD Gaming (`n = 50`):** `chrF++` `33,76` → **`38,96` (+5,20)**, `BLEU` `11,62` → **`16,16`** (berbalik ungguli Base `12,26`!).
+- **Visual:** `docs/images/hybrid_ablation_comparison.png`.
 
 ---
 
-## Slide 7 — GGUF `Q4_K_M`, Ollama & UI Streamlit (`A3 · Hafiz Fajar Ramadhan`)
-- **Metrik Lokal (RTX 3050 6GB):** `1,797 GiB` GGUF `Q4_K_M` (−70%) · `0,27–0,66s` latensi warm · `71–73 tok/s`.
-- **1. Konversi & Kuantisasi (`llama.cpp`):** model `merged` (6,17 GB) & base Qwen 3B dikompres ke `Q4_K_M` via Colab CPU dengan verifikasi SHA-256 100%.
-- **2. Ollama Lokal (`v0.40.22`):** model base dan fine-tuned dimuat via Ollama dengan format percakapan & prompt identik, dijalankan konsisten agar perbandingan adil.
-- **3. UI Streamlit (`src/app.py`):** perbandingan Base vs Fine-tuned, 4 contoh cepat, highlight perubahan kata, dan waktu respons (100% lokal).
+## Slide 8 — Bukti *Before → QLoRA v1 → BAKUIN Hybrid* (`A3 · Hafiz Fajar Ramadhan`)
+1. **Customer Service:** `"min paket saya dr kemaren blm nyampe2, pdhl di resi tulisannya udah diterima sm org"`
+   - Base: *"Maaf Pak, paket pesanan Anda belum sampai..."* (Salah peran chatbot)
+   - BAKUIN: **"Admin, paket saya dari kemarin belum sampai, padahal di resi tulisannya sudah diterima oleh pihak lain."**
+2. **Gaming OOD (`ood-0001` — Perbaikan Domain Shift!):** `"ayo mabar skrng, masih min 1 mau push rank nich"`
+   - QLoRA v1 saja: `"...masih admin 1 mau push rank."`
+   - **BAKUIN Hybrid:** **"Ayo bermain bersama sekarang, masih kurang 1 mau menaikkan peringkat."**
+3. **Kampus OOD (`ood-0070`):** `"rapat hima nanti bahas proker doang atau sekalian anggarannya?"`
+   - **BAKUIN Hybrid:** **"Rapat himpunan mahasiswa nanti bahas program kerja saja atau sekalian anggarannya?"**
+4. **Anti-Loop `E8` (`slang-001814`):** Memotong *repetition loop* 12× menjadi 1 kalimat utuh.
+
+---
+
+## Slide 9 — Deployment Dual-Mode: Lokal & Publik (`A3 · Hafiz Fajar Ramadhan`)
+- **Mode 1 — Deployment Publik (Hugging Face Spaces Docker SDK, 16 GB RAM CPU):**
+  - Menjalankan **Streamlit 4-Tab UI** (`:7860`) + **FastAPI REST API** (`:8000`) + dukungan live `bakuin-tuned-q4_k_m.gguf` via `llama-cpp-python` (fallback transparan Mode Simbolik bila GGUF belum terpasang).
+  - Paket deploy 1-perintah: `deploy/hf_space/` & `scripts/deploy_hf_space.py`.
+  - Bobot `merged/` publik (Google Drive, 14/14 SHA-256 terverifikasi).
+- **Mode 2 — Deployment 100% Lokal (Ollama `v0.40.22` + RTX 3050 6GB):**
+  - GGUF `Q4_K_M` (`1,797 GiB`, kompresi −70% dari `6,17 GB`), latensi warm **`0,27–0,66 detik`** (`71–73 tok/s`).
 - **Visual:** `docs/images/ui_demo_side_by_side.png`.
 
 ---
 
-## Slide 8 — Bukti *Before / After* (`A3 · Hafiz Fajar Ramadhan`)
-1. **Customer Service:** `"min paket saya dr kemaren blm nyampe2, pdhl di resi tulisannya udah diterima sm org"`
-   - Base (Salah Peran CS): *"Maaf Pak, paket pesanan Anda belum sampai seperti yang tertera di resi pengiriman..."*
-   - Tuned BAKUIN (Akurat): *"Admin, paket saya dari kemarin belum sampai, padahal di resi tulisannya sudah diterima oleh pihak lain."*
-2. **Gaming OOD (`ood-0005`):** `"sinyal di kosan lagi lag parah nih, ping gw merah mulu wak"`
-   - Base (Halusinasi GPS): *"...Sinyal GPS kamu mati total, ya?"*
-   - Tuned BAKUIN (Makna Terjaga): *"Sinyal di kosan lagi lambat parah. Ping saya merah terus."*
-3. **Contoh Kegagalan (OOD `ood-0001`):** `"ayo mabar skrng, masih min 1 mau push rank nich"` → Tuned: `"...masih admin 1 mau push rank."` *(Bias domain latih 100% CS: `min → admin`).*
+## Slide 10 — Fitur Produksi: Batch CS, REST API & Explorer (`A2 · Marthin M. Tambunan`)
+- **Batch Normalizer (Tab 2):** Upload `.csv`/`.txt` log tiket CS → proses massal + ringkasan skor kebakuan & Entity Pass Rate → download `.csv` & audit `.json`.
+- **FastAPI REST API (`src/api.py`, OpenAPI `/docs`):**
+  - `GET /health` · `POST /v1/normalize` · `POST /v1/batch` · `POST /v1/audit` · `GET /v1/benchmarks`.
+- **Benchmark Explorer (Tab 3):** Penelusuran interaktif 442 sampel uji terkunci (Base vs Dictionary vs QLoRA v1 vs BAKUIN Hybrid).
 
 ---
 
-## Slide 9 — Testing, Dokumentasi & Kolaborasi (`A4 · Muhammad Rafiq Abdurrasyid`)
-- **Testing Otomatis:** `97 Passed, 35 Skipped` (`pytest -q`) — memvalidasi schema dataset, prompt frozen, Modelfile, ekspor GGUF, dan UI Streamlit.
-- **Dokumentasi:** Panduan Replikasi (`docs/tutorial.md`, `docs/tutorial.pdf`, `docs/deployment.md`).
-- **Human Evaluation (`T-008`):** 40 sampel *stratified* di `reports/human_eval.csv` (2 penilai, skala 1–5: Adequacy, Fluency, Formality).
-- **Kolaborasi Tim:** Gate `G0–G3 PASS` (satu task = satu branch = satu PR) dengan handoff, changelog, dan log prompting.
+## Slide 11 — QA Testing, Dokumentasi & Keterbatasan (`A4 · Muhammad Rafiq Abdurrasyid`)
+- **Pengujian Otomatis (`pytest -q`):** **`107 passed, 34 skipped, 0 failed`** — memvalidasi schema dataset, prompt *frozen*, Modelfile Ollama, export GGUF, UI Streamlit, Neuro-Symbolic Guardrail, dan seluruh endpoint FastAPI REST API.
+- **Dokumentasi Lengkap di Repo:**
+  - **Dokumen Laporan Proyek:** `docs/laporan.md` & `docs/laporan.pdf`
+  - **Panduan Replikasi Teknis:** `docs/tutorial.md` & `docs/tutorial.pdf`
+  - **Info Deployment & Evaluasi:** `docs/deployment.md`, `reports/evaluation_report.md`, `reports/hybrid_ablation.md`
+- **Keterbatasan Transparan:** Bias domain latih STIF 100% CS · *unseen slang* baru · bobot model memakai *Qwen Research License* (nonkomersial).
 
 ---
 
-## Slide 10 — Keterbatasan & Rencana Finalisasi (`18–24 Des`) (`A4 · Muhammad Rafiq Abdurrasyid`)
-- **Keterbatasan Model:** Bias domain latih 100% CS · *Unseen slang* (`dospem, tb tb, ngeblink`) dipertahankan · Lisensi bobot `Qwen2.5-3B-Instruct` nonkomersial (*Qwen Research License*).
-- **Rencana Finalisasi (`18–24 Des`):**
-  1. Lengkapi Human Eval 2 penilai (`reports/human_eval.csv` + Cohen's κ).
-  2. Tangkapan layar Ollama CLI ke `docs/images/`.
-  3. Merekam video demo, menautkan URL di `video/link.md`, lalu menutup **Gate G4 PASS**.
-
----
-
-## Slide 11 — Terima Kasih
-- **Terima Kasih — Sesi Demo Live Lokal & Tanya Jawab**
-- `streamlit run src/app.py → http://localhost:8501`
-- Kelompok Ethereal (`A1` Samuel Aaron · `A2` Marthin M. Tambunan · `A3` Hafiz Fajar Ramadhan · `A4` Muhammad Rafiq A.).
+## Slide 12 — Penutup & Tautan Repo Publik (`A4 · Muhammad Rafiq Abdurrasyid`)
+- **BAKUIN v2 — Neuro-Symbolic Indonesian Slang-to-Formal Normalizer**
+- **GitHub:** `https://github.com/AI-IF-TelU/-Proyek2-Ethereal-Penerjemah_Bahasa_Gaul-`
+- **Quickstart Lokal:** `streamlit run src/app.py` · `uvicorn src.api:app --port 8000`
+- **Kelompok Ethereal:** Samuel Aaron (`A1`) · Marthin M. Tambunan (`A2`) · Hafiz Fajar Ramadhan (`A3`) · Muhammad Rafiq Abdurrasyid (`A4`).

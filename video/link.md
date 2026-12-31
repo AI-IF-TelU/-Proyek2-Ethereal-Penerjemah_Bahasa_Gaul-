@@ -1,6 +1,8 @@
 # Video Demo & Slide Presentasi BAKUIN
 
-- **Slide presentasi (17 Desember 2026):** [`video/slides.md`](slides.md) · [`video/slides.pdf`](slides.pdf)
+- **Slide presentasi revisi final (12 slide, 16:9 + diversifikasi & deployment publik):** [`video/slides_revisi.md`](slides_revisi.md) · [`video/slides_revisi.pdf`](slides_revisi.pdf) · [`video/slides_revisi.pptx`](slides_revisi.pptx)
+- **Slide presentasi versi awal (17 Desember 2026):** [`video/slides.md`](slides.md) · [`video/slides.pdf`](slides.pdf)
+- **Dokumen Laporan Proyek 2:** [`docs/laporan.pdf`](../docs/laporan.pdf) · [`docs/laporan.md`](../docs/laporan.md)
 - **URL Video Demo (5–8 menit):** `TBD — menunggu rekaman & unggahan pada tahap 4B (18–24 Desember 2026)`
 - **Target Durasi:** 6–7 menit
 - **Pembicara:** Seluruh anggota Kelompok Ethereal (`A1` Samuel Aaron, `A2` Marthin M. Tambunan, `A3` Hafiz Fajar Ramadhan, `A4` Muhammad Rafiq Abdurrasyid)

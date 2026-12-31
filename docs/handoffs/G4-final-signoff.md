@@ -1,19 +1,19 @@
 # Handoff G4 — Final Sign-off
 
-- Tanggal: 2026-12-16
-- Owner: A4 — Muhammad Rafiq Abdurrasyid (`103012400240`)
-- Reviewer: Menunggu review anggota tim (`A1`/`A2`/`A3`)
-- Status: READY_FOR_REVIEW (Tahap 4A / Pra-Presentasi 17 Des selesai; final `PASS` menunggu isian 2 penilai `reports/human_eval.csv`, URL video di `video/link.md`, screenshot Ollama CLI, dan sign-off reviewer sebelum 24 Des)
+- Tanggal: 2026-12-31 (Finalisasi diversifikasi & kelengkapan repo 31 Desember)
+- Owner: A4 — Muhammad Rafiq Abdurrasyid (`103012400240`) & A2 — Marthin M. Tambunan (`103012580055`, Admin Repo)
+- Reviewer: Seluruh anggota Kelompok Ethereal (`A1`–`A4`)
+- Status: READY_FOR_FINAL_SUBMISSION (3 syarat kelengkapan repo terpenuhi: info deployment publik + dokumen laporan PDF + slide presentasi revisi + diversifikasi Neuro-Symbolic terukur; `pytest` 107 passed, 34 skipped)
 - Gate: G4
 
 ## Artefak
 
-- `docs/tutorial.md` & `docs/tutorial.pdf` (tutorial replikasi 14 bagian dari *fresh clone* + output CLI nyata + troubleshooting)
-- `docs/images/` (`dataset_stats.png`, `loss_v1.png`, `loss_v2.png`, `ui_demo_side_by_side.png`)
-- `reports/evaluation_report.md` & `reports/eval_predictions.csv` (442 baris test)
-- `reports/human_eval.csv` (template 40 sampel *stratified* untuk 2 penilai + protokol di `docs/evaluation.md`)
-- `video/slides.md` & `video/slides.pdf` (10 slide presentasi 16:9 dengan pembagian bicara `A1`–`A4`)
-- `video/link.md` (rundown bab video demo 5–8 menit; tautan masih `TBD`)
+- **Dokumen Laporan Proyek 2:** `docs/laporan.md` & `docs/laporan.pdf` (10 halaman, dilengkapi analisis diversifikasi, ablasi Hybrid Guardrail, dan info deployment publik & lokal)
+- **Panduan Replikasi Teknis:** `docs/tutorial.md` & `docs/tutorial.pdf` (12 halaman)
+- **Slide Presentasi Revisi Final:** `video/slides_revisi.md`, `video/slides_revisi.pptx`, `video/slides_revisi.pdf` (12 slide 16:9) + arsip awal `video/slides.{md,pdf}`
+- **Info & Paket Deployment Publik:** `docs/deployment.md`, `deploy/hf_space/` (Docker SDK 16 GB RAM CPU), `scripts/deploy_hf_space.py`, serta model merged publik di Google Drive (14/14 SHA-256)
+- **Diversifikasi Neuro-Symbolic & Produksi:** `src/hybrid_normalizer.py`, `src/llm_backend.py`, `src/api.py` (FastAPI), `src/app.py` (Streamlit 4-Tab), `src/eval_hybrid.py`, `reports/hybrid_ablation.md`, `docs/images/hybrid_ablation_comparison.png`, `tests/test_hybrid_and_api.py`
+- **Aset Evaluasi & Visual:** `docs/images/` (`dataset_stats.png`, `loss_v1.png`, `loss_v2.png`, `hybrid_ablation_comparison.png`, `ui_demo_side_by_side.png`), `reports/evaluation_report.md`, `reports/eval_predictions.csv`, `reports/human_eval.csv`
 - Handoff `G0`–`G3` berstatus `PASS` di `docs/handoffs/`
 
 ## Acceptance criteria
